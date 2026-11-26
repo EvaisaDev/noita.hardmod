@@ -16,7 +16,7 @@ for _,player in ipairs(all_players) do
 end
 
 if are_no_players_in_edr then
-	local nearby_players = EntityGetInRadiusWithTag( x, y, 600, "player_unit" )
+	local nearby_players = EntityGetInRadiusWithTag( x, y, 800, "player_unit" )
 	if not nearby_players or #nearby_players == 0 then
 		
 		-- store the maggot's remaining hp

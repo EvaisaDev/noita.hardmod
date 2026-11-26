@@ -56,7 +56,7 @@
 		fire_how_much_fire_generates="0" 
 		fire_probability_of_ignition="0"
 		ragdoll_fx_forced="DISINTEGRATED"
-		hp="240000"
+		hp="3680"
 		materials_damage="1" 
 		ragdoll_filenames_file=""
 		blood_material="hardmod_cursed_liquid"
