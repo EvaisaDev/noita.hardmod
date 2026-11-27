@@ -92,7 +92,7 @@ return {
 				-- determine the distance
 				local ox, oy = EntityGetTransform(GetUpdatedEntityID())
 				local mx, my = DEBUG_GetMouseWorld()
-				local dist = utils.get_distance(ox, oy, mx, my)
+				local dist = utils.GetDistance(ox, oy, mx, my)
 
 				-- if this spell is part of a trigger payload, don't raise the wand's fire rate
 				-- (there might be better ways to do this)
