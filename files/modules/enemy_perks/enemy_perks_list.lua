@@ -1144,7 +1144,7 @@ enemy_perks = {
 		end,
 		func = function(self, entity_id, data)
 			GetGameEffectLoadTo(entity_id, "INVISIBILITY", true)
-			GetGameEffectLoadTo(entity_id, "STAINLESS_ARMOUR", true)
+			GetGameEffectLoadTo(entity_id, "REPELLING_CAPE", true)
 
 			local x, y = EntityGetTransform(entity_id)
 			EntityAddComponent2(entity_id, "LuaComponent", {
@@ -1152,6 +1152,8 @@ enemy_perks = {
 				script_shot = "mods/noita.hardmod/files/modules/enemy_perks/scripts/invisible_show_perk_icons.lua",
 				execute_every_n_frame = -1,
 			})
+			EntityAddChild(entity_id, EntityLoad(
+				"mods/noita.hardmod/files/modules/enemy_perks/entities/invisible.xml", x, y ))
 
 			-- this makes eperk auras invisible while the player is not near
 			utils.SetInternalBool(entity_id, "hardmod_hide_eperk_auras", true)
