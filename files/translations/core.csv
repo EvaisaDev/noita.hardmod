@@ -7,8 +7,8 @@ modder.yui,qtYui,qtYui,,,,,,,,,,,"same as above (im not filling out everyone, ju
 modder.userk,UserK,Userk,,,,,,,,,,,feel free to tweak the ID or show-name at your own discretion o/,
 modder.dani2d,Dani2D,Dani2D,,,,,,,,,,,,
 modder.conga,Conga Lyne,Conga Lyne,,,,,,,,,,,"^^ for translators: these should probably be transliterated when relevant, manage at your own discretion",
-hardmod_cause,"Cause: $0",,,,,,,,,,,,helper text used in e.g. status effects (for example "Cause: [what gave the effect]" - not limited to just status effects though)
-hardmod_perk_one_off_spent,"$0 (Spent)",,,,,,,,,,,,already used one-off perk; e.g. "Extra Life" -> "Extra Life (spent)"
+hardmod_cause,"Cause: $0","Причина: $0",,,,,,,,,,,helper text used in e.g. status effects (for example "Cause: [what gave the effect]" - not limited to just status effects though)
+hardmod_perk_one_off_spent,"$0 (Spent)","$0 (потрачено)",,,,,,,,,,,already used one-off perk; e.g. "Extra Life" -> "Extra Life (spent)"
 hardmod_sampo_tooltip,"Orbs: $0/$1","Шары: $0/$1",,,,,,,,,,,,
 hardmod_status_nohealing_name,Wounded,Ранен,,,,,,,受创,負傷,,,,
 hardmod_status_nohealing_desc,You can not be healed.,Вы не можете быть исцелены.,,,,,,,各类治疗魔法无法治疗你。,回復魔法の効果がない。,,,,
