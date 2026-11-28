@@ -434,6 +434,38 @@ hooks.perk_patches = {
 	["LOWER_SPREAD"] = {
 		ui_description = "$hardmod_perk_lower_spread_desc",
 	},
+	["RESPAWN"] = {
+		ui_description = "$hardmod_perk_respawn_desc",
+		clear_original_game_effect = true,
+		one_off_effect = false,
+		do_not_remove = false,
+		func = function(perk, player)
+			local count = tonumber(GlobalsGetValue("hardmod_extra_life_count")) or 0
+			if count == 0 then
+				EntityAddComponent2(player, "LuaComponent", {
+					_tags = "perk_component",
+					execute_every_n_frame = -1,
+					script_damage_received = dir.."scripts/perks/extra_life.lua"
+				})
+
+				local dmc = EntityGetFirstComponent(player, "DamageModelComponent")
+				if dmc then
+					ComponentSetValue2(dmc, "wait_for_kill_flag_on_death", true)
+					ComponentSetValue2(dmc, "kill_now", false)
+				end
+			end
+
+			GlobalsSetValue("hardmod_extra_life_count", tostring(count + 1))
+		end,
+		func_remove = function(player)
+			GlobalsSetValue("hardmod_extra_life_count", "0")
+
+			local dmc = EntityGetFirstComponent(player, "DamageModelComponent")
+			if dmc then
+				ComponentSetValue2(dmc, "wait_for_kill_flag_on_death", false)
+			end
+		end
+	}
 }
 
 --Perks recoverable via Kakkakikkare

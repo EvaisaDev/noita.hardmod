@@ -835,7 +835,6 @@ function utils.EntityGetMaterialsThatDamage(entity_id)
 	return materials_that_damage
 end
 
-
 ---Shuffles a table randomly
 ---@param t table
 ---@return table
@@ -847,7 +846,15 @@ function utils.ShuffleTable(t)
 	return t
 end
 
-
+--- Removes the wounded effect from an entity/a player so that you can heal right after.
+function utils.RemoveWoundedEffect(eid)
+	for _,child in pairs(EntityGetAllChildren(eid) or {}) do
+		if EntityGetName(child) == "hardmod.wounded_effect" then
+			EntityKill(child)
+			break
+		end
+	end
+end
 
 function utils.IsPlayer(entity_id)
 	return EntityHasTag(entity_id, "player_unit") or EntityHasTag(entity_id, "polymorphed_player")
