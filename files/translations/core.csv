@@ -7,6 +7,8 @@ modder.yui,qtYui,qtYui,,,,,,,,,,,"same as above (im not filling out everyone, ju
 modder.userk,UserK,Userk,,,,,,,,,,,feel free to tweak the ID or show-name at your own discretion o/,
 modder.dani2d,Dani2D,Dani2D,,,,,,,,,,,,
 modder.conga,Conga Lyne,Conga Lyne,,,,,,,,,,,"^^ for translators: these should probably be transliterated when relevant, manage at your own discretion",
+hardmod_cause,"Cause: $0",,,,,,,,,,,,helper text used in e.g. status effects (for example "Cause: [what gave the effect]" - not limited to just status effects though)
+hardmod_perk_one_off_spent,"$0 (Spent)",,,,,,,,,,,,already used one-off perk; e.g. "Extra Life" -> "Extra Life (spent)"
 hardmod_sampo_tooltip,"Orbs: $0/$1","Шары: $0/$1",,,,,,,,,,,,
 hardmod_status_nohealing_name,Wounded,Ранен,,,,,,,受创,負傷,,,,
 hardmod_status_nohealing_desc,You can not be healed.,Вы не можете быть исцелены.,,,,,,,各类治疗魔法无法治疗你。,回復魔法の効果がない。,,,,
@@ -442,6 +444,8 @@ hardmod_item_trophy_chest_silver,Silver Trophy Chest,Серебряный тро
 hardmod_item_trophy_chest_gold,Gold Trophy Chest,Золотой трофейный сундук,,,,,,,,,,,,
 hardmod_spell_recharge_shield_name,Recharge Shield,Щит перезарядки,,,,,,,,,,,,
 hardmod_spell_recharge_shield_desc,"Grants a shield, mana regen and move speed while the wand recharges","Даёт щит, восстановление маны и скорость передвижения, пока жезл перезаряжается",,,,,,,,,,,,
+hardmod_perk_respawn_desc,Upon death you respawn with 100 health and gain temporary protection from everything,,,,,,,,,,,,,
+hardmod_perk_respawn_status_desc,"You feel divine protection on the brink of death",,,,,,,,,,,,description of the 'Protection From All' status effect given to the player when the perk is used
 ,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,The following keys (hardmod_setting_*) are only present in the mod's settings.lua

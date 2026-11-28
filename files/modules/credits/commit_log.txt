@@ -1027,3 +1027,4 @@ nerf hell snipers
 WIP!!
 polished eperk selection logic some more, seems to have perf. issues in far PWs? need to look into
 ran translation splitter
+rework Extra Life
