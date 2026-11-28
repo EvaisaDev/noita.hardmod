@@ -16,8 +16,13 @@ function SwapPerkIconForSpent(player_id, perk_name, use_passed_icon)
 					if use_passed_icon then suffix = "_passed.png" else suffix = "_spent.png" end
 					local new_sprite_file = current_sprite_file:sub(1, -5) .. suffix
 
+					local name = GameTextGetTranslatedOrNot(comp_name)
+					name = GameTextGet("$hardmod_perk_one_off_spent", name)
+
 					ComponentSetValue2(iconcomp, "icon_sprite_file", new_sprite_file)
-					ComponentSetValue2(iconcomp, "name", GameTextGetTranslatedOrNot(comp_name) .. " (spent)")
+					ComponentSetValue2(iconcomp, "name", name)
+
+					break
 				end
 			end
 		end
