@@ -1012,6 +1012,7 @@ add arrow as a possible starting spell
 tweaks + nonsense i need to revert
 reverted some nonsense that wasnt working
 final polish + ran translation script
+util func naming consistency
 some tweaks, reworked Promote Spell (one-off) a bit
 change Concentrated Spells
 smh who broke biome modifier icons
@@ -1029,3 +1030,7 @@ polished eperk selection logic some more, seems to have perf. issues in far PWs?
 ran translation splitter
 rework Extra Life
 ru update:3
+make invisible enemies slightly more visible
+:3
+summoner build let's go!!!
+exclude from default perk pool for now
