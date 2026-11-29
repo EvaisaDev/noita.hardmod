@@ -78,6 +78,7 @@ hooks.new_perks = {
 		one_off_effect = true,
 		usable_by_enemies = false,
 		holy_mountain_exclusive = true,
+		not_in_default_perk_pool = true,
 		func = function(entity_perk_item, entity_who_picked, item_name, pickup_count)
 			if reflecting then return end
 
@@ -100,7 +101,7 @@ hooks.new_perks = {
 			end
 		end,
 		_remove = function(entity_who_picked)
-			utils.EntityRemoveAllByTag(entity_who_picked, "hardmod_glass_heart")
+			utils.EntityRemoveAllByTag(entity_who_picked, "hardmod_interbellum")
 		end,
 	},
 }
