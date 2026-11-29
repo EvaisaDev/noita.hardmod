@@ -67,6 +67,43 @@ hooks.new_perks = {
 			utils.EntityRemoveAllByTag(entity_who_picked, "hardmod_glass_heart")
 		end,
 	},
+	{
+		id = "HARDMOD_INTERBELLUM",
+		author = "$modder.dani2d",
+		ui_name = "$hardmod_perk_interbellum_name",
+		ui_description = "$hardmod_perk_interbellum_desc",
+		ui_icon = "mods/noita.hardmod/files/modules/trial_perks/gfx/ui_gfx/perks/interbellum_016.png",
+		perk_icon = "mods/noita.hardmod/files/modules/trial_perks/gfx/ui_gfx/perks/interbellum.png",
+		stackable = true,
+		one_off_effect = true,
+		usable_by_enemies = false,
+		holy_mountain_exclusive = true,
+		not_in_default_perk_pool = true,
+		func = function(entity_perk_item, entity_who_picked, item_name, pickup_count)
+			if reflecting then return end
+
+			-- register the current y position to disqualify nearby hearts
+			local x, y = EntityGetTransform(entity_who_picked)
+			GlobalsSetValue("hardmod_interbellum_start_y", tostring(y))
+			GlobalsSetValue("hardmod_interbellum_start_kc", StatsGetValue("enemies_killed"))
+
+			-- add a damage_received script
+			EntityAddComponent2(entity_who_picked, "LuaComponent", {
+				_tags = "perk_component,hardmod_interbellum",
+				script_source_file = "mods/noita.hardmod/files/modules/trial_perks/scripts/perks/interbellum_update.lua",
+				execute_every_n_frame = 6,
+			})
+
+			-- add GameEffect, if it doesn't exist already
+			local game_effect = EntityGetAllChildren(entity_who_picked, "hardmod_interbellum_game_effect")[1]
+			if not game_effect then
+				LoadGameEffectEntityTo(entity_who_picked, "mods/noita.hardmod/files/modules/trial_perks/entities/game_effects/effect_interbellum.xml")
+			end
+		end,
+		_remove = function(entity_who_picked)
+			utils.EntityRemoveAllByTag(entity_who_picked, "hardmod_interbellum")
+		end,
+	},
 }
 
 return hooks

@@ -4,7 +4,7 @@ local function distance_between(entity_a, entity_b)
 	local ax, ay = EntityGetTransform(entity_a)
 	local bx, by = EntityGetTransform(entity_b)
 
-	return utils.get_distance(ax, ay, bx, by)
+	return utils.GetDistance(ax, ay, bx, by)
 end
 
 local proj_id = GetUpdatedEntityID()

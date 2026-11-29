@@ -782,6 +782,25 @@ function utils.GetWandTipPos(shooter)
 	return wx, wy, wr, found
 end
 
+--- Teleports an entity to the target position, sets their velocity to 0, and plays vfx/sfx
+---@param entity_id entity_id ID of the entity that should be teleported
+---@param x int X value of the target destination
+---@param y int Y value of the target destination
+function utils.Teleport(entity_id, x, y)
+	local from_x, from_y = EntityGetTransform(entity_id)
+    EntitySetTransform(entity_id, x, y)
+
+    -- reset velocity
+    local vcomp = EntityGetFirstComponent(entity_id, "VelocityComponent")
+    if vcomp then
+        ComponentSetValueVector2(vcomp, "mVelocity", 0, 0)
+    end
+    
+    -- play teleport effects
+    EntityLoad("mods/noita.hardmod/files/modules/spell_variety/gfx/spells/tele_particles.xml", x, y)
+    GamePlaySound("data/audio/Desktop/projectiles.bank", "player_projectiles/teleport/destroy", x, y)
+end
+
 local _rand_y = 0
 --- Changes the current PRNG seed (`SetRandomSeed`) with the current frame *and* an increment,
 --- allowing you to use it multiple times in a single frame
@@ -807,7 +826,7 @@ end
 ---@param x2 number
 ---@param y2 number
 ---@return number
-function utils.get_distance(x1, y1, x2, y2)
+function utils.GetDistance(x1, y1, x2, y2)
 	return ((x2-x1)^2 + (y2-y1)^2)^.5
 end
 

@@ -1,5 +1,4 @@
 local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua") ---@type utils
-dofile_once("data/scripts/lib/utilities.lua")
 
 local aura = GetUpdatedEntityID()
 local owner = EntityGetRootEntity(aura)
@@ -31,7 +30,7 @@ end
 local nearby_players = EntityGetWithTag("player_unit")
 for _,player in pairs(nearby_players or {}) do
 	local px, py = EntityGetTransform(player)
-	local dist = get_distance(x, y, px, py)
+	local dist = utils.GetDistance(x, y, px, py)
 	if dist > inner_radius then
 		local dmg_comp = EntityGetFirstComponentIncludingDisabled(player, "DamageModelComponent")
 		if dmg_comp then

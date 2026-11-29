@@ -10,7 +10,7 @@ if nearby_shields then
 			if shield_comp then
 				local sx, sy = EntityGetTransform(shield)
 				local radius = ComponentGetValue2(shield_comp, "radius")
-				if utils.get_distance(x, y, sx, sy) < radius + 32 then
+				if utils.GetDistance(x, y, sx, sy) < radius + 32 then
 					local energy = ComponentGetValue2(shield_comp, "energy")
 					local recharge_speed = ComponentGetValue2(shield_comp, "recharge_speed")
 					ComponentSetValue2(shield_comp, "energy", 0)

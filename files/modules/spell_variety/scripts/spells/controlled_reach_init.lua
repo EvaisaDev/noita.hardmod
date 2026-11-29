@@ -8,7 +8,7 @@ if proj_comp then
 		local ox, oy = EntityGetTransform(owner_id)
 		local mx, my = DEBUG_GetMouseWorld()
 
-		local dist = utils.get_distance(ox, oy, mx, my)
+		local dist = utils.GetDistance(ox, oy, mx, my)
 		utils.SetInternalInt(proj_id, "controlled_reach_max_dist", dist)
 	end
 end
