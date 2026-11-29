@@ -11,7 +11,9 @@ local function try_reroll_trial_perks(x, y)
 	local nearby_perks = EntityGetInRadiusWithTag(x, y, 500, "perk")
 	for _,perk in ipairs(nearby_perks) do
 		local perk_id = utils.GetInternalString(perk, "perk_id") or ""
-		if perk_id == "HARDMOD_TIME_TRIAL" or perk_id == "HARDMOD_GLASS_HEART" then
+		if perk_id == "HARDMOD_TIME_TRIAL"
+		or perk_id == "HARDMOD_GLASS_HEART"
+		or perk_id == "HARDMOD_INTERBELLUM" then
 			-- delete the trial perk
 			local perk_x, perk_y = EntityGetTransform(perk)
 			EntityKill(perk)

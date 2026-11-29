@@ -781,6 +781,25 @@ function utils.GetWandTipPos(shooter)
 	return wx, wy, wr, found
 end
 
+--- Teleports an entity to the target position, sets their velocity to 0, and plays vfx/sfx
+---@param entity_id entity_id ID of the entity that should be teleported
+---@param x int X value of the target destination
+---@param y int Y value of the target destination
+function utils.Teleport(entity_id, x, y)
+	local from_x, from_y = EntityGetTransform(entity_id)
+    EntitySetTransform(entity_id, x, y)
+
+    -- reset velocity
+    local vcomp = EntityGetFirstComponent(entity_id, "VelocityComponent")
+    if vcomp then
+        ComponentSetValueVector2(vcomp, "mVelocity", 0, 0)
+    end
+    
+    -- play teleport effects
+    EntityLoad("mods/noita.hardmod/files/modules/spell_variety/gfx/spells/tele_particles.xml", x, y)
+    GamePlaySound("data/audio/Desktop/projectiles.bank", "player_projectiles/teleport/destroy", x, y)
+end
+
 utils.logging = false
 ---useful logger than can be enabled/disabled at will
 ---@param ... any all parameters are concatenated into one string

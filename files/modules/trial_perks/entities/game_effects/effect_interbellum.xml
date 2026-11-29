@@ -1,0 +1,24 @@
+<Entity tags="perk_entity,hardmod_interbellum,hardmod_interbellum_game_effect">
+
+    <InheritTransformComponent />
+
+    <GameEffectComponent
+        effect="CUSTOM"
+        custom_effect_id="HARDMOD_INTERBELLUM"
+    ></GameEffectComponent>
+
+    <UIIconComponent
+        icon_sprite_file="mods/noita.hardmod/files/modules/trial_perks/gfx/ui_gfx/status_effects/interbellum_overhead.png"
+        name="$hardmod_game_effect_interbellum_name"
+        description="$hardmod_game_effect_interbellum_desc"
+        display_in_hud="false"
+        display_above_head="true"
+        is_perk="false"
+    ></UIIconComponent>
+    
+    <VariableStorageComponent
+        name="filepath"
+        value_string="mods/noita.hardmod/files/modules/trial_perks/entities/game_effects/effect_interbellum.xml"
+    ></VariableStorageComponent>
+
+</Entity>

@@ -1,0 +1,16 @@
+<Entity >
+
+  <SpriteComponent 
+    _enabled="1" 
+    alpha="1" 
+    image_file="mods/noita.hardmod/files/modules/spell_variety/gfx/spells/muzzle_laser_pheromone_0$[1-5].png" 
+    next_rect_animation="muzzle"
+    rect_animation="muzzle"
+	emissive="1"
+    additive="0"
+    kill_entity_after_finished="1"
+	offset_x="5"
+	offset_y="7"
+     >
+  </SpriteComponent>
+</Entity>
