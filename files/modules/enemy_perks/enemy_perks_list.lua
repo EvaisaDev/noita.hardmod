@@ -1110,7 +1110,7 @@ enemy_perks = {
 		end,
 		func = function(self, entity_id, data)
 			GetGameEffectLoadTo(entity_id, "INVISIBILITY", true)
-			GetGameEffectLoadTo(entity_id, "REPELLING_CAPE", true)
+			GetGameEffectLoadTo(entity_id, "STAINS_DROP_FASTER", true)
 
 			local x, y = EntityGetTransform(entity_id)
 			EntityAddComponent2(entity_id, "LuaComponent", {
