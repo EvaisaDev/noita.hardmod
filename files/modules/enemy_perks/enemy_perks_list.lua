@@ -375,8 +375,9 @@ enemy_perks = {
 		biome_conditions = {
 			snowy_depths = 5,
 		},
-		condition = function(self, data) return data.ranged_ability ~= "support" end,
+		condition = function(self, data) return data.ranged_ability ~= "support" and data.ranged_ability ~= "summon" end,
 		func = function(self, entity_id, data)
+			data.ranged_ability = "attack"
 			local arms = EntityLoad("data/entities/misc/monk_arms_standalone.xml", data.x, data.y)
 			EntityAddChild(entity_id, arms)
 		end
