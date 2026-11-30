@@ -1044,3 +1044,4 @@ fix incorrect enum
 add Righteous Force spell
 remove from default perk pool
 remove heart arrow dmg
+heart arrow 3 > 5 uses
