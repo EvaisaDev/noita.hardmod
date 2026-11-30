@@ -1,0 +1,88 @@
+<Entity name="hardmod.infatuated_target">
+  
+	<Base file="data/entities/base_enemy_basic.xml" >		
+		<AnimalAIComponent
+			attack_ranged_frames_between="180"
+			attack_ranged_enabled="0"
+			attack_dash_enabled="0"
+			attack_ranged_max_distance="0"
+			can_fly="0"
+			needs_food="0"
+			>
+		</AnimalAIComponent>
+
+		<PathFindingComponent
+			can_fly="0" 
+			can_walk="0"
+			>
+		</PathFindingComponent>
+
+		<SpriteComponent
+			image_file="mods/noita.hardmod/files/modules/spell_variety/gfx/spells/infatuation_target.xml"
+			emissive="1"
+		></SpriteComponent>
+
+		<!-- <SpriteComponent 
+			_remove_from_base="1"
+		></SpriteComponent> -->
+		
+		<GenomeDataComponent 
+			herd_id="trap"
+			food_chain_rank="200"
+			is_predator="1" >
+		</GenomeDataComponent>
+
+		<DamageModelComponent
+			hp="40"
+			max_hp="40"
+		></DamageModelComponent>
+
+		<HitboxComponent 
+			_enabled="0" 
+			aabb_min_x="-5.5" 
+			aabb_max_x="5.5" 
+			aabb_min_y="-6" 
+			aabb_max_y="0" 
+			is_enemy="1" 
+			is_item="0" 
+			is_player="0" >
+		</HitboxComponent>
+
+		<CharacterDataComponent 
+			_enabled="0" 
+			climb_over_y="4" 
+			collision_aabb_min_x="-6.0" 
+			collision_aabb_max_x="6.0" 
+			collision_aabb_min_y="-10" 
+			collision_aabb_max_y="0" 
+			mass="0.4"
+			>
+	    </CharacterDataComponent>
+
+		<!-- <AudioComponent
+			file="data/audio/Desktop/animals.bank"
+			event_root="animals/firebug" >
+		</AudioComponent> -->
+
+	</Base>
+
+	<LifetimeComponent
+		lifetime="150"
+	></LifetimeComponent>
+
+	<GameEffectComponent
+		_tags="effect_protection_all"
+        effect="PROTECTION_ALL"
+        frames="-1"
+    ></GameEffectComponent >
+
+	<GameEffectComponent
+		effect="PROTECTION_FIRE"
+		frames="-1"
+	></GameEffectComponent>
+	
+	<VariableStorageComponent
+		_tags="no_gold_drop">
+	</VariableStorageComponent>
+	
+</Entity>

@@ -57,6 +57,23 @@ local function finish_glass_heart(player)
 	GlobalsSetValue("hardmod_glass_heart_start_y", "0")
 end
 
+local function finish_interbellum(player)
+	AddFlagPersistent("hardmod_interbellum_passed")
+	GlobalsSetValue("hardmod_interbellum_start_y", "0")
+
+	local px, py = EntityGetTransform(player)
+
+	-- spawn the chest
+	EntityLoad("data/entities/particles/image_emitters/perk_effect.xml", x, y)
+	GamePlaySound("data/audio/Desktop/event_cues.bank", "event_cues/chest/create", x, y)
+	EntityLoad("mods/noita.hardmod/files/modules/trial_perks/entities/props/chest_interbellum.xml", x, y)
+
+	-- final stuff
+	utils.EntityRemoveAllByTag(player, "hardmod_interbellum")
+	SwapPerkIconForSpent(player, "$hardmod_perk_interbellum_name", true)
+	GlobalsSetValue("hardmod_interbellum_start_y", "0")
+end
+
 local spawn_return_portal = false
 local nearby_players = EntityGetInRadiusWithTag(x, y, 100, "player_unit")
 if nearby_players then
@@ -65,14 +82,18 @@ if nearby_players then
 		local start_y = tonumber(GlobalsGetValue("hardmod_glass_heart_start_y")) or 0
 		if start_y ~= 0 and (y - start_y) > 600 then
 			finish_glass_heart(player)
-			spawn_return_portal = true
 		end
 
 		-- check for Time Trial
 		start_y = tonumber(GlobalsGetValue("hardmod_time_trial_start_y")) or 0
 		if start_y ~= 0 and (y - start_y) > 600 then
 			finish_time_trial(player)
-			spawn_return_portal = true
+		end
+
+		-- check for Interbellum
+		start_y = tonumber(GlobalsGetValue("hardmod_interbellum_start_y")) or 0
+		if start_y ~= 0 and (y - start_y) > 600 then
+			finish_interbellum(player)
 		end
 	end
 end
