@@ -1035,3 +1035,12 @@ make invisible enemies slightly more visible
 summoner build let's go!!!
 exclude from default perk pool for now
 split translations
+fix berserkium arrow still having friendly fire
+make Heart Arrow a pacifist chest reward instead
+make infatuation target indicator less obnoxious
+consistency
+fix incorrect enum
+... . -. -.. / .... . .-.. .--.
+add Righteous Force spell
+remove from default perk pool
+remove heart arrow dmg
