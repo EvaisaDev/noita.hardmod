@@ -1034,3 +1034,4 @@ make invisible enemies slightly more visible
 :3
 summoner build let's go!!!
 exclude from default perk pool for now
+split translations
