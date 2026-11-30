@@ -1,4 +1,4 @@
-<Entity name="hardmod.infatuated_target">
+<Entity name="hardmod.infatuated_target" tags="no_enemy_perks">
   
 	<Base file="data/entities/base_enemy_basic.xml" >		
 		<AnimalAIComponent

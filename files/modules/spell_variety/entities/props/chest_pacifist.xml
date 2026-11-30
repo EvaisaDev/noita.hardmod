@@ -1,0 +1,14 @@
+<Entity>
+
+  <Base file="data/entities/items/pickup/chest_random.xml"/>
+
+  <LuaComponent 
+    script_physics_body_modified="mods/noita.hardmod/files/modules/spell_variety/scripts/props/chest_pacifist_open.lua" 
+    execute_times="1"
+	></LuaComponent>
+  
+  <LuaComponent 
+    script_item_picked_up="mods/noita.hardmod/files/modules/spell_variety/scripts/props/chest_pacifist_open.lua"
+  ></LuaComponent>
+
+</Entity>

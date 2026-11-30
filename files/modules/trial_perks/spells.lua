@@ -33,29 +33,6 @@ hooks.new_spells = {
 			end
 		end,
 	},
-	{
-		id					= "HARDMOD_CHARMING_ARROW",
-		insert_after		= "SUMMON_EGG",
-		author 				= "modder.dani2d",
-		name				= "$hardmod_spell_charming_arrow_name",
-		description			= "$hardmod_spell_charming_arrow_desc",
-		sprite				= "mods/noita.hardmod/files/modules/spell_variety/gfx/ui_gfx/spells/charming_arrow.png",
-		related_projectiles	= { "mods/noita.hardmod/files/modules/spell_variety/entities/spells/charming_arrow.xml" },
-		type				= ACTION_TYPE_PROJECTILE,
-		spawn_probability	= "0",
-		spawn_requires_flag = "hardmod_cannot_spawn",
-		price 				= 270,
-		indulgence_price    = 500,
-		mana 				= 50,
-		max_uses 			= 5,
-		never_unlimited		= true,
-		custom_xml_file 	= "mods/noita.hardmod/files/modules/spell_variety/entities/cards/card_charming_arrow.xml",
-		action = function()
-			c.fire_rate_wait = c.fire_rate_wait + 50
-			-- c.spread_degrees = c.spread_degrees + 12
-			add_projectile( "mods/noita.hardmod/files/modules/spell_variety/entities/spells/charming_arrow.xml" )
-		end,
-	},
 }
 
 return hooks

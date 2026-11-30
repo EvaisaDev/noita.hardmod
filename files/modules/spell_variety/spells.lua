@@ -224,6 +224,39 @@ return {
 			end,
 		},
 		{
+			id					= "HARDMOD_RIGHTEOUS_FORCE",
+			author 				= "modder.dani2d",
+			insert_after		= "HARDMOD_SPELL_DAMAGE_DOUBLE",
+			name				= "$hardmod_spell_righteous_force_name",
+			description			= "$hardmod_spell_righteous_force_desc",
+			sprite				= root.."gfx/ui_gfx/spells/righteous_force.png",
+			type				= ACTION_TYPE_MODIFIER,
+			spawn_probabilty    = "0",
+			spawn_requires_flag = "hardmod_cannot_spawn",
+			price				= 200,
+			mana				= 5,
+			action = function()
+				-- c.fire_rate_wait = c.fire_rate_wait + 5
+				-- shot_effects.recoil_knockback = shot_effects.recoil_knockback + 10.0
+				c.extra_entities = c.extra_entities .. root .. "entities/spells/righteous_force.xml,"
+				if reflecting then
+					c.damage_projectile_add = c.damage_projectile_add + 0.4
+					return
+				end
+
+				local helpless_kills = tonumber(GlobalsGetValue("hardmod.judgement.kills", "0")) or 0
+				if helpless_kills == 0 then
+					c.extra_entities = c.extra_entities .. root.."gfx/spells/tinyspark_gold.xml,"
+				elseif helpless_kills < 10 then
+					c.extra_entities = c.extra_entities .. root.."gfx/spells/tinierspark_gold.xml,"
+				else
+					c.extra_entities = c.extra_entities .. "data/entities/particles/tinyspark_red.xml,"
+				end
+
+				draw_actions(1, true)
+			end,
+		},
+		{
 			id                  = "HARDMOD_RECHARGE_SHIELD",
 			insert_after		= "ENERGY_SHIELD_SECTOR",
 			author 				= "modder.dani2d",
@@ -310,6 +343,30 @@ return {
 
 				add_projectile(root.."entities/spells/giga_chainsaw.xml")
 			end
+		},
+		{
+			id					= "HARDMOD_CHARMING_ARROW",
+			insert_after		= "SUMMON_EGG",
+			author 				= "modder.dani2d",
+			name				= "$hardmod_spell_charming_arrow_name",
+			description			= "$hardmod_spell_charming_arrow_desc",
+			sprite				= "mods/noita.hardmod/files/modules/spell_variety/gfx/ui_gfx/spells/charming_arrow.png",
+			related_projectiles	= { "mods/noita.hardmod/files/modules/spell_variety/entities/spells/charming_arrow.xml" },
+			type				= ACTION_TYPE_PROJECTILE,
+			spawn_probability	= "0",
+			spawn_requires_flag = "hardmod_cannot_spawn",
+			price 				= 270,
+			indulgence_price    = 500,
+			mana 				= 50,
+			max_uses 			= 3,
+			never_unlimited		= true,
+			custom_xml_file 	= "mods/noita.hardmod/files/modules/spell_variety/entities/cards/card_charming_arrow.xml",
+			action = function()
+				c.fire_rate_wait = c.fire_rate_wait + 50
+				-- c.spread_degrees = c.spread_degrees + 12
+
+				add_projectile( "mods/noita.hardmod/files/modules/spell_variety/entities/spells/charming_arrow.xml" )
+			end,
 		},
 	}
 }
