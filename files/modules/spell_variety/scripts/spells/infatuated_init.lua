@@ -1,5 +1,7 @@
 local utils = dofile_once( "mods/noita.hardmod/lib/utilities.lua" ) ---@type utils
 
+local EFFECT_DURATION = 7200
+
 local effect = GetUpdatedEntityID()
 local owner = EntityGetRootEntity(effect)
 local x, y = EntityGetTransform(owner)
@@ -22,29 +24,6 @@ utils.SetInternalBool(owner, "hardmod_was_infatuated", true)
 local player = EntityGetClosestWithTag(x, y, "player_unit")
 if not player then return end
 utils.SetInternalInt(owner, "hardmod_infatuated_with", player)
-
--- give the player an indication of how long the effect will last
-local game_effect = utils.EntityGetChildByName(owner, "hardmod.infatuation")
-if game_effect ~= nil then
-	local ge_comp = EntityGetFirstComponentIncludingDisabled(game_effect, "GameEffectComponent")
-	if ge_comp ~= nil then
-		ComponentSetValue2(ge_comp, "frames", COOLDOWN_DURATION)
-	end
-	local lt_comp = EntityGetFirstComponentIncludingDisabled(game_effect, "LifetimeComponent")
-	if lt_comp ~= nil then
-		ComponentSetValue2(lt_comp, "kill_frame", GameGetFrameNum() + COOLDOWN_DURATION)
-	end
-
-	-- if so, reset the status effect and don't trigger the rest of this script
-	return
-else
-	-- don't apply the cooldown to enemies
-	if EntityHasTag(owner, "player_unit") then
-		LoadGameEffectEntityTo(owner,
-			"mods/noita.hardmod/files/modules/vanilla_bosses/entity/status_effects/effect_gold_shield_cooldown.xml"
-		)
-	end
-end
 
 -- give entities a chance to resist infatuation and turn berserk instead, based on (mainly) their max HP
 local is_shop_guardian = EntityHasTag(owner, "necromancer_shop")
@@ -93,7 +72,21 @@ if make_berserk then
 end
 
 if infatuate then
-	LoadGameEffectEntityTo(player, "mods/noita.hardmod/files/modules/spell_variety/entities/status_effects/status_infatuation.xml")
+	-- apply the player status if it doesn't exist already
+	local player_infat_status = utils.EntityGetChildByName(player, "hardmod.infatuation")
+	if player_infat_status == nil then
+		player_infat_status = LoadGameEffectEntityTo(player, "mods/noita.hardmod/files/modules/spell_variety/entities/status_effects/status_infatuation.xml")
+	end
+
+	-- reset the status effect's timers
+	local ge_comp = EntityGetFirstComponentIncludingDisabled(player_infat_status, "GameEffectComponent")
+	if ge_comp ~= nil then
+		ComponentSetValue2(ge_comp, "frames", EFFECT_DURATION)
+	end
+	local lt_comp = EntityGetFirstComponentIncludingDisabled(player_infat_status, "LifetimeComponent")
+	if lt_comp ~= nil then
+		ComponentSetValue2(lt_comp, "kill_frame", GameGetFrameNum() + EFFECT_DURATION)
+	end
 else
 	ComponentSetValue2(EntityGetFirstComponentIncludingDisabled(effect, "GameEffectComponent"), "frames", 1)
 end
