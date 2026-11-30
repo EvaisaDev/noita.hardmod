@@ -231,8 +231,8 @@ return {
 			description			= "$hardmod_spell_righteous_force_desc",
 			sprite				= root.."gfx/ui_gfx/spells/righteous_force.png",
 			type				= ACTION_TYPE_MODIFIER,
-			spawn_level 		= "1,2,3",
-			spawn_probabilty    = "0.3,0.4,0.5",
+			spawn_probabilty    = "0",
+			spawn_requires_flag = "hardmod_cannot_spawn",
 			price				= 200,
 			mana				= 5,
 			action = function()
