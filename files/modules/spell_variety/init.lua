@@ -11,4 +11,11 @@ utils.patchifile("data/entities/animals/boss_limbs/boss_limbs_death.lua", {
 	},
 })
 
+utils.patchifile("data/scripts/buildings/workshop_trigger_check_stats.lua", {
+	{
+		from = [[local eid = EntityLoad( "data/entities/items/pickup/chest_random.xml", sx, sy )]],
+		to = [[local eid = EntityLoad( "mods/noita.hardmod/files/modules/spell_variety/entities/props/chest_pacifist.xml", sx, sy )]]
+	},
+})
+
 return {}
