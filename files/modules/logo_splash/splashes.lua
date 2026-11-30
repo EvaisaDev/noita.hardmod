@@ -109,7 +109,7 @@ local splashes = {
 	"i bet it was yui",
 	"harmod",
 	"pollen is stored in the hamis",
-	"Featuring mechanics Apotheosis would shamelessly steal 3 years prior",
+	"Featuring mechanics Apotheosis would\nshamelessly steal 3 years prior",
 	"Happy Hallow- what? What do you mean the deadline changed??",
 	"Happy Month-in-between-halloween-and-christmas!",
 	"We have so much left to sing!",

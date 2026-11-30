@@ -15,11 +15,6 @@ local blood_perk_check = function(self, data)
 	end
 end
 
-local function is_projectile_immune(self, data)
-	return not (data.dmc and ComponentObjectGetValue2(data.dmc, "damage_multipliers", "projectile") > 0
-		and GameGetGameEffectCount(data.target_enemy, "PROTECTION_PROJECTILE") == 0)
-end
-
 local function no_nearby_giant_auras(self, data)
 	local x, y = EntityGetTransform(data.target_enemy)
 	return #EntityGetInRadiusWithTag(x, y, 300, "hardmod_giant_eperk_aura") == 0
@@ -39,7 +34,7 @@ local function spawn_on_death_blacklist(self, data)
 	--	if data.how_many_of_each_perk[banned_perk] then return end
 	--end
 
-	return not banned_creatures[EntityGetFilename(data.target_enemy)]
+	return not banned_creatures[data.filename]
 end
 
 local function split_string(inputstr, sep)
@@ -290,6 +285,7 @@ enemy_perks = {
 		name = "$hardmod_eperk_quantum_clones_name",
 		description = "$hardmod_eperk_quantum_clones_desc",
 		weight = 1,
+		stack_multiplier = 1.5,
 		max = 5,
 		min_level = 4,
 		not_boss = true,
@@ -319,7 +315,7 @@ enemy_perks = {
 			local gang = {entity_id}
 			local clones_to_make = data.how_many_of_each_perk[self.id]
 			for i = 1, clones_to_make do
-				local clone = EntityLoad(EntityGetFilename(entity_id), data.x, data.y)
+				local clone = EntityLoad(data.filename, data.x, data.y)
 				EntityAddTag(clone, "hardmod_blessed")
 				for _,cbc in ipairs(EntityGetComponentIncludingDisabled(clone, "CameraBoundComponent") or {}) do
 					EntityRemoveComponent(clone, cbc)
@@ -379,8 +375,9 @@ enemy_perks = {
 		biome_conditions = {
 			snowy_depths = 5,
 		},
-		condition = function(self, data) return data.animal_ranged_ability ~= "support" end,
+		condition = function(self, data) return data.ranged_ability ~= "support" and data.ranged_ability ~= "summon" end,
 		func = function(self, entity_id, data)
+			data.ranged_ability = "attack"
 			local arms = EntityLoad("data/entities/misc/monk_arms_standalone.xml", data.x, data.y)
 			EntityAddChild(entity_id, arms)
 		end
@@ -397,7 +394,7 @@ enemy_perks = {
 			sandcave = 10,
 			hell = 10,
 		},
-		requires_animal_ranged_ability = "attack",
+		requires_ranged_ability = "attack",
 		func = function(self, entity_id, data)
 			GetGameEffectLoadTo(entity_id, "PROTECTION_FIRE", false)
 
@@ -425,12 +422,12 @@ enemy_perks = {
 		biome_conditions = {
 			sky = 8,
 		},
-		requires_animal_ranged_ability = "attack",
+		requires_ranged_ability = "attack",
 		condition = function(self, data)
 			return data.animal_ranged_cooldown >= 60 and not EntityHasTag(data.target_enemy, "thundermage")
 		end,
 		func = function(self, entity_id, data)
-			if not is_projectile_immune(self, data) then GetGameEffectLoadTo(entity_id, "PROTECTION_ELECTRICITY", false) end
+			if not data.is_projectile_immune then GetGameEffectLoadTo(entity_id, "PROTECTION_ELECTRICITY", false) end
 			EntityAddComponent2(entity_id, "LuaComponent", {
 				script_shot = dir.."scripts/thunderlord_on_shot.lua",
 				execute_every_n_frame = -1,
@@ -446,7 +443,7 @@ enemy_perks = {
 		biome_conditions = {
 			sky = 2,
 		},
-		requires_animal_ranged_ability = "attack",
+		requires_ranged_ability = "attack",
 		func = function(self, entity_id, data)
 			GetGameEffectLoadTo(entity_id, "KNOCKBACK_IMMUNITY", false)
 			EntityAddComponent2(entity_id, "LuaComponent", {
@@ -461,7 +458,7 @@ enemy_perks = {
 		description = "$hardmod_eperk_dark_flames_desc",
 		weight = 2,
 		max = 1,
-		requires_animal_ranged_ability = "attack",
+		requires_ranged_ability = "attack",
 		biome_conditions = {
 			magical_temple = 4,
 			temple_of_the_art = 8,
@@ -484,7 +481,7 @@ enemy_perks = {
 		weight = 3,
 		priority = 7,
 		max = 1,
-		requires_animal_ranged_ability = "attack",
+		requires_ranged_ability = "attack",
 		func = function(self, entity_id, data)
 			EntityAddComponent2(entity_id, "LuaComponent", {
 				script_shot = dir.."generated/curser_shot.lua",
@@ -500,7 +497,7 @@ enemy_perks = {
 		priority = 16,
 		max = 1,
 		min_level = 2,
-		requires_animal_ranged_ability = true, --honestly this with support/summoner sounds funny
+		requires_ranged_ability = true, --honestly this with support/summoner sounds funny
 		func = function(self, entity_id, data)
 			EntityAddComponent2(entity_id, "LuaComponent", {
 				script_shot = dir.."generated/teleport_curser_shot.lua",
@@ -531,7 +528,7 @@ enemy_perks = {
 		priority = 7,
 		max = 1,
 		min_level = 3,
-		requires_animal_ranged_ability = "attack",
+		requires_ranged_ability = "attack",
 		func = function(self, entity_id, data)
 			EntityAddComponent2(entity_id, "LuaComponent", {
 				script_shot = dir.."generated/homing_curser_shot.lua",
@@ -597,7 +594,7 @@ enemy_perks = {
 			powerplant = 8,
 		},
 		condition = function(self, data)
-			return not (EntityHasTag(data.target_enemy, "thundermage") or is_projectile_immune(self, data))
+			return not (EntityHasTag(data.target_enemy, "thundermage") or data.is_projectile_immune)
 		end,
 		func = function(self, entity_id, data)
 			GetGameEffectLoadTo(entity_id, "PROTECTION_ELECTRICITY", false)
@@ -616,6 +613,8 @@ enemy_perks = {
 		name = "$hardmod_eperk_magic_resistance_name",
 		description = "$hardmod_eperk_magic_resistance_desc",
 		weight = 7,
+		level_add_weight = .1,
+		level_add_weight_max = 12,
 		priority = 12,
 		requires_dmc = true,
 		biome_conditions = {
@@ -623,7 +622,7 @@ enemy_perks = {
 			temple_of_the_art = 10,
 			wizards_den = 10,
 		},
-		condition = function(...) return not is_projectile_immune(...) end,
+		condition = function(self, data) return not data.is_projectile_immune end,
 		func = function(self, entity_id, data)
 			ComponentObjectSetValue2(data.dmc, "damage_multipliers", "projectile",
 				ComponentObjectGetValue2(data.dmc, "damage_multipliers", "projectile") * .5
@@ -640,7 +639,7 @@ enemy_perks = {
 		max = 1,
 		requires_dmc = true,
 		condition = function(self, data)
-			return GameGetGameEffectCount(data.target_enemy, "PROTECTION_EXPLOSION") == 0 and not is_projectile_immune(self, data) end,
+			return GameGetGameEffectCount(data.target_enemy, "PROTECTION_EXPLOSION") == 0 and not data.is_projectile_immune end,
 		func = function(self, entity_id, data)
 			GetGameEffectLoadTo(entity_id, "PROTECTION_EXPLOSION", false)
 		end
@@ -661,7 +660,7 @@ enemy_perks = {
 			hell = 6,
 		},
 		condition = function(self, data)
-			return GameGetGameEffectCount(data.target_enemy, "PROTECTION_FREEZE") == 0 and not is_projectile_immune(self, data)
+			return GameGetGameEffectCount(data.target_enemy, "PROTECTION_FREEZE") == 0 and not data.is_projectile_immune
 		end,
 		func = function(self, entity_id, data)
 			GetGameEffectLoadTo(entity_id, "PROTECTION_FREEZE", false)
@@ -735,6 +734,7 @@ enemy_perks = {
 		name = "$hardmod_eperk_lava_blood_name",
 		description = "$hardmod_eperk_lava_blood_desc",
 		weight = 3,
+		level_add_weight = -.15,
 		priority = 5,
 		max = 1,
 		unique_slot = "blood",
@@ -811,6 +811,7 @@ enemy_perks = {
 		name = "$hardmod_eperk_polymorph_blood_name",
 		description = "$hardmod_eperk_polymorph_blood_desc",
 		weight = .1,
+		level_add_weight = 0.05,
 		priority = 15,
 		max = 1,
 		min_level = 6,
@@ -1352,7 +1353,7 @@ enemy_perks = {
 			local factions = "mage,mage_swapper,ghost,"
 			local creatures = { "/monk.xml", }
 
-			local strparts = split_string(EntityGetFilename(data.target_enemy), "/")
+			local strparts = split_string(data.filename, "/")
 			local filename = strparts[#strparts]
 			local filename_match = false
 			for _,creature_name in ipairs(creatures) do
@@ -1360,7 +1361,7 @@ enemy_perks = {
 					filename_match = true
 				end
 			end
-			local ranged_ability = data.animal_ranged_ability
+			local ranged_ability = data.ranged_ability
 			return (ranged_ability and ranged_ability ~= "summon")
 				and (string.find(factions, HerdIdToString(utils.GetHerdID(data.target_enemy)))
 				or filename_match) and not EntityHasTag(data.target_enemy, "wand_ghost")
@@ -1463,8 +1464,6 @@ enemy_perks = {
 		max = 1,
 		min_level = 7,
 		func = function(self, entity_id, data)
-			-- print( "spawning ghost" )
-
 			local entity_ghost = EntityLoad("data/entities/animals/ghost.xml", data.x, data.y)
 
 			local ghost_comp = EntityGetFirstComponent(entity_ghost, "GhostComponent")
@@ -1517,7 +1516,6 @@ for i,perk in ipairs(enemy_perks) do
 	perk.level_add_weight_max = perk.level_add_weight_max or perk.weight * 10
 	perk.stack_multiplier = perk.stack_multiplier or 1.15 --default 15% stack multiplier, eg 10 stacks would multiply the base weight by ~4x
 	perk.priority = (perk.priority or 0) + i*0.001
-	if perk.requires_animal_ai_component == nil then perk.requires_animal_ai_component = not not (perk.requires_animal_ranged_ability) end
 	perk.sprite = ModDoesFileExist(perk.sprite or "") and perk.sprite
 		or ModDoesFileExist(sprites_path..id:lower()..".png") and sprites_path..id:lower()..".png"
 		or "mods/noita.hardmod/files/modules/enemy_perks/perk_sprites/missing.png"
