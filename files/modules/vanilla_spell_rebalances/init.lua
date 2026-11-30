@@ -64,6 +64,7 @@ end
 for file in nxml.edit_file("data/entities/projectiles/deck/arrow.xml") do
 	for comp in file:each_of("ProjectileComponent") do
 		comp:set("friendly_fire", false)
+		comp:set("collide_with_shooter_frames", -1)
 	end
 end
 
