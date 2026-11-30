@@ -358,7 +358,7 @@ return {
 			price 				= 270,
 			indulgence_price    = 500,
 			mana 				= 50,
-			max_uses 			= 3,
+			max_uses 			= 5,
 			never_unlimited		= true,
 			custom_xml_file 	= "mods/noita.hardmod/files/modules/spell_variety/entities/cards/card_charming_arrow.xml",
 			action = function()
