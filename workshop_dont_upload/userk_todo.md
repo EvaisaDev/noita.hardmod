@@ -5,8 +5,9 @@
   - should be viable, but not easy one-shotting everything in second floor consistently?
   - specifics can be hammered out later, would just like it to be viable damage without being too powerful
 - Add Parallel Parity module
-- Look into improving early-game mobility
-	- This has been done via guaranteed Hastium basin in stage 2, though more options isnt a terrible idea, wait and observe on this topic for now
+- Improve mobility options besides just small tp?
+	- Added a guaranteed Hastium basin in stage 2, but its not a consistent solution- its a strong but limited solution
+  - Yui has also improved Hook Bolt to be useable
 - remove item immunities perk if apotheosis is enabled?
 - fix zerk strat (i have a plan :> (concrete))
 - move food poisoning immunity to EYV and make sure it works with vomit eperk
@@ -14,6 +15,11 @@
 - make passive spells always active in item slots with Spells materialised
 - fix Tannerkivi not working with Amplified Items
   - Move up relevant components to core item level?
+- immunities feel too unreliable?
+  - Make immunities grant resistance in addition to immunity, resistance acts as a fallback for when Aave disables immunities
+    - Need to rework Amplified Items a bit to make it work with this, integrate a new amplified items tags
+  - Rework Exploding Corpses explosions to not harm the player regardless of Explosion Immunity using `ragdoll_effect="CUSTOM_RAGDOLL_ENTITY"` and `ragdoll_effect_custom_entity_file`
+  - Disable Electricity's charge stuff when immunity is gone?
 
 ## Enemy Perk Ideas
 - Mass Chaotic Polymorph on death
@@ -30,8 +36,6 @@
 - thundercharge on death
 - flummox projectiles 13~15s
 - swapper projectiles
-- material immunity
-  - covered by Rival?
 - extra projectiles
 - iframes
 - some stuff with darkness?

@@ -22,9 +22,9 @@ local enemy_perks_indexed = {}
 ---@field not_boss bool? blacklists bosses from gaining this perk
 ---@field not_shop_guardian bool? blacklists stevari and skoude from gaining this perk
 ---@field requires_dmc boolean? what it says on the tin
----@field requires_animal_ai_component boolean? what it says on the tin, if nil then will double check for other animalaicomp-related requirements
+---@field requires_animal_ai_comp boolean? what it says on the tin, if nil then will double check for other animalaicomp-related requirements
+---@field requires_ranged_ability true|string?
 ---@field max integer? max number of this perk an enemy can have
----@field requires_animal_ranged_ability true|boolean?
 ---@field biome_conditions table? custom condition functions that run if the target_enemy is in the keyed biome, if value is a number it will set the perk weight to that value
 ---@field condition function? if added, this function must return true, is passed the `data` table
 ---@field func function? function that actually does the stuff, is passed the `data` table
@@ -90,6 +90,14 @@ utilities.biome_levels = {
 	}
 }
 
+local summoners = {
+	["data/entities/animals/bigbat.xml"] = true,
+	["data/entities/animals/giant.xml"] = true,
+	["data/entities/animals/coward.xml"] = true,
+	["data/entities/animals/rainforest/coward.xml"] = true,
+	["data/entities/animals/vault/coward.xml"] = true,
+}
+
 for biome,data in pairs(utilities.biome_levels) do
 	if type(data) == "number" then
 		utilities.biome_levels[biome] = {
@@ -108,11 +116,11 @@ function utilities.select_random_perk(t, data)
 		local max, min_level, max_level = entry.max, entry.min_level, entry.max_level
 
 		if entry.requires_dmc and not data.dmc then goto continue end
-		if entry.requires_animal_ai_component and not data.animal_ai_comp then goto continue end
-		if entry.requires_animal_ranged_ability then
-			if not data.animal_ranged_ability then goto continue
-			elseif type(entry.requires_animal_ranged_ability) == "string"
-				and entry.requires_animal_ranged_ability ~= data.animal_ranged_ability then goto continue
+		if entry.requires_animal_ai_comp and not data.animal_ai_comp then goto continue end
+		if entry.requires_ranged_ability then
+			if not data.ranged_ability then goto continue
+			elseif type(entry.requires_ranged_ability) == "string"
+				and entry.requires_ranged_ability ~= data.ranged_ability then goto continue
 			end
 		end
 
@@ -213,22 +221,18 @@ function utilities.give_enemy_perks(entity_id, perks_to_give, data)
 	data.already_held_perks = already_held_perks
 	data.how_many_of_each_perk = how_many_of_each_perk
 
-	data.filename = EntityGetFilename(entity_id)
 	data.dmc = EntityGetFirstComponent(entity_id, "DamageModelComponent")
+	data.is_projectile_immune = not (data.dmc and ComponentObjectGetValue2(data.dmc, "damage_multipliers", "projectile") > 0
+		and GameGetGameEffectCount(data.target_enemy, "PROTECTION_PROJECTILE") == 0)
 	data.animal_ai_comp = EntityGetFirstComponent(entity_id, "AnimalAIComponent")
 	if data.animal_ai_comp then
 		if ComponentGetValue2(data.animal_ai_comp, "attack_ranged_enabled") then
-			local summoners = {
-				["data/entities/animals/bigbat.xml"] = true,
-				["data/entities/animals/giant.xml"] = true,
-			}
-
 			if summoners[data.filename] then
-				data.animal_ranged_ability = "summon"
+				data.ranged_ability = "summon"
 			elseif ComponentGetValue2(data.animal_ai_comp, "tries_to_ranged_attack_friends") then
-				data.animal_ranged_ability = "support"
+				data.ranged_ability = "support"
 			else
-				data.animal_ranged_ability = "attack"
+				data.ranged_ability = "attack"
 			end
 			data.animal_ranged_cooldown = ComponentGetValue2(data.animal_ai_comp, "attack_ranged_frames_between")
 		end

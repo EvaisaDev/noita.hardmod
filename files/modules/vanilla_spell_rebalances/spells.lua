@@ -308,7 +308,7 @@ hooks.spell_patches = {
 		action = function()
 			add_projectile("data/entities/projectiles/deck/pollen.xml")
 			c.fire_rate_wait = c.fire_rate_wait + 2
-			c.spread_degrees = c.spread_degrees + 10
+			c.spread_degrees = c.spread_degrees + 7.5
 		end
 	},
 	["FLAMETHROWER"] = { -- damage is also changed in damage.lua

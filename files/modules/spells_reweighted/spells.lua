@@ -45,7 +45,7 @@ hooks.spell_patches = {
 	["LASER_EMITTER_FOUR"] = { spawn_level = "3,4,5", spawn_probability = "0.2,0.5,0.7" },
 	["TENTACLE"] = { mana = 40, spawn_level = "5,6", spawn_probability = "0.5,0.5" },
 	["TENTACLE_TIMER"] = { mana = 40, spawn_level = "5,6", spawn_probability = "0.5,0.5" },
-	["BUCKSHOT"] = { mana = 40 },
+	["BUCKSHOT"] = { mana = 30 },
 	["MIST_SLIME"] = { mana = 50 },
 	["LIFETIME"] = { mana = 20 },
 	["LIFETIME_DOWN"] = { mana = 15 },

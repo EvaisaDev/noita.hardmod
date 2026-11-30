@@ -347,7 +347,7 @@ hardmod_spell_pinpointer_desc,"Gives your wand a handy sightline for aiming, low
 hardmod_spell_inhibitor_name,Inhibitor,Ингибитор,,,,,,,,,,,,
 hardmod_spell_inhibitor_desc,Prevents perk effects from applying to the wand,"Не позволяет эффектам перков применяться к заклинаниям в жезле.",,,,,,,,,,,,
 hardmod_perk_summon_toolbox_name,Summon Toolbox,Набор инструментов,,,,,,,,,,,,
-hardmod_perk_summon_toolbox_desc,"You gain a toolbox containing random upgrades for your wands.\nVisiting new biomes with it generates new spells.","Вы получите набор инструментов, который будет содержать в себе случайные улучшения для ваших жезлов.\nПосещение новых биомов будет генерировать новые заклинания.",,,,,,,,,,,,
+hardmod_perk_summon_toolbox_desc,"You gain a special wand containing random upgrades for your wands.\nVisiting new biomes with it generates new spells.","Вы получите набор инструментов, который будет содержать в себе случайные улучшения для ваших жезлов.\nПосещение новых биомов будет генерировать новые заклинания.",,,,,,,,,,,RU_CHECK,
 hardmod_spell_upgrade_capacity_name,Upgrade: Capacity,Улучшение: Ёмкость,,,,,,,,,,,,
 hardmod_spell_upgrade_capacity_desc,Drag onto a wand to give it one extra spell slot,"Перетащите в жезл, чтобы дать ему один дополнительный слот",,,,,,,,,,,,
 hardmod_spell_upgrade_fire_rate_name,Upgrade: Fire Rate,Улучшение: Скорость стрельбы,,,,,,,,,,,,

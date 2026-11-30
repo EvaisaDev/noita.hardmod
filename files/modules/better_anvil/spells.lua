@@ -11,6 +11,7 @@ hooks.new_spells = {
 		spawn_probability = "0",
 		not_progress = true,
 		mana = 0,
+		custom_xml_file = "data/entities/items/pickup/summon_portal_broken.xml",
 		action = function()
 			if reflecting then return end
 			-- todo: it'd be funny to actually turn this into a usable projectile or smth

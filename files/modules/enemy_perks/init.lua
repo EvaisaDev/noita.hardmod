@@ -84,61 +84,93 @@ hooks.mod_post_init = function() --run later for appends
 	update_perk_unlock_states()
 end
 
+local tag_whitelist = {
+	"enemy",
+	"polymorphed",
+}
+local tag_blacklist = {
+	"hardmod_blessed",
+	"no_enemy_perks",
+}
+local entity_whitelist = {
+	["data/entities/buildings/ghost_crystal.xml"] = true
+}
+local entity_blacklist = {
+
+}
+
 hooks.new_eid = function(entity_id)
+	local data = { filename = EntityGetFilename(entity_id) }
+
 	if ModIsEnabled("Apotheosis") then
-		if EntityGetFilename(entity_id):find("mods/Apotheosis/data/entities/animals/psychotic/") then
+		if data.filename:find("mods/Apotheosis/data/entities/animals/psychotic/") then
 			return
 		end
 	end
 
-	if (EntityHasTag(entity_id, "enemy") or EntityHasTag(entity_id, "polymorphed")) and not (EntityHasTag(entity_id, "hardmod_blessed") or EntityHasTag(entity_id, "no_enemy_perks")) then
-		local is_boss = EntityHasTag(entity_id, "boss")
-		local is_shop_guardian = EntityHasTag(entity_id, "necromancer_shop")
-		local x, y = EntityGetTransform(entity_id)
-		local biome = biome_index[DebugBiomeMapGetFilename(x, y)]
-		local num = 0
-
-
-		local biome_data = eperk_utils.biome_levels[biome] or eperk_utils.biome_levels.default_biome_data
-		if biome_data.custom_func then
-			num = biome_data:custom_func(entity_id, x, y) or num
+	local grant_perks
+	if entity_whitelist[data.file] then grant_perks = true
+	else
+		for _,tag in ipairs(tag_whitelist) do
+			if EntityHasTag(entity_id, tag) then grant_perks = true break end
 		end
-
-		local level = (is_boss and 5 or biome_data.level) --if is_boss, override biome level
-			+ (tonumber(SessionNumbersGetValue("NEW_GAME_PLUS_COUNT")) or 0)*2 -- + NG+ iteration
-			+ (math.abs(GetParallelWorldPosition(x, y)) * 3) -- +3 per PW
-		if biome_data.do_recursive_roll ~= false then
-			for _=1, level do
-				local function plus_one_perk()
-					if Random() <= base_perk_chance then
-						num = num + 1
-						plus_one_perk()
-					end
-				end
-				plus_one_perk()
-			end
-		end
-
-		if biome_data.range then
-			num = num + Random(biome_data.range[1], biome_data.range[2])
-		end
-
-
-		--if not biome_levels[biome] then print(biome) end --use to find biomes not yet assigned levels
-		--num = 1
-		local data = {
-			x = x, y = y,
-			biome = biome,
-			level = level,
-			target_enemy = entity_id,
-			player = _g.player,
-			player_poly_identity = _g.player_poly_identity,
-			is_boss = is_boss,
-			is_shop_guardian = is_shop_guardian,
-		}
-
-		eperk_utils.give_enemy_perks(entity_id, num, data)
 	end
+
+	if entity_blacklist[data.file] then return end
+		for _,tag in ipairs(tag_blacklist) do
+			if EntityHasTag(entity_id, tag) then return end
+		end
+	if not grant_perks then return end
+
+	local is_boss = EntityHasTag(entity_id, "boss")
+	local is_shop_guardian = EntityHasTag(entity_id, "necromancer_shop")
+	local x, y = EntityGetTransform(entity_id)
+	local biome = biome_index[DebugBiomeMapGetFilename(x, y)]
+	local num = 0
+
+
+	local biome_data = eperk_utils.biome_levels[biome] or eperk_utils.biome_levels.default_biome_data
+	if biome_data.custom_func then
+		num = biome_data:custom_func(entity_id, x, y) or num
+	end
+
+	local pwx,pwy = GetParallelWorldPosition(x, y)
+	local level = (is_boss and 5 or biome_data.level) --if is_boss, override biome level
+		+ (tonumber(SessionNumbersGetValue("NEW_GAME_PLUS_COUNT")) or 0)*5 -- + NG+ iteration
+		+ ((math.abs(pwx) + math.abs(pwy)) * 3) -- +3 per PW
+	if biome_data.do_recursive_roll ~= false then
+		for _=1, level do
+			local function plus_one_perk()
+				if Random() <= base_perk_chance then
+					num = num + 1
+					plus_one_perk()
+				end
+			end
+			plus_one_perk()
+		end
+	end
+
+	if biome_data.range then
+		num = num + Random(biome_data.range[1], biome_data.range[2])
+	end
+
+
+	--if not biome_levels[biome] then print(biome) end --use to find biomes not yet assigned levels
+	--num = 1
+	data = {
+		filename = data.filename,
+
+		x = x, y = y,
+		biome = biome,
+		level = level,
+		target_enemy = entity_id,
+		player = _g.player,
+		player_poly_identity = _g.player_poly_identity,
+		is_boss = is_boss,
+		is_shop_guardian = is_shop_guardian,
+	}
+
+	eperk_utils.give_enemy_perks(entity_id, num, data)
 end
 
 
