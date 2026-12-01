@@ -38,7 +38,7 @@
 		radius="36" >
 	</CellEaterComponent> -->
 
-	<MagicConvertMaterialComponent
+	<!-- <MagicConvertMaterialComponent
 		radius="36"
 		is_circle="1"
 		steps_per_frame="300"
@@ -46,7 +46,7 @@
 		to_material="rock_static_cursed"
 		loop="1"
 		kill_when_finished="0" >
-	</MagicConvertMaterialComponent>
+	</MagicConvertMaterialComponent> -->
 
 	<DamageModelComponent 
 		_enabled="1" 
@@ -59,8 +59,8 @@
 		hp="3680"
 		materials_damage="1" 
 		ragdoll_filenames_file=""
-		blood_material="hardmod_cursed_liquid"
-		blood_spray_material="hardmod_cursed_liquid"
+		blood_material="material_darkness"
+		blood_spray_material="material_darkness"
 		blood_multiplier="0.6"
 		ragdoll_offset_y="-6"
 		blood_sprite_directional="data/particles/bloodsplatters/bloodsplatter_directional_purple_$[1-3].xml"
@@ -253,7 +253,7 @@
 		 >
 	</SpriteComponent>
 
-	<SpriteComponent 
+	<!-- <SpriteComponent 
 		_tags="health_bar_back,ui,no_hitbox"
 		_enabled="1" 
 		alpha="1" 
@@ -293,7 +293,7 @@
 		emissive="1"
 		never_ragdollify_on_death="1"
 		z_index="-9000" >
-	</SpriteComponent>
+	</SpriteComponent> -->
 		
 	<LightComponent 
 		_enabled="1" 
@@ -350,8 +350,8 @@
 		</SpriteComponent>
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="18"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="2"
 			>
 		</LuaComponent>
 	</Entity>
@@ -384,8 +384,8 @@
 		</SpriteComponent>
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="22"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="6"
 			>
 		</LuaComponent>
 	</Entity>
@@ -418,8 +418,8 @@
 		</SpriteComponent>
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="21"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="6"
 			>
 		</LuaComponent>
 	</Entity>
@@ -452,8 +452,8 @@
 		</SpriteComponent>
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="19"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="6"
 			>
 		</LuaComponent>
 	</Entity>
@@ -486,8 +486,8 @@
 		</SpriteComponent>
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="23"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="6"
 			>
 		</LuaComponent>
 	</Entity>
@@ -520,8 +520,8 @@
 		</SpriteComponent>
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="20"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="6"
 			>
 		</LuaComponent>
 	</Entity>
@@ -554,8 +554,8 @@
 		</SpriteComponent>
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="22"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="6"
 			>
 		</LuaComponent>
 	</Entity>
@@ -588,8 +588,8 @@
 		</SpriteComponent>
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="21"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="6"
 			>
 		</LuaComponent>
 	</Entity>
@@ -622,8 +622,8 @@
 		</SpriteComponent>
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="19"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="6"
 			>
 		</LuaComponent>
 	</Entity>
@@ -656,8 +656,8 @@
 		</SpriteComponent>
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="18"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="6"
 			>
 		</LuaComponent>
 	</Entity>
@@ -700,8 +700,8 @@
 		</MagicConvertMaterialComponent> -->
 		
 		<LuaComponent
-			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_stain.lua"
-			execute_every_n_frame="20"
+			script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/enemies/maggot_ghostly_curse_dmg.lua"
+			execute_every_n_frame="6"
 			>
 		</LuaComponent>
 	</Entity>

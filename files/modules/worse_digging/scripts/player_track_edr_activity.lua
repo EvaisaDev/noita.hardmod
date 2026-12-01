@@ -6,12 +6,15 @@ if GameHasFlagRun("hardmod_maggot_active") then return end
 -- or defeated
 if GameHasFlagRun("hardmod_maggot_defeated") then return end
 
--- next line is for when we want it to only spawn in PWs
-if GetParallelWorldPosition(px, py) == 0 then return end
-
 local tracker = GetUpdatedEntityID()
 local player = EntityGetRootEntity(tracker)
 local px, py = EntityGetTransform(player)
+
+-- next line is for when we want it to only spawn in PWs
+if GetParallelWorldPosition(px, py) == 0 then return end
+-- don't spawn the maggot if the player is in the first PW wall
+if math.abs(px) < 21100 then return end
+
 
 local function get_magnitude(x, y)
 	local result = math.sqrt(x ^ 2 + y ^ 2)
@@ -26,7 +29,7 @@ local biome_west = biome_index[DebugBiomeMapGetFilename(px-100, py)]
 
 local old_count = utils.GetInternalInt(tracker, "hardmod_edr_tracker_count") or 0
 
-if (biome_origin == "edr" or biome_origin == "cursed_rock")
+if biome_origin == "edr"
 and biome_north == biome_origin
 and biome_east == biome_origin
 and biome_south == biome_origin

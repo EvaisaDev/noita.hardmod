@@ -239,6 +239,8 @@ function utilities.give_enemy_perks(entity_id, perks_to_give, data)
 
 		data.animal_has_melee_attack = ComponentGetValue2(data.animal_ai_comp, "attack_melee_enabled")
 		data.animal_has_dash_attack = ComponentGetValue2(data.animal_ai_comp, "attack_dash_enabled")
+	else
+		data.animal_ranged_cooldown = -1
 	end
 	data.is_polymorphed = GameGetGameEffectCount(entity_id, "POLYMORPH")
 		+ GameGetGameEffectCount(entity_id, "POLYMORPH_RANDOM")
