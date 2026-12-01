@@ -1,0 +1,16 @@
+<Entity name="hardmod_edr_tracker">
+
+	<InheritTransformComponent/>
+	
+	<LuaComponent
+		script_source_file="mods/noita.hardmod/files/modules/stronger_enemies/scripts/player_track_edr_activity.lua"
+		execute_every_n_frame="60"
+	></LuaComponent>
+
+	<!-- <MaterialAreaCheckerComponent
+		material="rock_hard_border"
+		material2="air"
+		update_every_x_frame="60"
+	></MaterialAreaCheckerComponent> -->
+	
+</Entity>
