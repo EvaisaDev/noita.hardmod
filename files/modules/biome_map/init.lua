@@ -101,6 +101,12 @@ utils.patchifile("data/scripts/biomes/pyramid_top.lua", {
 	}
 })
 
+-- TODO: modify hardcoded friend room positions
+-- utils.modifile("data/scripts/perks/map.lua", {
+-- 	from = [[local fspots = { { 249, 153 }, { 261, 201 }, { 153, 141 }, { 87, 135 }, { 81, 219 }, { 153, 237 } }]],
+-- 	to = [[local fspots = { { 252, 235 }, { 261, 201 }, { 153, 141 }, { 87, 135 }, { 81, 219 }, { 153, 237 } }]]
+-- })
+
 -- no safe entrance 4 u
 imutil.ImageReplace("data/biome_impl/temple/altar_snowcave_capsule.png", root.."gfx/altar_snowcave_capsule.png")
 imutil.FillImage("data/biome_impl/temple/altar_snowcastle_capsule_background.png")

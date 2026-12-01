@@ -34,7 +34,7 @@ local evil_level = (year * 31469 + month * 929 + day * 541) % 100 + 1
 local months = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }
 
 -- stylua: ignore start
-local lines_of_code = "29,737"---Updated by `scripts/build.js`, do not edit or format
+local lines_of_code = "30,714"---Updated by `scripts/build.js`, do not edit or format
 -- stylua: ignore end
 
 ---@type (splash_entry | string)[]
@@ -109,7 +109,7 @@ local splashes = {
 	"i bet it was yui",
 	"harmod",
 	"pollen is stored in the hamis",
-	"Featuring mechanics Apotheosis would shamelessly steal 3 years prior",
+	"Featuring mechanics Apotheosis would\nshamelessly steal 3 years prior",
 	"Happy Hallow- what? What do you mean the deadline changed??",
 	"Happy Month-in-between-halloween-and-christmas!",
 	"We have so much left to sing!",

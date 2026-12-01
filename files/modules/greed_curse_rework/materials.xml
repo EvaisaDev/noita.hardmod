@@ -8,4 +8,9 @@
 	>
   		<Graphics color="ff8fa82a"/>
 	</CellDataChild>
+
+	<Reaction probability="5"
+		input_cell1="cursed_liquid"		input_cell2="radioactive_liquid"
+		output_cell1="cursed_liquid"	output_cell2="cursed_liquid"
+	/>
 </Materials>

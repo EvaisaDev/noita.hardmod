@@ -19,7 +19,7 @@ function shot(projectile)
 	local ax, ay = EntityGetTransform(aura)
 	if not x or not ax then return end -- ok sure
 
-	if utils.get_distance(x, y, ax, ay) > RADIUS then EntityKill(entity_id) return end
+	if utils.GetDistance(x, y, ax, ay) > RADIUS then EntityKill(entity_id) return end
 
 	local delete_proj = false
 

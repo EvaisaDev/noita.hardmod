@@ -8,11 +8,6 @@ local dir = "mods/noita.hardmod/files/modules/vanilla_perk_rebalances/"
 
 local x, y = EntityGetTransform(GetUpdatedEntityID())
 
-local function get_distance(x1, y1, x2, y2)
-	local result = math.sqrt((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
-	return result
-end
-
 local function in_world(eid)
 	local comp = EntityGetComponent(eid, "PhysicsBodyComponent")
 	return comp and true or false
@@ -48,6 +43,12 @@ local sacrifice_items = {
 		id = "cheese",
 		identity_tag = "hardmod_cheese",
 		spawn_perk = "HARDMOD_PROTECTION_FREEZE",
+		not_in_hellmode = true,
+	},
+	{
+		id = "stonestone",
+		identity_tag = "stonestone",
+		spawn_perk = "PROTECTION_RADIOACTIVITY",
 		not_in_hellmode = true,
 	},
 	{

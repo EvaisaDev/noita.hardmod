@@ -3,6 +3,7 @@
 local utils = {}
 
 utils.module_dir = "mods/noita.hardmod/files/modules/"
+utils.max_gold = 2147483647 --hardcoded value for infinite-money
 
 -- de-patterning function for dealing with string.gsub() and other pattern-utilising Lua functions.
 ---@param str string
@@ -721,27 +722,6 @@ function utils.EntityGetChildByName(entity_id, name)
 	return nil
 end
 
-local function entity_is_wand(entity_id)
-	local acomp = EntityGetFirstComponentIncludingDisabled(entity_id, "AbilityComponent")
-	if not acomp then return false end
-	return ComponentGetValue2(acomp, "use_gun_script") == true
-end
-
---- Function to get an entity's held wand, if any
----@param entity_id entity_id Entity ID of the entity to check
----@return entity_id? entity_id Entity ID of the wand, or nil if the entity is not holding a wand
-function GetHeldWand(entity_id)
-	if entity_id ~= nil then
-		local inv2_comp = EntityGetFirstComponentIncludingDisabled(entity_id, "Inventory2Component")
-		if not inv2_comp then return nil end
-		local active_item = ComponentGetValue2(inv2_comp, "mActiveItem")
-		if entity_is_wand(active_item) then
-			return active_item
-		end
-	end
-	return nil
-end
-
 --- Replaces vanilla utilities' random_from_array function
 ---@param array table Array to get a random element from
 ---@param seed_a int? Seed value a (defaults to GameGetFrameNum() if nil)
@@ -802,6 +782,33 @@ function utils.GetWandTipPos(shooter)
 	return wx, wy, wr, found
 end
 
+--- Teleports an entity to the target position, sets their velocity to 0, and plays vfx/sfx
+---@param entity_id entity_id ID of the entity that should be teleported
+---@param x int X value of the target destination
+---@param y int Y value of the target destination
+function utils.Teleport(entity_id, x, y)
+	local from_x, from_y = EntityGetTransform(entity_id)
+    EntitySetTransform(entity_id, x, y)
+
+    -- reset velocity
+    local vcomp = EntityGetFirstComponent(entity_id, "VelocityComponent")
+    if vcomp then
+        ComponentSetValueVector2(vcomp, "mVelocity", 0, 0)
+    end
+    
+    -- play teleport effects
+    EntityLoad("mods/noita.hardmod/files/modules/spell_variety/gfx/spells/tele_particles.xml", x, y)
+    GamePlaySound("data/audio/Desktop/projectiles.bank", "player_projectiles/teleport/destroy", x, y)
+end
+
+local _rand_y = 0
+--- Changes the current PRNG seed (`SetRandomSeed`) with the current frame *and* an increment,
+--- allowing you to use it multiple times in a single frame
+function utils.RandomizeSeed()
+	SetRandomSeed(GameGetFrameNum(), _rand_y)
+	_rand_y = _rand_y + 1
+end
+
 utils.logging = false
 ---useful logger than can be enabled/disabled at will
 ---@param ... any all parameters are concatenated into one string
@@ -819,8 +826,57 @@ end
 ---@param x2 number
 ---@param y2 number
 ---@return number
-function utils.get_distance(x1, y1, x2, y2)
+function utils.GetDistance(x1, y1, x2, y2)
 	return ((x2-x1)^2 + (y2-y1)^2)^.5
+end
+
+---@param entity_id entity_id
+---@return table
+function utils.EntityGetMaterialsThatDamage(entity_id)
+	local dmc = EntityGetFirstComponentIncludingDisabled(entity_id, "DamageModelComponent")
+	if not dmc then return {} end --maybe return nil here? will change based on what seems most convenient
+
+	local materials_that_damage = {}
+
+	local mats = ComponentGetValue2(dmc, "materials_that_damage"):gmatch("[^,]+")
+	local dmgs = ComponentGetValue2(dmc, "materials_how_much_damage"):gmatch("[^,]+")
+
+	for mat in mats do
+		local damage = dmgs()
+		if not damage then break end
+
+		table.insert(materials_that_damage, {
+			material = mat,
+			damage = tonumber(damage) or 0
+		})
+	end
+
+	return materials_that_damage
+end
+
+---Shuffles a table randomly
+---@param t table
+---@return table
+function utils.ShuffleTable(t)
+	for i = #t, 2, -1 do
+		local j = Random(1, i)
+		t[i], t[j] = t[j], t[i]
+	end
+	return t
+end
+
+--- Removes the wounded effect from an entity/a player so that you can heal right after.
+function utils.RemoveWoundedEffect(eid)
+	for _,child in pairs(EntityGetAllChildren(eid) or {}) do
+		if EntityGetName(child) == "hardmod.wounded_effect" then
+			EntityKill(child)
+			break
+		end
+	end
+end
+
+function utils.IsPlayer(entity_id)
+	return EntityHasTag(entity_id, "player_unit") or EntityHasTag(entity_id, "polymorphed_player")
 end
 
 return utils

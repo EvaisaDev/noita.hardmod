@@ -14,4 +14,4 @@ local aura = EntityGetClosestWithTag(x, y, "hardmod_anti_tele_aura")
 if aura == 0 then EntityKill(entity_id) return end
 local ax, ay = EntityGetTransform(aura)
 
-if utils.get_distance(x, y, ax, ay) > RADIUS then EntityKill(entity_id) return end
+if utils.GetDistance(x, y, ax, ay) > RADIUS then EntityKill(entity_id) return end

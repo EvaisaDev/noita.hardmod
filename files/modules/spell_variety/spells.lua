@@ -24,6 +24,37 @@ return {
 			end
 		},
 		{
+			id = "HARDMOD_RANDOM_BURST",
+			insert_after = "RANDOM_STATIC_PROJECTILE",
+			author = "modder.yui",
+			name = "$hardmod_spell_random_burst_name",
+			description = "$hardmod_spell_random_burst_desc",
+			sprite = root.."gfx/ui_gfx/spells/random_burst.png",
+			type = ACTION_TYPE_DRAW_MANY,
+			spawn_requires_flag = "card_unlocked_pyramid",
+			spawn_level= "1,2,3,4",
+			spawn_probability = "0.4,0.3,0.3,0.2",
+			price = 150,
+			mana = 6,
+			action = function()
+				if force_stop_draws then return end
+
+				local max = #deck + #discarded
+				if max == 0 then return end
+
+				utils.RandomizeSeed()
+				local rnd = math.floor((Random() ^ 0.4) * max) + 1
+				draw_actions(rnd, true)
+
+				for _,v in ipairs(deck) do
+					table.insert(discarded, v)
+				end
+				deck = {}
+
+				start_reload = true
+			end
+		},
+		{
 			id                  = "HARDMOD_ECHO_SHOT",
 			author 				= "modder.dani2d",
 			insert_after		= "SPITTER_TIER_3_TIMER",
@@ -92,7 +123,7 @@ return {
 				-- determine the distance
 				local ox, oy = EntityGetTransform(GetUpdatedEntityID())
 				local mx, my = DEBUG_GetMouseWorld()
-				local dist = utils.get_distance(ox, oy, mx, my)
+				local dist = utils.GetDistance(ox, oy, mx, my)
 
 				-- if this spell is part of a trigger payload, don't raise the wand's fire rate
 				-- (there might be better ways to do this)
@@ -149,7 +180,7 @@ return {
                     local rand2 = Random( 1, 10 )
                     if rand2 == 1 and GameGetGameEffectCount(entity_id, "STUN_PROTECTION_ELECTRICITY") == 0 then -- 1/10 chance
                     	shot_effects.recoil_knockback = shot_effects.recoil_knockback + 200.0
-                    	LoadGameEffectEntityTo(entity_id, "mods/noita.hardmod/files/modules/spell_variety/entities/spells/effect_electricity_short.xml", true)
+                    	LoadGameEffectEntityTo(entity_id, "mods/noita.hardmod/files/modules/spell_variety/entities/spells/effect_electricity_short.xml")
                     elseif rand2 == 2 then -- 1/10 chance
                     	shot_effects.recoil_knockback = shot_effects.recoil_knockback + 400.0
                     	add_projectile( "mods/noita.hardmod/files/modules/spell_variety/entities/spells/overclock_explode.xml" )
@@ -188,6 +219,39 @@ return {
 
 				c.extra_entities = c.extra_entities .. root.."entities/spells/big_shot.xml,"
 				c.extra_entities = c.extra_entities .. "data/entities/particles/tinyspark_yellow.xml,"
+
+				draw_actions(1, true)
+			end,
+		},
+		{
+			id					= "HARDMOD_RIGHTEOUS_FORCE",
+			author 				= "modder.dani2d",
+			insert_after		= "HARDMOD_SPELL_DAMAGE_DOUBLE",
+			name				= "$hardmod_spell_righteous_force_name",
+			description			= "$hardmod_spell_righteous_force_desc",
+			sprite				= root.."gfx/ui_gfx/spells/righteous_force.png",
+			type				= ACTION_TYPE_MODIFIER,
+			spawn_probabilty    = "0",
+			spawn_requires_flag = "hardmod_cannot_spawn",
+			price				= 200,
+			mana				= 5,
+			action = function()
+				-- c.fire_rate_wait = c.fire_rate_wait + 5
+				-- shot_effects.recoil_knockback = shot_effects.recoil_knockback + 10.0
+				c.extra_entities = c.extra_entities .. root .. "entities/spells/righteous_force.xml,"
+				if reflecting then
+					c.damage_projectile_add = c.damage_projectile_add + 0.4
+					return
+				end
+
+				local helpless_kills = tonumber(GlobalsGetValue("hardmod.judgement.kills", "0")) or 0
+				if helpless_kills == 0 then
+					c.extra_entities = c.extra_entities .. root.."gfx/spells/tinyspark_gold.xml,"
+				elseif helpless_kills < 10 then
+					c.extra_entities = c.extra_entities .. root.."gfx/spells/tinierspark_gold.xml,"
+				else
+					c.extra_entities = c.extra_entities .. "data/entities/particles/tinyspark_red.xml,"
+				end
 
 				draw_actions(1, true)
 			end,
@@ -279,6 +343,30 @@ return {
 
 				add_projectile(root.."entities/spells/giga_chainsaw.xml")
 			end
+		},
+		{
+			id					= "HARDMOD_CHARMING_ARROW",
+			insert_after		= "SUMMON_EGG",
+			author 				= "modder.dani2d",
+			name				= "$hardmod_spell_charming_arrow_name",
+			description			= "$hardmod_spell_charming_arrow_desc",
+			sprite				= "mods/noita.hardmod/files/modules/spell_variety/gfx/ui_gfx/spells/charming_arrow.png",
+			related_projectiles	= { "mods/noita.hardmod/files/modules/spell_variety/entities/spells/charming_arrow.xml" },
+			type				= ACTION_TYPE_PROJECTILE,
+			spawn_probability	= "0",
+			spawn_requires_flag = "hardmod_cannot_spawn",
+			price 				= 270,
+			indulgence_price    = 500,
+			mana 				= 50,
+			max_uses 			= 5,
+			never_unlimited		= true,
+			custom_xml_file 	= "mods/noita.hardmod/files/modules/spell_variety/entities/cards/card_charming_arrow.xml",
+			action = function()
+				c.fire_rate_wait = c.fire_rate_wait + 50
+				-- c.spread_degrees = c.spread_degrees + 12
+
+				add_projectile( "mods/noita.hardmod/files/modules/spell_variety/entities/spells/charming_arrow.xml" )
+			end,
 		},
 	}
 }

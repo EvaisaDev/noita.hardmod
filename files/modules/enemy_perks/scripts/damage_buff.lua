@@ -47,7 +47,7 @@ t[3],t[4] = tonumber(t[3]) or 0,tonumber(t[4]) or 0
 
 if EntityGetIsAlive(t[3]) then
 	local bx,by = EntityGetTransform(t[3])
-	if utils.get_distance(x, y, bx, by) <= 100 then
+	if utils.GetDistance(x, y, bx, by) <= 100 then
 		for _,luacomp in ipairs(EntityGetComponent(t[3], "LuaComponent") or {}) do
 			if luacomp == t[4] then return end
 		end
