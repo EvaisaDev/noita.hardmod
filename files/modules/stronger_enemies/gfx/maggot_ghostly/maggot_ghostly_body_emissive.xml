@@ -1,5 +1,5 @@
 <Sprite 
-  filename="mods/noita.hardmod/files/modules/worse_digging/gfx/enemies/maggot_ghostly/maggot_ghostly_tail.png" 
+  filename="mods/noita.hardmod/files/modules/stronger_enemies/gfx/maggot_ghostly/maggot_ghostly_body_emissive.png" 
   offset_x="72" 
   offset_y="48" 
   default_animation="stand">

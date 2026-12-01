@@ -69,7 +69,7 @@ and biome_west == biome_origin then
 		-- EntitySetTransform(EntityGetWithTag("player_unit")[1], -1777, 1410)
 
 		local maggot = EntityLoad(
-			"mods/noita.hardmod/files/modules/worse_digging/entities/enemies/maggot_ghostly.xml",
+			"mods/noita.hardmod/data/entities/animals/hardmod_maggot_ghostly.xml",
 			px + spawn_offset_x,
 			py + spawn_offset_y)
 		local dmg_comp = EntityGetFirstComponentIncludingDisabled( maggot, "DamageModelComponent")

@@ -27,11 +27,4 @@ function hooks.edit_material(mat)
 	end
 end
 
-function hooks.player_spawned(player, is_run_start)
-	if not is_run_start then return end
-	
-	local px, py = EntityGetTransform(player)
-	EntityAddChild(player, EntityLoad("mods/noita.hardmod/files/modules/worse_digging/entities/player_edr_tracker.xml", px, py))
-end
-
 return hooks

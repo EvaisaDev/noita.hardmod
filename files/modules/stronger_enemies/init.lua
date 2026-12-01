@@ -7,6 +7,7 @@ local alt_biomes = dofile_once("mods/noita.hardmod/files/modules/alternate_biome
 
 utils.AddEnemyToProgress("hardmod_wizard_confusion", "wizard_twitchy")
 utils.AddEnemyToProgress("hardmod_mummy", "icer")
+utils.AddEnemyToProgress("hardmod_maggot_ghostly", "maggot_tiny")
 
 local function patch_spawn_rules()
 	local patch_biomes = {
@@ -269,6 +270,13 @@ dofile_once("mods/noita.hardmod/files/modules/stronger_enemies/hp-multipliers.lu
 function hooks.new_eid(eid)
 	if not EntityHasTag(eid, "enemy") then return end
 	HardmodApplyScalingToEnemy(eid)
+end
+
+function hooks.player_spawned(player, is_run_start)
+	if not is_run_start then return end
+	
+	local px, py = EntityGetTransform(player)
+	EntityAddChild(player, EntityLoad("mods/noita.hardmod/files/modules/stronger_enemies/entities/player_edr_tracker.xml", px, py))
 end
 
 patch_spawn_rules()

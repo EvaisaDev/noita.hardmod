@@ -3,7 +3,7 @@
 	<InheritTransformComponent/>
 	
 	<LuaComponent
-		script_source_file="mods/noita.hardmod/files/modules/worse_digging/scripts/player_track_edr_activity.lua"
+		script_source_file="mods/noita.hardmod/files/modules/stronger_enemies/scripts/player_track_edr_activity.lua"
 		execute_every_n_frame="60"
 	></LuaComponent>
 
