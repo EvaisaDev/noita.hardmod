@@ -1053,3 +1053,4 @@ add colossal shadow worm
 integrate shadow tiny into stronger enemies module
 cheeky little splash
 maggot kill credit
+did some more minor eperk stuff, fixed winter bug/crash
