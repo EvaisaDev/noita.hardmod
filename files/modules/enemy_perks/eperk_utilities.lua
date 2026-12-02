@@ -135,13 +135,15 @@ function utilities.select_random_perk(t, data)
 		if (min_level and min_level > level) or (max_level and level > max_level) then goto continue end
 		if entry.entity_blacklist and entry.entity_blacklist[data.filename] then goto continue end
 
-		if entry.condition and not entry:condition(data) then goto continue end
 
-
-		if data.level_add_weight then
-			data.weight = math.max(data.level_add_weight_min, math.min(data.level_add_weight_max, data.weight + data.level_add_weight * data.level))
+		entry.weight = entry.biome_conditions[data.biome] or entry.weight
+		if entry.level_add_weight then
+			entry.weight = math.max(entry.level_add_weight_min, math.min(entry.level_add_weight_max, entry.weight + entry.level_add_weight * data.level))
 		end
 		if data.how_many_of_each_perk[id] then entry.weight = entry.weight * entry.stack_multiplier^data.how_many_of_each_perk[id] end
+
+
+		if entry.condition and not entry:condition(data) then goto continue end
 
 		temp[#temp+1] = entry
 		::continue::
@@ -234,13 +236,11 @@ function utilities.give_enemy_perks(entity_id, perks_to_give, data)
 			else
 				data.ranged_ability = "attack"
 			end
-			data.animal_ranged_cooldown = ComponentGetValue2(data.animal_ai_comp, "attack_ranged_frames_between") or -1
+			data.animal_ranged_cooldown = ComponentGetValue2(data.animal_ai_comp, "attack_ranged_frames_between")
 		end
 
 		data.animal_has_melee_attack = ComponentGetValue2(data.animal_ai_comp, "attack_melee_enabled")
 		data.animal_has_dash_attack = ComponentGetValue2(data.animal_ai_comp, "attack_dash_enabled")
-	else
-		data.animal_ranged_cooldown = -1
 	end
 	data.is_polymorphed = GameGetGameEffectCount(entity_id, "POLYMORPH")
 		+ GameGetGameEffectCount(entity_id, "POLYMORPH_RANDOM")
