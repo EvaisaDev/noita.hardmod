@@ -104,6 +104,7 @@ local entity_blacklist = {
 
 }
 
+local check_rnd
 hooks.new_eid = function(entity_id)
 	local data = { filename = EntityGetFilename(entity_id) }
 

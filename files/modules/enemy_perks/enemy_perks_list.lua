@@ -1085,7 +1085,7 @@ enemy_perks = {
 		id = "WORM_FLIGHT",
 		name = "$hardmod_eperk_worm_flight_name",
 		description = "$hardmod_eperk_worm_flight_desc",
-		weight = 10,
+		weight = 13,
 		priority = 5,
 		max = 1,
 		condition = function(self, data)
@@ -1111,6 +1111,13 @@ enemy_perks = {
 			temple_of_the_art = 4,
 			wizards_den = 4,
 		},
+		condition = function(self, data)
+			local spr_comp = EntityGetFirstComponentIncludingDisabled(data.target_enemy, "SpriteComponent")
+			if spr_comp then
+				return not ComponentGetValue2(spr_comp, "additive")
+			end
+			return true
+		end,
 		func_handler = function(self, entity_id, root, spr_comps)
 			local invis_gec = GameGetGameEffect(root, "INVISIBILITY")
 			if not invis_gec or invis_gec == 0 then return end
@@ -1411,6 +1418,8 @@ enemy_perks = {
 		weight = 0,
 		priority = 23,
 		max = 1,
+		requires_dmc = true,
+		not_boss = true,
 		biome_conditions = {
 			wizards_den = 2,
 			sky = 2,
