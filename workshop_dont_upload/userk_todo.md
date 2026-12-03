@@ -50,9 +50,8 @@
 
 ## bugs
 - Snail module crashes?
-  - cause: script is defined as a coroutine: will be resolved when reimplemted with dialogue system
-- make HM basin changes work in final stage
-- Ira should probs remove CBC from their champion
+  - cause: cause has been found, reimplementation of snail module will resolve the issue
+- HM basin changes do not apply to final stage
 - Bug report, 23/11/26
   - Got a bug with inventory bags mod on latest version, worked fine before.
     
@@ -62,6 +61,11 @@
 
     Also, met the infected hamis, it has "fair mod" written all over it. 
 - Make on-hit effects explosion stuff support not trigger on entities not hit by the explosion (account for FF accordingly)
+- Amplified Items not working on Thunderstone?
+  - May be from other mods, may also just be AT not applying its effects immediately on pickup, this should be fixed
+  - I am planning an internal rework for how this perk functions, so I'll handle this then
+- AFA on a wand skips Slow But Steady RT
+- sky/hell shop items do not appear within the first loop
 
 ## Compatibility
 - Apply Glimmer changes to modded glimmers
