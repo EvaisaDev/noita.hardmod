@@ -511,7 +511,7 @@ hardmod_setting_module_potions_desc,"Makes the alchemist's flasks actually large
 hardmod_setting_module_alternate_biomes_name,"Alt. Biomes","Альт. биомы",,,,,,,,,,,,
 hardmod_setting_module_alternate_biomes_desc,"Adds some alternative variants to existing biomes","Добавляет несколько альтернативных вариантов для существующих биомов",,,,,,,,,,,,
 hardmod_setting_module_qol_name,"Quality of Life",Качество Жизни,,,,,,,,,,,,
-hardmod_setting_module_qol_desc,"Baa","Баа",,,,,,,,,,,,
+hardmod_setting_module_qol_desc,"Adds various quality-of-life features, such as a GUI when Polymorphed",,,,,,,,,,,,,
 hardmod_setting_module_vanilla_bugfixes_name,"Vanilla Bugfixes","Исправления ошибок ванилы",,,,,,,,,,,,
 hardmod_setting_module_vanilla_bugfixes_desc,"Some vanilla bugfixes","Чуть-чуть багфиксов ванилы",,,,,,,,,,,,
 hardmod_setting_module_worse_digging_name,"Worse Digging","Ослабление копания",,,,,,,,,,,,

@@ -256,30 +256,30 @@ enemy_perks = {
 			EntityAddChild(entity_id, EntityLoad(dir.."entities/dry_spell.xml", x, y))
 		end
 	},
-	{
-		id = "SHADOW_REVIVAL",
-		name = "$hardmod_eperk_shadow_revival_name",
-		description = "$hardmod_eperk_shadow_revival_desc",
-		weight = 4,
-		priority = 4,
-		max = 1,
-		min_level = 5,
-		not_boss = true,
-		requires_dmc = true,
-		func = function(self, entity_id, data)
-			for _,luacomp in ipairs(EntityGetComponent(entity_id, "LuaComponent") or {}) do
-				if ComponentGetValue2(luacomp, "script_death") == "mods/noita.hardmod/files/modules/enemy_perks/perk_holder_died.lua" then
-					EntityRemoveComponent(entity_id, luacomp)
-				end
-			end
-			EntityAddComponent2(entity_id, "LuaComponent", {
-				script_death = "mods/noita.hardmod/files/modules/enemy_perks/scripts/spawn_shadow_revive_orb.lua",
-			})
-			EntityAddComponent2(entity_id, "VariableStorageComponent", {_tags = "no_gold_drop"})
+	--{ disabled for now
+	--	id = "SHADOW_REVIVAL",
+	--	name = "$hardmod_eperk_shadow_revival_name",
+	--	description = "$hardmod_eperk_shadow_revival_desc",
+	--	weight = 4,
+	--	priority = 4,
+	--	max = 1,
+	--	min_level = 5,
+	--	not_boss = true,
+	--	requires_dmc = true,
+	--	func = function(self, entity_id, data)
+	--		for _,luacomp in ipairs(EntityGetComponent(entity_id, "LuaComponent") or {}) do
+	--			if ComponentGetValue2(luacomp, "script_death") == "mods/noita.hardmod/files/modules/enemy_perks/perk_holder_died.lua" then
+	--				EntityRemoveComponent(entity_id, luacomp)
+	--			end
+	--		end
+	--		EntityAddComponent2(entity_id, "LuaComponent", {
+	--			script_death = "mods/noita.hardmod/files/modules/enemy_perks/scripts/spawn_shadow_revive_orb.lua",
+	--		})
+	--		EntityAddComponent2(entity_id, "VariableStorageComponent", {_tags = "no_gold_drop"})
 
-			ComponentSetValue2(data.dmc, "ragdoll_fx_forced", "DISINTEGRATED")
-		end
-	},
+	--		ComponentSetValue2(data.dmc, "ragdoll_fx_forced", "DISINTEGRATED")
+	--	end
+	--},
 	{
 		id = "QUANTUM_CLONES",
 		name = "$hardmod_eperk_quantum_clones_name",
@@ -1086,16 +1086,19 @@ enemy_perks = {
 		name = "$hardmod_eperk_worm_flight_name",
 		description = "$hardmod_eperk_worm_flight_desc",
 		weight = 13,
-		priority = 5,
+		priority = 10,
 		max = 1,
 		condition = function(self, data)
 			return EntityGetFirstComponent(data.target_enemy, "WormComponent")
 		end,
 		func = function(self, entity_id, data)
 			local worming_it_flight_style = EntityGetFirstComponent(entity_id, "WormComponent")
-			if not worming_it_flight_style then return --[[ :(]] end
+			if not worming_it_flight_style then return --[[ :( ]] end
 
 			ComponentSetValue2(worming_it_flight_style, "gravity", 0)
+			ComponentSetValue2(worming_it_flight_style, "ground_check_offset", 80)
+			ComponentSetValue2(worming_it_flight_style, "tail_gravity", 0)
+			ComponentSetValue2(worming_it_flight_style, "is_water_worm", false)
 		end
 	},
 	{
@@ -1163,7 +1166,7 @@ enemy_perks = {
 		max = 1,
 		min_level = 3,
 		unique_slot = "obscures_perks",
-		condition = function(self, data)
+		condition = function(self, data) --perk requires the enemy to gain or have at least one other perk
 			return (#data.already_held_perks + data.perks_to_give) > 1
 		end,
 		func_handler = function(self, entity_id, root, spr_comps)

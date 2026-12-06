@@ -22,6 +22,19 @@
     - Need to rework Amplified Items a bit to make it work with this, integrate a new amplified items tags
   - Rework Exploding Corpses explosions to not harm the player regardless of Explosion Immunity using `ragdoll_effect="CUSTOM_RAGDOLL_ENTITY"` and `ragdoll_effect_custom_entity_file`
   - Disable Electricity's charge stuff when immunity is gone?
+- remove berserkium from iron stomach block
+- add shift cooldown indicator to qol
+- make glimmers work on plasma lasers
+- make glimmers provide no practical benefit to a wand?
+  - if do this, then add some altar or method to permanently infuse a wand with a glimmer? either as an AC or something else
+- re-add diminution Aave but as new grey form
+- tinker zone item from HM item shop
+  - idea 1: On use, creates a cute mini structure with a large-ish tinker zone that when "damaged" enough in some way, loses its tinker zone
+  - idea 2: On use, creates a tinker circle that disappears once you have exited it (does not disappear if you haven't entered it)
+  - idea 3: Just give Kammi a temporary tinker zone and sell kammi
+- make Boomerang Spells perk negate all self-harm
+- spawn rates/aura size of vulnerability Aave feels excessive
+
 
 ## Enemy Perk Ideas
 - Mass Chaotic Polymorph on death
@@ -50,9 +63,8 @@
 
 ## bugs
 - Snail module crashes?
-  - cause: script is defined as a coroutine: will be resolved when reimplemted with dialogue system
-- make HM basin changes work in final stage
-- Ira should probs remove CBC from their champion
+  - cause: cause has been found, reimplementation of snail module will resolve the issue
+- HM basin changes do not apply to final stage
 - Bug report, 23/11/26
   - Got a bug with inventory bags mod on latest version, worked fine before.
     
@@ -62,6 +74,12 @@
 
     Also, met the infected hamis, it has "fair mod" written all over it. 
 - Make on-hit effects explosion stuff support not trigger on entities not hit by the explosion (account for FF accordingly)
+- Amplified Items not working on Thunderstone?
+  - May be from other mods, may also just be AT not applying its effects immediately on pickup, this should be fixed
+  - I am planning an internal rework for how this perk functions, so I'll handle this then
+- AFA on a wand skips Slow But Steady RT
+- sky/hell shop items do not appear within the first loop
+- price text offset for holy mountain item shop is inaccurate
 
 ## Compatibility
 - Apply Glimmer changes to modded glimmers
