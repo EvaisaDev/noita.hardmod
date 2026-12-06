@@ -245,6 +245,8 @@ end
 
 -- called from init_biome_modifiers
 function apply_modifier_from_data(name, list)
+	if list.id then list = { list } end
+
 	local filename = name
 	if not string_starts(filename, "data/") and not string_starts(filename, "mods/") then
 		filename = "data/biome/"..name..".xml"

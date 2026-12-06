@@ -386,7 +386,7 @@ enemy_perks = {
 		id = "PYRELORD",
 		name = "$hardmod_eperk_pyrelord_name",
 		description = "$hardmod_eperk_pyrelord_desc",
-		weight = 8,
+		weight = 7,
 		max = 2,
 		biome_conditions = {
 			snowy_depths = 1,
@@ -416,7 +416,7 @@ enemy_perks = {
 		id = "THUNDERLORD",
 		name = "$hardmod_eperk_thunderlord_name",
 		description = "$hardmod_eperk_thunderlord_desc",
-		weight = 4,
+		weight = 3,
 		priority = 7,
 		max = 1,
 		biome_conditions = {
@@ -424,13 +424,14 @@ enemy_perks = {
 		},
 		requires_ranged_ability = "attack",
 		condition = function(self, data)
-			return data.animal_ranged_cooldown >= 60 and not EntityHasTag(data.target_enemy, "thundermage")
+			return not EntityHasTag(data.target_enemy, "thundermage")
 		end,
 		func = function(self, entity_id, data)
-			if not data.is_projectile_immune then GetGameEffectLoadTo(entity_id, "PROTECTION_ELECTRICITY", false) end
 			EntityAddComponent2(entity_id, "LuaComponent", {
 				script_shot = dir.."scripts/thunderlord_on_shot.lua",
 				execute_every_n_frame = -1,
+				limit_to_every_n_frame = 60,
+				limit_all_callbacks = true,
 			})
 		end
 	},
@@ -458,19 +459,19 @@ enemy_perks = {
 		description = "$hardmod_eperk_dark_flames_desc",
 		weight = 2,
 		max = 1,
+		requires_animal_ai_comp = true,
 		requires_ranged_ability = "attack",
 		biome_conditions = {
 			magical_temple = 4,
-			temple_of_the_art = 8,
-			wizards_den = 8,
+			temple_of_the_art = 6,
+			wizards_den = 6,
 		},
-		condition = function(self, data)
-			return data.animal_ranged_cooldown >= 60
-		end,
 		func = function(self, entity_id, data)
 			EntityAddComponent2(entity_id, "LuaComponent", {
 				script_shot = dir.."scripts/dark_flames_on_shot.lua",
 				execute_every_n_frame = -1,
+				limit_to_every_n_frame = 60,
+				limit_all_callbacks = true,
 			})
 		end
 	},
@@ -553,7 +554,7 @@ enemy_perks = {
 		id = "WET_AURA",
 		name = "$hardmod_eperk_wet_aura_name",
 		description = "$hardmod_eperk_wet_aura_desc",
-		weight = 6,
+		weight = 5,
 		priority = 0,
 		max = 1,
 		unique_slot = "large_aura",
@@ -584,10 +585,11 @@ enemy_perks = {
 		id = "ELECTRICITY",
 		name = "$perk_electricity",
 		description = "$hardmod_eperk_electricity_desc",
-		weight = 5,
+		weight = 2,
 		priority = 3,
 		max = 1,
 		biome_conditions = {
+			snowy_depths = 6,
 			fungal_caverns = 2,
 			vault = 2,
 			frozen_vault = 2,
@@ -613,7 +615,7 @@ enemy_perks = {
 		name = "$hardmod_eperk_magic_resistance_name",
 		description = "$hardmod_eperk_magic_resistance_desc",
 		weight = 7,
-		level_add_weight = .1,
+		level_add_weight = .5,
 		level_add_weight_max = 12,
 		priority = 12,
 		requires_dmc = true,
@@ -625,7 +627,7 @@ enemy_perks = {
 		condition = function(self, data) return not data.is_projectile_immune end,
 		func = function(self, entity_id, data)
 			ComponentObjectSetValue2(data.dmc, "damage_multipliers", "projectile",
-				ComponentObjectGetValue2(data.dmc, "damage_multipliers", "projectile") * .5
+				ComponentObjectGetValue2(data.dmc, "damage_multipliers", "projectile") * .4
 			)
 		end
 	},
@@ -633,7 +635,7 @@ enemy_perks = {
 		id = "EXPLOSION_IMMUNITY",
 		name = "$perk_protection_explosion",
 		description = "$hardmod_eperk_explosion_immunity_desc",
-		weight = 5,
+		weight = 2,
 		level_add_weight = .5,
 		priority = 3,
 		max = 1,
@@ -648,7 +650,7 @@ enemy_perks = {
 		id = "FREEZE_IMMUNITY",
 		name = "$hardmod_eperk_freeze_immunity_name",
 		description = "$hardmod_eperk_freeze_immunity_desc",
-		weight = 3,
+		weight = 2,
 		level_add_weight = .5,
 		priority = 3,
 		max = 1,
@@ -670,7 +672,7 @@ enemy_perks = {
 		id = "POLYMORPH_IMMUNITY",
 		name = "$hardmod_eperk_polymorph_immunity_name",
 		description = "$hardmod_eperk_polymorph_immunity_desc",
-		weight = 3,
+		weight = 2,
 		level_add_weight = .5,
 		priority = 3,
 		max = 1,
@@ -1067,11 +1069,23 @@ enemy_perks = {
 			EntityLoad("data/entities/projectiles/deck/white_hole_giga.xml", ddata.x, ddata.y)
 		end
 	},
+	--{ finish implementing another time
+	--	id = "BIZARRE_REQUIEM",
+	--	name = "$hardmod_eperk_bizarre_requiem_name",
+	--	description = "$hardmod_eperk_bizarre_requiem_desc",
+	--	weight = .5,
+	--	priority = 15,
+	--	max = 1,
+	--	min_level = 2,
+	--	on_death = function(self, ddata)
+	--		EntityLoad(dir.."entities/bizarre_requiem.xml", ddata.x, ddata.y)
+	--	end
+	--},
 	{
 		id = "WORM_FLIGHT",
 		name = "$hardmod_eperk_worm_flight_name",
 		description = "$hardmod_eperk_worm_flight_desc",
-		weight = 10,
+		weight = 13,
 		priority = 5,
 		max = 1,
 		condition = function(self, data)
@@ -1097,6 +1111,13 @@ enemy_perks = {
 			temple_of_the_art = 4,
 			wizards_den = 4,
 		},
+		condition = function(self, data)
+			local spr_comp = EntityGetFirstComponentIncludingDisabled(data.target_enemy, "SpriteComponent")
+			if spr_comp then
+				return not ComponentGetValue2(spr_comp, "additive")
+			end
+			return true
+		end,
 		func_handler = function(self, entity_id, root, spr_comps)
 			local invis_gec = GameGetGameEffect(root, "INVISIBILITY")
 			if not invis_gec or invis_gec == 0 then return end
@@ -1397,6 +1418,8 @@ enemy_perks = {
 		weight = 0,
 		priority = 23,
 		max = 1,
+		requires_dmc = true,
+		not_boss = true,
 		biome_conditions = {
 			wizards_den = 2,
 			sky = 2,
@@ -1458,8 +1481,7 @@ enemy_perks = {
 		id = "BURDENED",
 		name = "$hardmod_eperk_burdened_name",
 		description = "$hardmod_eperk_burdened_desc",
-		weight = 2,
-		level_add_weight = -0.1,
+		weight = 1,
 		priority = 12,
 		max = 1,
 		min_level = 7,
@@ -1514,8 +1536,8 @@ for i,perk in ipairs(enemy_perks) do
 	perk.weight = perk.weight or 10
 	perk.level_add_weight_min = perk.level_add_weight_min or perk.weight * .1
 	perk.level_add_weight_max = perk.level_add_weight_max or perk.weight * 10
-	perk.stack_multiplier = perk.stack_multiplier or 1.15 --default 15% stack multiplier, eg 10 stacks would multiply the base weight by ~4x
-	perk.priority = (perk.priority or 0) + i*0.001
+	perk.stack_multiplier = perk.stack_multiplier or 1.15 --default 15% stack multiplier, eg 3 stacks would multiply the base weight by ~1.5x for further perk picks
+	perk.priority = (perk.priority or 0) + i*0.001 --make icons sort together nicely
 	perk.sprite = ModDoesFileExist(perk.sprite or "") and perk.sprite
 		or ModDoesFileExist(sprites_path..id:lower()..".png") and sprites_path..id:lower()..".png"
 		or "mods/noita.hardmod/files/modules/enemy_perks/perk_sprites/missing.png"
@@ -1523,19 +1545,7 @@ for i,perk in ipairs(enemy_perks) do
 		or ModDoesFileExist(icons_path..id:lower()..".png") and icons_path..id:lower()..".png"
 		or "mods/noita.hardmod/files/modules/enemy_perks/perk_icons/missing.png"
 
-	if perk.biome_conditions then
-		local cond = perk.condition or function(...) return true end
-		perk.condition = function(self, data, ...)
-			local biome_condition = self.biome_conditions[data.biome]
-			local biome_condition_type = type(biome_condition)
-			if biome_condition_type == "number" then
-				self.weight = biome_condition
-			elseif biome_condition_type == "function" then
-				return biome_condition(self, data, ...) and cond(self, data, ...)
-			end
-			return cond(self, data, ...)
-		end
-	end
+	perk.biome_conditions = perk.biome_conditions or {}
 
 	perk.func = perk.func or function(...) end
 end

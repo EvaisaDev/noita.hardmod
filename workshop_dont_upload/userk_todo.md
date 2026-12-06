@@ -1,4 +1,6 @@
 # todo
+
+## General
 - add individual perk window to eperk inspector
 - switch Spells Materialised to directly read mouse inputs rather than rely on throw script_shot nonsense
 - rework physics damage again
@@ -47,7 +49,6 @@
 - sum fuckin larpa bullshit
 
 ## bugs
-- 2nd and 3rd hand statue kicked drops summon portal spell
 - Snail module crashes?
   - cause: script is defined as a coroutine: will be resolved when reimplemted with dialogue system
 - make HM basin changes work in final stage

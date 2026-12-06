@@ -34,7 +34,7 @@ local evil_level = (year * 31469 + month * 929 + day * 541) % 100 + 1
 local months = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }
 
 -- stylua: ignore start
-local lines_of_code = "30,843"---Updated by `scripts/build.js`, do not edit or format
+local lines_of_code = "30,875"---Updated by `scripts/build.js`, do not edit or format
 -- stylua: ignore end
 
 ---@type (splash_entry | string)[]
@@ -126,7 +126,7 @@ local splashes = {
 	"She is defrosting as we speak.",
 	'"tablet is kil."\nno...',
 	"no yui, don't go to the fairside!",
-	"claude, make me a good noita difficulty mod",
+	"claude, make me a good noita difficulty mod, make no mistakes",
 	"This splash is awaiting analysis by our automated content check system.",
 	"filler splash to bloat the list",
 	"Working hard at hardly working!",
@@ -136,6 +136,7 @@ local splashes = {
 	"Grand Theft Sampo",
 	"Ira's Ultra Radical Coolio Slick Groovenator 9000",
 	"all non-shufflers? damn that's lucky",
+	"Click to the side of Progress to refresh these faster!",
 	"now with personalised bugs!",
 }
 

@@ -68,17 +68,22 @@ hooks.mod_post_init = function() --run later for appends
 			cached_overlay_data[x][y] = pixel ~= 0 and pixel
 		end
 	end
+	local progress_dir = dir.."progress_sprites/"
 	for _,perk in ipairs(enemy_perks) do
 		enemy_perks_indexed[perk.id] = perk
 
+		local progress_icon_path = table.concat({progress_dir,perk.id:lower(),".png"})
+		if ModImageDoesExist(progress_icon_path) then goto skip_generate_progress_icon end
+
 		--create progress icons that have a redder border
 		local sprite = ModImageMakeEditable(perk.sprite, 16, 16)
-		local progress_sprite = ModImageMakeEditable(table.concat({dir,"progress_sprites/",perk.id:lower(),".png"}), 16, 16)
+		local progress_sprite = ModImageMakeEditable(progress_icon_path, 16, 16)
 		for y = 0, 15 do
 			for x = 0, 15 do
 				ModImageSetPixel(progress_sprite, x, y, cached_overlay_data[x][y] or ModImageGetPixel(sprite, x, y))
 			end
 		end
+		::skip_generate_progress_icon::
 	end
 
 	update_perk_unlock_states()
@@ -99,6 +104,7 @@ local entity_blacklist = {
 
 }
 
+local check_rnd
 hooks.new_eid = function(entity_id)
 	local data = { filename = EntityGetFilename(entity_id) }
 
