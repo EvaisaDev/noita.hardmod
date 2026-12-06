@@ -61,9 +61,9 @@ utilities.biome_levels = {
 		level = 6,
 		range = {1, 2} --guaranteed 1-2 perks base
 	},
-	meat_realm = 9,
-	sky = 12,
-	hell = 12,
+	meat_realm = 10,
+	sky = 10,
+	hell = 10,
 
 	holy_mountain = {
 		level = 0,

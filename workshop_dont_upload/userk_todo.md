@@ -22,6 +22,9 @@
     - Need to rework Amplified Items a bit to make it work with this, integrate a new amplified items tags
   - Rework Exploding Corpses explosions to not harm the player regardless of Explosion Immunity using `ragdoll_effect="CUSTOM_RAGDOLL_ENTITY"` and `ragdoll_effect_custom_entity_file`
   - Disable Electricity's charge stuff when immunity is gone?
+- remove berserkium from iron stomach block
+- add shift cooldown indicator to qol
+- add toggle to display healblock above head
 
 ## Enemy Perk Ideas
 - Mass Chaotic Polymorph on death
