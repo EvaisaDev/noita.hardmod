@@ -137,6 +137,7 @@ local splashes = {
 	"Ira's Ultra Radical Coolio Slick Groovenator 9000",
 	"all non-shufflers? damn that's lucky",
 	"Click to the side of Progress to refresh these faster!",
+	"now with personalised bugs!",
 }
 
 local function add_splashes(tbl, fmt)
