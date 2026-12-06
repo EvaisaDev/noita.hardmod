@@ -100,7 +100,6 @@ local splashes = {
 	"why do these splashes keep mentioning a \"fair mod\"????",
 	"Polymorph Immunity perk!!!! (enemies only)",
 	"Made with love, passion, and also a lot of spite!",
-	"What do you mean the deadline is nearly up?!?",
 	"Now +50% more vegan friendly",
 	"Flummoxium stocks on the rise!",
 	"\\^-^/",
@@ -110,8 +109,6 @@ local splashes = {
 	"harmod",
 	"pollen is stored in the hamis",
 	"Featuring mechanics Apotheosis would\nshamelessly steal 3 years prior",
-	"Happy Hallow- what? What do you mean the deadline changed??",
-	"Happy Month-in-between-halloween-and-christmas!",
 	"We have so much left to sing!",
 	"More updates to come!!",
 	"We even threw in a few vanilla bugfixes",
@@ -123,7 +120,6 @@ local splashes = {
 	"Need me some of those \"eperks\"",
 	"*drops 12 enemies 10 hours before release*",
 	"You will die, for I am eba, and I will end you.",
-	"She is defrosting as we speak.",
 	'"tablet is kil."\nno...',
 	"no yui, don't go to the fairside!",
 	"claude, make me a good noita difficulty mod, make no mistakes",
@@ -144,6 +140,32 @@ local function add_splashes(tbl, fmt)
 		table.insert(splashes, fmt and fmt:format(splash) or splash)
 	end
 end
+
+add_splashes(({
+	{},
+	{},
+	{},
+	{},
+	{},
+	{},
+	{},
+	{},
+	{},
+	{},
+	{
+		"What do you mean the deadline is nearly up?!?",
+		"Happy Hallow- what? What do you mean the deadline changed??",
+		"Happy Month-in-between-halloween-and-christmas!",
+		"She is defrosting as we speak.",
+	},
+	{
+		"Merry Hardmas!",
+		"And a happy new fear!",
+		"Har Har Hardmod",
+		"Leave some cookies for me too!",
+		"Chat, do they snow??",
+	},
+})[month])
 
 local locked_splashes = {
 	hardmod_game_completed = {

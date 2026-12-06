@@ -28,6 +28,12 @@
 - make glimmers provide no practical benefit to a wand?
   - if do this, then add some altar or method to permanently infuse a wand with a glimmer? either as an AC or something else
 - re-add diminution Aave but as new grey form
+- tinker zone item from HM item shop
+  - idea 1: On use, creates a cute mini structure with a large-ish tinker zone that when "damaged" enough in some way, loses its tinker zone
+  - idea 2: On use, creates a tinker circle that disappears once you have exited it (does not disappear if you haven't entered it)
+  - idea 3: Just give Kammi a temporary tinker zone and sell kammi
+- make Boomerang Spells perk negate all self-harm
+- spawn rates/aura size of vulnerability Aave feels excessive
 
 
 ## Enemy Perk Ideas
@@ -73,6 +79,7 @@
   - I am planning an internal rework for how this perk functions, so I'll handle this then
 - AFA on a wand skips Slow But Steady RT
 - sky/hell shop items do not appear within the first loop
+- price text offset for holy mountain item shop is inaccurate
 
 ## Compatibility
 - Apply Glimmer changes to modded glimmers
