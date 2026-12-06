@@ -24,7 +24,11 @@
   - Disable Electricity's charge stuff when immunity is gone?
 - remove berserkium from iron stomach block
 - add shift cooldown indicator to qol
-- add toggle to display healblock above head
+- make glimmers work on plasma lasers
+- make glimmers provide no practical benefit to a wand?
+  - if do this, then add some altar or method to permanently infuse a wand with a glimmer? either as an AC or something else
+- re-add diminution Aave but as new grey form
+
 
 ## Enemy Perk Ideas
 - Mass Chaotic Polymorph on death

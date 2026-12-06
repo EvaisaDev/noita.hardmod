@@ -256,30 +256,30 @@ enemy_perks = {
 			EntityAddChild(entity_id, EntityLoad(dir.."entities/dry_spell.xml", x, y))
 		end
 	},
-	{
-		id = "SHADOW_REVIVAL",
-		name = "$hardmod_eperk_shadow_revival_name",
-		description = "$hardmod_eperk_shadow_revival_desc",
-		weight = 4,
-		priority = 4,
-		max = 0, --disabled for now
-		min_level = 5,
-		not_boss = true,
-		requires_dmc = true,
-		func = function(self, entity_id, data)
-			for _,luacomp in ipairs(EntityGetComponent(entity_id, "LuaComponent") or {}) do
-				if ComponentGetValue2(luacomp, "script_death") == "mods/noita.hardmod/files/modules/enemy_perks/perk_holder_died.lua" then
-					EntityRemoveComponent(entity_id, luacomp)
-				end
-			end
-			EntityAddComponent2(entity_id, "LuaComponent", {
-				script_death = "mods/noita.hardmod/files/modules/enemy_perks/scripts/spawn_shadow_revive_orb.lua",
-			})
-			EntityAddComponent2(entity_id, "VariableStorageComponent", {_tags = "no_gold_drop"})
+	--{ disabled for now
+	--	id = "SHADOW_REVIVAL",
+	--	name = "$hardmod_eperk_shadow_revival_name",
+	--	description = "$hardmod_eperk_shadow_revival_desc",
+	--	weight = 4,
+	--	priority = 4,
+	--	max = 1,
+	--	min_level = 5,
+	--	not_boss = true,
+	--	requires_dmc = true,
+	--	func = function(self, entity_id, data)
+	--		for _,luacomp in ipairs(EntityGetComponent(entity_id, "LuaComponent") or {}) do
+	--			if ComponentGetValue2(luacomp, "script_death") == "mods/noita.hardmod/files/modules/enemy_perks/perk_holder_died.lua" then
+	--				EntityRemoveComponent(entity_id, luacomp)
+	--			end
+	--		end
+	--		EntityAddComponent2(entity_id, "LuaComponent", {
+	--			script_death = "mods/noita.hardmod/files/modules/enemy_perks/scripts/spawn_shadow_revive_orb.lua",
+	--		})
+	--		EntityAddComponent2(entity_id, "VariableStorageComponent", {_tags = "no_gold_drop"})
 
-			ComponentSetValue2(data.dmc, "ragdoll_fx_forced", "DISINTEGRATED")
-		end
-	},
+	--		ComponentSetValue2(data.dmc, "ragdoll_fx_forced", "DISINTEGRATED")
+	--	end
+	--},
 	{
 		id = "QUANTUM_CLONES",
 		name = "$hardmod_eperk_quantum_clones_name",

@@ -1,6 +1,8 @@
 local hooks = {}---@type hooks
+
+local utils =  dofile_once("mods/noita.hardmod/lib/utilities.lua") ---@type utils
 local nxml = dofile_once("mods/noita.hardmod/lib/nxml/nxml.lua") ---@type nxml
-local dir = "mods/noita.hardmod/files/modules/nerfed_combat_healing/"
+local dir = utils.module_dir.."nerfed_combat_healing/"
 
 hooks.mod_init = function()
 	for xml in nxml.edit_file("data/entities/player_base.xml") do
@@ -8,6 +10,10 @@ hooks.mod_init = function()
 			script_damage_received = dir.."wound_on_damage.lua",
 		}))
 	end
+end
+
+if not ModSettingGet("noita.hardmod.nerfed_combat_healing.icon_above_head") then
+	utils.modifile(dir.."wounded_effect.xml", [[display_above_head="1"]], [[display_above_head="0"]])
 end
 
 

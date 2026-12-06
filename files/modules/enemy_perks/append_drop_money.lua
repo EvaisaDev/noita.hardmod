@@ -5,7 +5,7 @@ return function(hooks)
 				if EntityGetName(child) == "hardmod.enemy_perks" then
 					for _,varcomp in ipairs(EntityGetComponent(child, "VariableStorageComponent") or {}) do
 						if ComponentGetValue2(varcomp, "name") == "enemy_perk_data" then
-							data.blood_money_chance = data.blood_money_chance + math.min(100, ComponentGetValue2(varcomp, "value_int") * 10)
+							data.blood_money_chance = data.blood_money_chance + math.min(100, ComponentGetValue2(varcomp, "value_int") * 20)
 							break
 						end
 					end

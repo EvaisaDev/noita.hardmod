@@ -321,6 +321,13 @@ mod_settings = {
 				value_default = false,
 				scope = MOD_SETTING_SCOPE_RUNTIME,
 			},
+			{
+				id = "nerfed_combat_healing.icon_above_head",
+				ui_name = "Show Wounded Above Head",
+				ui_description = "Should the Wounded status icon display above your player character?",
+				value_default = true,
+				scope = MOD_SETTING_SCOPE_RUNTIME_RESTART,
+			},
 		},
 	},
 }
