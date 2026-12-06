@@ -136,6 +136,7 @@ local splashes = {
 	"Grand Theft Sampo",
 	"Ira's Ultra Radical Coolio Slick Groovenator 9000",
 	"all non-shufflers? damn that's lucky",
+	"now with personalised bugs!",
 }
 
 local function add_splashes(tbl, fmt)
