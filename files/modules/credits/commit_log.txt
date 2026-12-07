@@ -1061,3 +1061,4 @@ made wounded icon display above player (toggleable)
 fix magic torch particles
 made month-dependent splashes system
 finally implement CxRedix's wand cosmetics
+added a visual hint for Indulgence
