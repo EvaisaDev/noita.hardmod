@@ -43,20 +43,27 @@ end
 -- very basic idea, i didnt expect it to work but ok
 local function goldify_wands()
 	local wands = {
-		{ "data/items_gfx/handgun.xml", "handgun" },
-		{ "data/items_gfx/bomb_wand.xml", "bomb_wand" },
+		{ "data/items_gfx/handgun.xml", "starter_wand_gold.png" },
+		{ "data/items_gfx/bomb_wand.xml", "starter_bomb_wand_gold.png" },
 	}
 
 	for _,wand in pairs(wands) do
 		for file in nxml.edit_file(wand[1]) do
-			file:set("filename", "mods/noita.hardmod/files/modules/ending/gfx/gold_wands/"..wand[2]..".png")
+			file:set("filename", "mods/noita.hardmod/files/modules/starter_wands/gfx/"..wand[2])
 		end
 	end
 end
 
 local function reddify_wands()
-	for file in nxml.edit_file("data/items_gfx/handgun.xml") do
-		file:set("filename", "mods/noita.hardmod/files/modules/ending/gfx/blood_wands/handgun.png")
+	local wands = {
+		{ "data/items_gfx/handgun.xml", "starter_wand_red.png" },
+		{ "data/items_gfx/bomb_wand.xml", "starter_bomb_wand_red.png" },
+	}
+
+	for _,wand in pairs(wands) do
+		for file in nxml.edit_file(wand[1]) do
+			file:set("filename", "mods/noita.hardmod/files/modules/starter_wands/gfx/"..wand[2])
+		end
 	end
 end
 
