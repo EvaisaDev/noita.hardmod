@@ -3,4 +3,33 @@
 		script_source_file="mods/noita.hardmod/files/modules/limited_spells/scripts/indulgence_spawner_scan.lua"
 		execute_every_n_frame="60"
 	></LuaComponent>
+
+	<ParticleEmitterComponent
+		emitted_material_name="gold"
+		x_pos_offset_min="81"
+		x_pos_offset_max="96"
+		y_pos_offset_min="2"
+		y_pos_offset_max="3"
+		collide_with_grid="0"
+
+		gravity.y="-4"
+		y_vel_min="-2"
+		y_vel_max="0"
+		lifetime_min="1"
+		lifetime_max="6"
+		count_min="0"
+		count_max="1"
+		render_on_grid="1"
+		fade_based_on_lifetime="1"
+		cosmetic_force_create="1"
+		airflow_force="0"
+		airflow_time="0"
+		airflow_scale="0"
+
+		emission_interval_min_frames="4"
+		emission_interval_max_frames="9"
+		emission_chance="0"
+		emit_cosmetic_particles="1"
+		is_emitting="1"
+	/>
 </Entity>

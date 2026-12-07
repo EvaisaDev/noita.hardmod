@@ -51,11 +51,11 @@ local function patch_forge_convert()
 				local wand = EZWand(wand_entity)
 				wand:RemoveSpells()
 				if HasFlagPersistent("hardmod_hell_completed") then
-					wand:SetSprite( "mods/noita.hardmod/files/modules/better_anvil/gfx/starter_wand_better_red.png", 10, 4, 15, 0 )
+					wand:SetSprite( "mods/noita.hardmod/files/modules/better_anvil/gfx/starter_wand_upgraded_red.png", 11, 4, 14, 0 )
 				elseif HasFlagPersistent("hardmod_game_completed") then
-					wand:SetSprite( "mods/noita.hardmod/files/modules/better_anvil/gfx/starter_wand_better_gold.png", 10, 4, 15, 0 )
+					wand:SetSprite( "mods/noita.hardmod/files/modules/better_anvil/gfx/starter_wand_upgraded_gold.png", 11, 4, 14, 0 )
 				else
-					wand:SetSprite( "mods/noita.hardmod/files/modules/better_anvil/gfx/starter_wand_better.png", 10, 4, 15, 0 )
+					wand:SetSprite( "mods/noita.hardmod/files/modules/better_anvil/gfx/starter_wand_upgraded.png", 11, 4, 14, 0 )
 				end
 
 				-- paste cached spells onto the new wand
