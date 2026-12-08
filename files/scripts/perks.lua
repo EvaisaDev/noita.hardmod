@@ -40,7 +40,7 @@ local function edit_perks(perk)
 	end
 end
 
-for _,path in ipairs(ModLuaFileGetAppends("mods/noita.hardmod/files/__perk_appends.lua")) do
+for _,path in ipairs(ModLuaFileGetAppends("mods/noita.hardmod/files/__perks.lua")) do
 	local succ, res = pcall(add_patches, path)
 	if not succ then
 		print("[Hardmod] Patching perks failed from "..path..": "..tostring(res))

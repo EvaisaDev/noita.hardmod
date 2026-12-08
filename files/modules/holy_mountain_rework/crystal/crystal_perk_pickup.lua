@@ -23,7 +23,7 @@ function item_pickup(item, taker, name)
 		fragile_perks[i], fragile_perks[j] = fragile_perks[j], fragile_perks[i]
 	end
 
-	for i=1,math.ceil(#fragile_perks*1/3) do
+	for i=1,math.ceil(#fragile_perks*.5) do
 		local destroy_perk = fragile_perks[i]
 		local px, py = EntityGetTransform(destroy_perk)
 		EntityLoad("mods/noita.hardmod/files/modules/holy_mountain_rework/crystal/perk_destroyed.xml", px, py)

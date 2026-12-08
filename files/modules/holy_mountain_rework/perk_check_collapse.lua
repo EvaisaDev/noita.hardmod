@@ -49,20 +49,36 @@ end
 if #EntityGetInRadiusWithTag(x, y, 130, "perk") == 0 then
 	local entities = EntityGetInRadius(x+274, y-3, 60)
 
+	if not EntityGetInRadiusWithTag(x, y, 180, "player_unit")[1] then return end
+
 	local found_crystal
+	local found_collapse_crystal
 	for _,entity in ipairs(entities) do
 		found_crystal = found_crystal or EntityHasTag(entity, "hm_crystal")
 
 		local name = EntityGetName(entity)
-		if name == "hardmod.collapse_crystal" then collapse()
-		elseif name == "hardmod.hm_rework.crystal_attractor" then EntityKill(entity)
+		if name == "hardmod.collapse_crystal" then
+			found_collapse_crystal = true
+		elseif name == "hardmod.hm_rework.crystal_attractor" then
+			EntityKill(entity)
 		end
-
-		EntityKill(entity_id)
 	end
 
-	if EntityGetInRadiusWithTag(x, y, 180, "player_unit") and not found_crystal then --if crystal is missing, anger the gods
+	if found_crystal then
+		if found_collapse_crystal then
+			collapse()
+		else
+			if GameHasFlagRun("hardmod.hm_rework.has_deceived_perk_altar") then
+				dofile("mods/noita.hardmod/files/modules/holy_mountain_rework/anger_gods.lua")
+			else
+				GameAddFlagRun("hardmod.hm_rework.has_deceived_perk_altar")
+				GamePlaySound("data/audio/Desktop/event_cues.bank", "event_cues/angered_the_gods/create", x, y)
+				GamePrintImportant("$hardmod_log_gods_admire_wit", "$hardmod_logdesc_gods_admire_wit")
+			end
+		end
+	else
 		dofile("mods/noita.hardmod/files/modules/holy_mountain_rework/anger_gods.lua")
-		EntityKill(entity_id)
 	end
+
+	EntityKill(entity_id)
 end
