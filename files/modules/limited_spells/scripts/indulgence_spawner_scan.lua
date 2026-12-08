@@ -29,15 +29,18 @@ end
 local init_count = utils.GetInternalInt(spawner, "shop_item_count") or -1
 local current_count = count_shop_items()
 local purchased_items = init_count - current_count
-local hint_threshold = math.floor(init_count / 2)
+
+local hint_strength = math.max(0, math.floor((.5-(current_count/init_count))*100) * 2)
+print(hint_strength)
+
 if init_count == -1 then
-	utils.SetInternalInt(spawner, "shop_item_count", current_count)
-elseif purchased_items >= hint_threshold then
-	local total = init_count - hint_threshold
-	ComponentSetValue2(ptc_comp, "emission_chance", (100 / total) * (total - current_count + 1))
+	utils.SetInternalInt(spawner, "shop_item_count", current_count+1)
+else
+	ComponentSetValue2(ptc_comp, "emission_chance", hint_strength)
 end
--- if there are no shop items left, spawn Indulgence
+
 if current_count > 0 then return end
+-- if there are no shop items left, spawn Indulgence
 
 local sx, sy = x + 88, y
 EntityLoad("mods/noita.hardmod/files/modules/limited_spells/entities/misc/indulgence_emitter.xml", sx, sy)
