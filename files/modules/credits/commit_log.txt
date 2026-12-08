@@ -1062,3 +1062,5 @@ fix magic torch particles
 made month-dependent splashes system
 finally implement CxRedix's wand cosmetics
 added a visual hint for Indulgence
+give sandcave a stronger eperk identity
+make Echo Bolt T1 again (its digging is worse than the T1 energy orb)
