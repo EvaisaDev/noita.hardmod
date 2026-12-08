@@ -180,6 +180,7 @@ enemy_perks = {
 		min_level = 3,
 		-- unique_slot = "large_aura", -- has great synergy with other large_aura perks so I think we should keep it separate
 		biome_conditions = {
+			sandcave = 2,
 			magical_temple = 2,
 			temple_of_the_art = 3,
 			wizards_den = 4,
@@ -203,10 +204,7 @@ enemy_perks = {
 		description = "$hardmod_eperk_haste_desc",
 		weight = 9,
 		stack_multiplier = 1.05,
-		priority = 16,
-		biome_conditions = {
-			sandcave = 10,
-		},
+		priority = 11,
 		condition = function(self, data)
 			return data.animal_ai_comp or data.how_many_of_each_perk.HARDMOD_HANDY
 		end,
@@ -420,6 +418,7 @@ enemy_perks = {
 		priority = 7,
 		max = 1,
 		biome_conditions = {
+			sandcave = 6,
 			sky = 8,
 		},
 		requires_ranged_ability = "attack",
@@ -442,6 +441,7 @@ enemy_perks = {
 		weight = 1,
 		max = 1,
 		biome_conditions = {
+			sandcave = 2,
 			sky = 2,
 		},
 		requires_ranged_ability = "attack",
@@ -462,6 +462,7 @@ enemy_perks = {
 		requires_animal_ai_comp = true,
 		requires_ranged_ability = "attack",
 		biome_conditions = {
+			sandcave = 4,
 			magical_temple = 4,
 			temple_of_the_art = 6,
 			wizards_den = 6,
@@ -498,6 +499,9 @@ enemy_perks = {
 		priority = 16,
 		max = 1,
 		min_level = 2,
+		biome_conditions = {
+			sandcave = 2,
+		},
 		requires_ranged_ability = true, --honestly this with support/summoner sounds funny
 		func = function(self, entity_id, data)
 			EntityAddComponent2(entity_id, "LuaComponent", {
@@ -529,6 +533,9 @@ enemy_perks = {
 		priority = 7,
 		max = 1,
 		min_level = 3,
+		biome_conditions = {
+			sandcave = 6,
+		},
 		requires_ranged_ability = "attack",
 		func = function(self, entity_id, data)
 			EntityAddComponent2(entity_id, "LuaComponent", {
@@ -545,6 +552,9 @@ enemy_perks = {
 		priority = 3,
 		max = 1,
 		min_level = 2,
+		biome_conditions = {
+			sandcave = 10,
+		},
 		unique_slot = "large_aura",
 		func = function(self, entity_id, data)
 			EntityAddChild(entity_id, EntityLoad(dir.."entities/damage_buffer.xml", data.x, data.y))
@@ -640,6 +650,9 @@ enemy_perks = {
 		priority = 3,
 		max = 1,
 		requires_dmc = true,
+		biome_conditions = {
+			sandcave = 4,
+		},
 		condition = function(self, data)
 			return GameGetGameEffectCount(data.target_enemy, "PROTECTION_EXPLOSION") == 0 and not data.is_projectile_immune end,
 		func = function(self, entity_id, data)
@@ -865,6 +878,7 @@ enemy_perks = {
 		max = 1,
 		max_level = 8,
 		biome_conditions = {
+			sandcave = 4,
 			meat_realm = 0,
 		},
 		condition = spawn_on_death_blacklist,
@@ -904,6 +918,7 @@ enemy_perks = {
 		not_boss = true,
 		biome_conditions = {
 			coal_pits = 5,
+			sandcave = 4,
 		},
 		condition = function(self, data)
 			return spawn_on_death_blacklist(self, data)
@@ -1237,6 +1252,7 @@ enemy_perks = {
 		min_level = 4,
 		unique_slot = "large_aura",
 		biome_conditions = {
+			sandcave = 2,
 			magical_temple = 4,
 			temple_of_the_art = 6,
 			wizards_den = 6,
