@@ -28,21 +28,24 @@ function GenerateToolboxSpells(toolbox, amount, do_print)
 	local success = false
 	toolbox = EZWand(toolbox)
 	if toolbox ~= nil then
+		-- prevent the 'Equipped Wand' message
+		local owner = EntityGetRootEntity(toolbox.entity_id)
+		local x, y = EntityGetTransform(toolbox.entity_id)
+		if owner ~= nil and EntityHasTag(owner, "player_unit") then
+			x, y = EntityGetTransform(owner)
+
+			local inv2 = EntityGetFirstComponent(owner, "Inventory2Component")
+			if inv2 ~= nil then
+				if inv2 then
+					ComponentSetValue2(inv2, "mDontLogNextItemEquip", true)
+				end
+			end
+		end
+
+		SetRandomSeed(x, y)
+
 		for i=1, amount do
 			if toolbox:GetFreeSlotsCount() > 0 then
-				-- prevent the 'Equipped Wand' message
-				local owner = EntityGetRootEntity(toolbox.entity_id)
-				local x, y = 0, 0
-				if owner ~= nil and EntityHasTag(owner, "player_unit") then
-					x, y = EntityGetTransform(owner)
-
-					local inv2 = EntityGetFirstComponent(owner, "Inventory2Component")
-					if inv2 ~= nil then
-						if inv2 then
-							ComponentSetValue2(inv2, "mDontLogNextItemEquip", true)
-						end
-					end
-				end
 
 				-- add a random spell from that table to the toolbox
 				local spell_id = spells[Random(1, #spells)]
@@ -72,13 +75,13 @@ function GenerateToolboxSpells(toolbox, amount, do_print)
 end
 
 local function get_actions_lua_data(action_id)
-    if not actions then dofile_once("data/scripts/gun/gun_actions.lua") end
-    for i,action in ipairs(actions) do
-        if action.id == action_id then
-            return action
-        end
-    end
-    return nil
+	if not actions then dofile_once("data/scripts/gun/gun_actions.lua") end
+	for i,action in ipairs(actions) do
+		if action.id == action_id then
+			return action
+		end
+	end
+	return nil
 end
 
 function UpgradeWandCapacity(wand, increase, limit)

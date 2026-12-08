@@ -75,8 +75,16 @@ HARDMOD_GLOBAL_DATA = { ---@class HardmodGlobalInitData
 }
 local gd = HARDMOD_GLOBAL_DATA
 
-ModTextFileSetContent("mods/noita.hardmod/files/__spell_appends.lua", "--")
-ModTextFileSetContent("mods/noita.hardmod/files/__perk_appends.lua", "--")
+local append_nets = {
+	"spells",
+	"perks",
+	"items",
+	"props",
+}
+
+for _,name in ipairs(append_nets) do
+	ModTextFileSetContent(table.concat({"mods/noita.hardmod/files/__"..name..".lua"}), "--")
+end
 
 ---If this table is not empty, a tablet containing all the strings in init_errors will be spawned on top of the player
 ---@type string[]
@@ -100,14 +108,11 @@ local function add_module(module)
 
 	local module_hooks = dofile_once(module_path.."init.lua") or {}
 
-	local spell_append_path = module_path..(module_hooks.spells_path or "spells.lua")
-	if ModDoesFileExist(spell_append_path) then
-		ModLuaFileAppend("mods/noita.hardmod/files/__spell_appends.lua", spell_append_path)
-	end
-
-	local perk_append_path = module_path..(module_hooks.perks_path or "perks.lua")
-	if ModDoesFileExist(perk_append_path) then
-		ModLuaFileAppend("mods/noita.hardmod/files/__perk_appends.lua", perk_append_path)
+	for _,net in ipairs(append_nets) do
+		local append_path = module_path..(module_hooks[net.."_path"] or net..".lua")
+		if ModDoesFileExist(append_path) then
+			ModLuaFileAppend(table.concat({"mods/noita.hardmod/files/__"..net..".lua"}), append_path)
+		end
 	end
 
 	for hook_name,hook in pairs(module_hooks) do
@@ -388,4 +393,10 @@ function OnCountSecrets(total, found)
 		total, found = func(total, found)
 	end
 	return total, found
+end
+
+
+if ModIsEnabled("component-explorer") then
+	ModLuaFileAppend("mods/component-explorer/spawn_data/items.lua", "mods/noita.hardmod/files/scripts/appends/ce_items.lua")
+	ModLuaFileAppend("mods/component-explorer/spawn_data/props.lua", "mods/noita.hardmod/files/scripts/appends/ce_props.lua")
 end
