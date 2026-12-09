@@ -129,16 +129,16 @@ local amplified_items_lua_comp = nxml.new_element("LuaComponent", {
 	--script_item_picked_up = update_amp_item_scr,
 })
 
-local amplified_item_targets = {
-	"data/entities/items/pickup/brimstone.xml",
-	"data/entities/items/pickup/waterstone.xml",
-	"data/entities/items/pickup/thunderstone.xml",
-	"mods/noita.hardmod/files/modules/vanilla_perk_rebalances/entities/items/cheese.xml",
-	"data/entities/items/pickup/sun/sunseed.xml",
-	"data/entities/items/pickup/sun/sunstone.xml",
-	"data/entities/items/pickup/evil_eye.xml",
-}
-for _,path in ipairs(amplified_item_targets) do
+--local amplified_item_targets = {
+--	"data/entities/items/pickup/brimstone.xml",
+--	"data/entities/items/pickup/waterstone.xml",
+--	"data/entities/items/pickup/thunderstone.xml",
+--	"mods/noita.hardmod/files/modules/vanilla_perk_rebalances/entities/items/cheese.xml",
+--	"data/entities/items/pickup/sun/sunseed.xml",
+--	"data/entities/items/pickup/sun/sunstone.xml",
+--	"data/entities/items/pickup/evil_eye.xml",
+--} deal with this when amplified items rewrite
+for path,_ in pairs(dofile_once("mods/noita.hardmod/files/modules/vanilla_perk_rebalances/scripts/perks/item_effects_data.lua")) do
 	for xml in nxml.edit_file(path) do
 		xml:add_child(amplified_items_lua_comp)
 	end
@@ -257,5 +257,49 @@ for xml in nxml.edit_file("data/entities/items/pickup/stonestone.xml") do
 		}),
 	}))
 end
+
+
+--[[
+--if you see this after 9/12/26, delete this entire function.
+function hooks.player_spawned(p, is_run_start)
+	if not GameHasFlagRun("PERK_PICKED_HARDMOD_ITEM_IMMUNITIES") then return end
+	for _,inv in ipairs(EntityGetAllChildren(p) or {}) do
+		if EntityGetName(inv) == "inventory_quick" then
+			for _,item in ipairs(EntityGetAllChildren(inv, "item_physics") or {}) do
+				for _,gec in ipairs(EntityGetComponentIncludingDisabled(item, "GameEffectComponent") or {}) do
+					print(ComponentGetValue2(gec, "effect"))
+					if ComponentGetValue2(gec, "effect") == "EDIT_WANDS_EVERYWHERE" then
+						for _,luacomp in ipairs(EntityGetComponentIncludingDisabled(item, "LuaComponent") or {}) do
+							if ComponentGetValue2(luacomp, "script_enabled_changed") == update_amp_item_scr then return end
+						end
+
+						print("HEY, THIS GAL DOESNT HAVE A WORKING WANDSTONE!!")
+						local item_comp = EntityGetFirstComponentIncludingDisabled(item, "ItemComponent")
+						if item_comp then
+							ComponentSetValue2(item_comp, "item_name", "Stinkerstone")
+							ComponentSetValue2(item_comp, "ui_description", "This artefact makes you think about how great and quick UserK is at hotpatching bugs in the mod\nAll praise UserK.")
+							ComponentSetValue2(item_comp, "custom_pickup_string", "$modder.userk")
+						end
+						local ability_comp = EntityGetFirstComponentIncludingDisabled(item, "AbilityComponent")
+						if ability_comp then
+							ComponentSetValue2(ability_comp, "ui_name", "Stinkerstone")
+						end
+
+						ComponentAddTag(gec, "enabled_in_inventory")
+						--EntityAddComponent2(item, "LuaComponent", {
+						--	_tags = "enabled_in_hand",
+						--	execute_every_n_frame = -1,
+						--	script_enabled_changed = update_amp_item_scr,
+						--})
+						break
+					end
+				end
+			end
+			break
+		end
+	end
+end]]
+
+
 
 return hooks
