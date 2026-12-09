@@ -32,24 +32,6 @@
 	/>
 
 	<!-- 
-
-
-		gravity.y="-4"
-		lifetime_min="0"
-		lifetime_max="60"
-		count_min="0"
-		count_max="1"
-		render_on_grid="1"
-		fade_based_on_lifetime="1"
-		cosmetic_force_create="1"
-		airflow_force="0.101"
-		airflow_time="0.51"
-		airflow_scale="0.05"
-
-
-
-
-
 	<ParticleEmitterComponent
 		emitted_material_name="gold"
 		x_pos_offset_min="81"
