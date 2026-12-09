@@ -1067,3 +1067,5 @@ give sandcave a stronger eperk identity
 make Echo Bolt T1 again (its digging is worse than the T1 energy orb)
 added more CE support
 improved Crystals Entwined secret, tweaked Indulgence hint
+Update perks.lua
+fixed wandstone not working with Amplified Items perk
