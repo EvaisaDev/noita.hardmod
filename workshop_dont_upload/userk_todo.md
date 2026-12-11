@@ -37,8 +37,6 @@
 
 
 ## Enemy Perk Ideas
-- Mass Chaotic Polymorph on death
-  - Chaotically polymorphs all creatures in a large area on death
 - Armed
   - Enemy spawns with a random wand that shatters on death
   - Wands are from a premade list

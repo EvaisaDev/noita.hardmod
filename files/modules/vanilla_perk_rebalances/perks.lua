@@ -77,7 +77,7 @@ hooks.new_perks = {
 		func = function(perk, taker, name, count) --primary functionality is handled by items themselves
 			local function update_entity(eid)
 				for _,comp in ipairs(EntityGetAllComponents(eid)) do
-					if ComponentHasTag(comp, "hardmod_amplified_item") then
+					if ComponentGetTypeName(comp) ~= "" and ComponentHasTag(comp, "hardmod_amplified_item") then
 						ComponentAddTag(comp, "enabled_in_inventory")
 						EntitySetComponentIsEnabled(eid, comp, true)
 					end
@@ -94,7 +94,8 @@ hooks.new_perks = {
 		func_remove = function(taker)
 			local function update_entity(eid)
 				for _,comp in ipairs(EntityGetAllComponents(eid)) do
-					if ComponentHasTag(comp, "hardmod_amplified_item") then
+					--check comp name to ensure comp actually exists
+					if ComponentGetTypeName(comp) ~= "" and ComponentHasTag(comp, "hardmod_amplified_item") then
 						ComponentRemoveTag(comp, "enabled_in_inventory")
 						EntitySetComponentIsEnabled(eid, comp, false)
 					end
