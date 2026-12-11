@@ -39,6 +39,10 @@ for _,spr_comp in ipairs(EntityGetComponent(entity_id, "SpriteComponent") or {})
 	EntityRemoveComponent(entity_id, spr_comp)
 end
 
+for _,ui_icon_ent in ipairs(EntityGetAllChildren(entity_id) or {}) do
+	if EntityGetName(ui_icon_ent) == "hardmod.enemy_perk_ui_indicator" then EntityKill(ui_icon_ent) end
+end
+
 
 table.sort(all_eperks, function(a, b)
 	return a.priority > b.priority
@@ -53,8 +57,18 @@ for _,eperk in ipairs(all_eperks) do
 	else
 		how_many_of_each_perk[perk_id] = how_many_of_each_perk[perk_id] + 1
 	end
-end
 
+	local ui_icon_ent = EntityCreateNew("hardmod.enemy_perk_ui_indicator")
+	EntityAddComponent2(ui_icon_ent, "UIIconComponent", {
+		icon_sprite_file=eperk.icon,
+		name=GameTextGetTranslatedOrNot(eperk.name).." ",
+		description=eperk.description,
+		--display_above_head=false,
+		--display_in_hud=true,
+		--is_perk = true,
+	})
+	EntityAddChild(entity_id, ui_icon_ent)
+end
 
 local num_icons = math.min(#unique_eperks, max_icons_displayed)
 local spr_comps = {}

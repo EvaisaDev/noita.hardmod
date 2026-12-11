@@ -100,11 +100,8 @@ local tag_blacklist = {
 local entity_whitelist = {
 	["data/entities/buildings/ghost_crystal.xml"] = true
 }
-local entity_blacklist = {
+local entity_blacklist = {}
 
-}
-
-local check_rnd
 hooks.new_eid = function(entity_id)
 	local data = { filename = EntityGetFilename(entity_id) }
 

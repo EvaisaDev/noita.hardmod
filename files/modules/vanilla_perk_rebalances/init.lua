@@ -163,14 +163,15 @@ for xml in nxml.edit_file("data/entities/items/pickup/stonestone.xml") do
 	xml:add_children({
 		amplified_item_update,
 		nxml.new_element("GameEffectComponent", {
-			_tags = "enabled_in_hand,amplified_item",
+			_tags = "enabled_in_hand,hardmod_amplified_item",
 			effect = "PROTECTION_RADIOACTIVITY",
 		}),
 		nxml.new_element("LuaComponent", {
-			_tags = "enabled_in_hand,amplified_item",
+			_tags = "enabled_in_hand,hardmod_amplified_item",
 			script_source_file=dir.."scripts/toxic_immunity_item_update.lua",
 			execute_every_n_frame = "60",
-			script_enabled_changed = dir.."scripts/toxic_immunity_item.lua"
+			script_enabled_changed = dir.."scripts/toxic_immunity_item.lua",
+			script_item_picked_up = dir.."scripts/toxic_immunity_item_pickup.lua",
 		}),
 	})
 end

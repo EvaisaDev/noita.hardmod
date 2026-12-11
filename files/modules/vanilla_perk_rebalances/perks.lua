@@ -87,7 +87,7 @@ hooks.new_perks = {
 				end
 			end
 
-			for _,child in ipairs(taker) do
+			for _,child in ipairs(EntityGetAllChildren(taker) or {}) do
 				update_entity(child)
 			end
 		end,
@@ -104,7 +104,7 @@ hooks.new_perks = {
 				end
 			end
 
-			for _,child in ipairs(taker) do
+			for _,child in ipairs(EntityGetAllChildren(taker) or {}) do
 				update_entity(child)
 			end
 		end
@@ -522,6 +522,7 @@ local shit_perks = {
 	"TELEPORTITIS",
 	"GOLD_IS_FOREVER",
 	"ALWAYS_CAST",
+	"GLASS_CANNON",
 }
 
 --Perks removed for being too good or other various reasons

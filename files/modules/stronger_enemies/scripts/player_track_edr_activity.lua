@@ -57,12 +57,12 @@ and biome_west == biome_origin then
 		if velo_comp then
 			local pvx, pvy = ComponentGetValue2(velo_comp, "mVelocity")
 			local vec_length = get_magnitude(pvx, pvy)
-			GamePrint(vec_length)
+			--GamePrint(vec_length)
 			if vec_length > 0 then
 				local pvx_norm, pvy_norm = pvx / vec_length, pvy / vec_length
 				spawn_offset_x = pvx_norm * 400
 				spawn_offset_y = pvy_norm * 400
-				GamePrint(spawn_offset_x .. " / " .. spawn_offset_y)
+				--GamePrint(spawn_offset_x .. " / " .. spawn_offset_y)
 			end
 		end
 
