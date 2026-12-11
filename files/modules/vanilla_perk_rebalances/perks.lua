@@ -15,9 +15,9 @@ hooks.new_perks = {
 		stackable = false,
 		one_off_effect = false,
 		usable_by_enemies = false,
-		func = function(entity_perk_item, entity_who_picked, item_name, pickup_count)
-			-- nothing happens
-		end
+		--func = function(entity_perk_item, entity_who_picked, item_name, pickup_count)
+		--	-- nothing happens
+		--end
 	},
 	{
 		id = "HARDMOD_TINKER_AT_PEDESTALS",
@@ -74,9 +74,39 @@ hooks.new_perks = {
 		stackable = false,
 		one_off_effect = false,
 		usable_by_enemies = false,
-		func = function(perk, player, name, count)
-			if count > 1 then return end
-			EntityAddChild(player, EntityLoad(dir.."entities/effect_item_immunities.xml"))
+		func = function(perk, taker, name, count) --primary functionality is handled by items themselves
+			local function update_entity(eid)
+				for _,comp in ipairs(EntityGetAllComponents(eid)) do
+					if ComponentHasTag(comp, "hardmod_amplified_item") then
+						ComponentAddTag(comp, "enabled_in_inventory")
+						EntitySetComponentIsEnabled(eid, comp, true)
+					end
+				end
+				for _,child in ipairs(EntityGetAllChildren(eid) or {}) do
+					update_entity(child)
+				end
+			end
+
+			for _,child in ipairs(taker) do
+				update_entity(child)
+			end
+		end,
+		func_remove = function(taker)
+			local function update_entity(eid)
+				for _,comp in ipairs(EntityGetAllComponents(eid)) do
+					if ComponentHasTag(comp, "hardmod_amplified_item") then
+						ComponentRemoveTag(comp, "enabled_in_inventory")
+						EntitySetComponentIsEnabled(eid, comp, false)
+					end
+				end
+				for _,child in ipairs(EntityGetAllChildren(eid) or {}) do
+					update_entity(child)
+				end
+			end
+
+			for _,child in ipairs(taker) do
+				update_entity(child)
+			end
 		end
 	},
 	{ --Nabbed from Apotheosis
