@@ -3,6 +3,11 @@
 		script_source_file="mods/noita.hardmod/files/modules/holy_mountain_rework/crystal/attract.lua"
 	/>
 
+	<LuaComponent
+		script_source_file="mods/noita.hardmod/files/modules/holy_mountain_rework/crystal/attractor_update.lua"
+		execute_every_n_frame="150"
+	/>
+
 	<ParticleEmitterComponent
 		emitted_material_name="spark_red"
 		gravity.y="0.0"

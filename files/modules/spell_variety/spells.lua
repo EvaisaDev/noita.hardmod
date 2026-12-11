@@ -63,8 +63,8 @@ return {
 			sprite              = root.."gfx/ui_gfx/spells/echo_shot.png",
 			related_projectiles	= { root.."entities/spells/echo_shot.xml" },
 			type 		        = ACTION_TYPE_PROJECTILE,
-			spawn_level         = "2,3,4",
-			spawn_probability   = "0.4,0.6,0.6",
+			spawn_level         = "1,2,3,4",
+			spawn_probability   = "0.4,0.4,0.6,0.6",
 			price               = 130,
 			mana                = 23,
 			action = function()
@@ -84,8 +84,8 @@ return {
 			sprite              = root.."gfx/ui_gfx/spells/echo_shot_timer.png",
 			related_projectiles	= { root.."entities/spells/echo_shot.xml" },
 			type 		        = ACTION_TYPE_PROJECTILE,
-			spawn_level         = "2,3,4",
-			spawn_probability   = "0.3,0.5,0.5",
+			spawn_level         = "1,2,3,4",
+			spawn_probability   = "0.3,0.3,0.5,0.5",
 			price               = 160,
 			mana                = 35,
 			action = function()

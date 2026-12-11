@@ -49,7 +49,7 @@ function hooks.new_eid(eid)
 
 	for _,comp in pairs(dmc) do
 		-- :)
-		ComponentObjectSetValue2(comp, "damage_multipliers", "physics_hit", 0.01)
+		ComponentObjectSetValue2(comp, "damage_multipliers", "physics_hit", 0.02)
 	end
 end
 

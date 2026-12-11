@@ -36,7 +36,7 @@ local function edit_spells(spell)
 	end
 end
 
-for _,path in ipairs(ModLuaFileGetAppends("mods/noita.hardmod/files/__spell_appends.lua")) do
+for _,path in ipairs(ModLuaFileGetAppends("mods/noita.hardmod/files/__spells.lua")) do
 	local succ, res = pcall(add_patches, path)
 	if not succ then
 		print("[Hardmod] Patching spells from "..path.." failed: "..tostring(res))

@@ -18,7 +18,7 @@ end
 
 if not IsPlayer(player) then
 	local effect = GetGameEffectLoadTo(player, "CONFUSION", true)
-    ComponentSetValue2(effect, "frames", 300)
+	ComponentSetValue2(effect, "frames", 300)
 	return die()
 end
 
@@ -92,7 +92,7 @@ if state == 2 then
 	end
 
 	if #swap_to > 1 then
-		SetRandomSeed(GameGetFrameNum(), 6942)
+		SetRandomSeed(GameGetFrameNum(), 69420)
 		local item = swap_to[Random(1, #swap_to)]
 		utils.SetInternalInt(player, "confuse_player_new_active_item", item)
 	end

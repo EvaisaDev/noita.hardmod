@@ -34,7 +34,7 @@ local evil_level = (year * 31469 + month * 929 + day * 541) % 100 + 1
 local months = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }
 
 -- stylua: ignore start
-local lines_of_code = "30,909"---Updated by `scripts/build.js`, do not edit or format
+local lines_of_code = "31,125"---Updated by `scripts/build.js`, do not edit or format
 -- stylua: ignore end
 
 ---@type (splash_entry | string)[]
@@ -124,7 +124,7 @@ local splashes = {
 	"no yui, don't go to the fairside!",
 	"claude, make me a good noita difficulty mod, make no mistakes",
 	"This splash is awaiting analysis by our automated content check system.",
-	"filler splash to bloat the list",
+	"filler splash to bloat the pool",
 	"Working hard at hardly working!",
 	"It's MISTER Squidward to you",
 	"It's MISS Master of Masters to you",
@@ -134,6 +134,11 @@ local splashes = {
 	"all non-shufflers? damn that's lucky",
 	"Click to the side of Progress to refresh these faster!",
 	"now with personalised bugs!",
+	--someone please add function support
+	--function() return ("You have played %s/2562047788:00:55!"):format(StatsGetValue("playtime_str") or "") end,
+	"The sacrifice of oneself to the pursuit of knowledge\nis the highest tribute to the gods.",
+	"KNOWLEDGE   THROUGH   PAIN\nWISDOM THROUGH SACRIFICE",
+	"I won't hurt you,\nUnless you cheat!",
 }
 
 local function add_splashes(tbl, fmt)
@@ -227,6 +232,7 @@ local custom_splashes = {
 	},
 	{"", { image = "mods/noita.hardmod/files/modules/logo_splash/gfx/hardmod_logo.png", scale = 0.5 }},
 	--{"", { image = "mods/noita.hardmod/files/modules/logo_splash/gfx/fairmod_logo.png"}}, --maybe not lmao
+	{"Their blood flows in me\nI cut them off.",color={r=1,g=.85,b=0}}
 }
 
 add_splashes(custom_splashes)

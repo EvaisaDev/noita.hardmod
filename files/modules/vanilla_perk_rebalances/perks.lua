@@ -497,7 +497,7 @@ local shit_perks = {
 --Perks removed for being too good or other various reasons
 local remove_perks = {
 	"EXTRA_MONEY", -- replaced by Treasure Hunter
-	"PROJECTILE_REPULSION", --too strong, replaced by Oversized Shield (thank you Apotheosis)
+	"PROJECTILE_REPULSION", --both annoying and too strong, replaced by Oversized Shield (thank you Apotheosis)
 	"GENOME_MORE_LOVE", --bad design: Oh boy, the perk that either does nothing, or makes less things happen! its either a scam or its boring, bad perk.
 }
 
