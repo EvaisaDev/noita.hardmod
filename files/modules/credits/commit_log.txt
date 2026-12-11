@@ -1069,3 +1069,7 @@ added more CE support
 improved Crystals Entwined secret, tweaked Indulgence hint
 Update perks.lua
 fixed wandstone not working with Amplified Items perk
+rewrote amplified items, fixed bug with demote AC upgrade
+slightly improved translation CSVs
+finished rewriting amplified items, added Bizarre Requiem, and more
+final touches
