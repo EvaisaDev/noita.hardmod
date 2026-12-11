@@ -1,5 +1,31 @@
 <Entity>
-    <ParticleEmitterComponent/>
+	<ParticleEmitterComponent
+		image_animation_file="data/particles/image_emitters/circle_256.png"
+		emitted_material_name="magic_liquid_random_polymorph"
+		collide_with_grid="0"
 
-    <LuaComponent/>
+		gravity.y="0"
+		lifetime_min="0"
+		lifetime_max="1"
+		count_min="1"
+		count_max="2"
+		render_on_grid="1"
+		fade_based_on_lifetime="1"
+		cosmetic_force_create="1"
+		airflow_force="0.501"
+		airflow_time="1.02"
+		airflow_scale="0.1"
+
+		emission_chance="100"
+		emission_interval_min_frames="1"
+		emission_interval_max_frames="1"
+		emit_cosmetic_particles="1"
+		is_emitting="1"
+		image_animation_speed="1.5"
+	/>
+
+    <LuaComponent
+        script_source_file="mods/noita.hardmod/files/modules/enemy_perks/scripts/bizarre_requiem.lua"
+        execute_every_n_frame="162"
+    />
 </Entity>

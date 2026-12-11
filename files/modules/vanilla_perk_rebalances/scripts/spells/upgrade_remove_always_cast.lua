@@ -16,6 +16,12 @@ if RemoveRandomAlwaysCast(wand) then
 	local x, y = EntityGetTransform(card_entity_id)
 	GamePlaySound("data/audio/Desktop/misc.bank", "game_effect/regeneration/tick", x, y)
 	EntityKill(card_entity_id)
+	local ability_component = EntityGetFirstComponentIncludingDisabled(parent_id, "AbilityComponent") --TODO: test this shit
+	if ability_component then
+		local deck_capacity = ComponentObjectGetValue2(ability_component, "gun_config", "deck_capacity")
+		deck_capacity = deck_capacity - 1
+		ComponentObjectSetValue2(ability_component, "gun_config", "deck_capacity", deck_capacity)
+	end
 elseif utils.GetInternalInt(card_entity_id, "last_wand_tried") ~= parent_id then
 	local x, y = EntityGetTransform(card_entity_id)
 	GamePlaySound("data/audio/Desktop/misc.bank", "collision/barrel_water/destroy", x, y)

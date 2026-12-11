@@ -307,13 +307,12 @@ function utilities.handle_perk_on_death(perks, ddata)
 	end
 	if new_perk_discovered then GameAddFlagRun("hardmod_new_enemy_perk_discovered") end
 
-	local x,y = EntityGetTransform(ddata.entity_id)
-	SetRandomSeed(5932+y, x-135)
-	for _,perk in ipairs(dofile_once("mods/noita.hardmod/files/modules/enemy_perks/enemy_perks_list.lua")) do
-		if perk.on_death and ddata.how_many_of_each_perk[perk.id] then
-			for _=1,ddata.how_many_of_each_perk[perk.id] do
-				perk:on_death(ddata.entity_identity_id, ddata)
-			end
+	SetRandomSeed(5932+ddata.y, ddata.x-135)
+	for _,perk_id in ipairs(ddata.held_perks) do
+		local perk = enemy_perks_indexed[perk_id]
+		if perk and perk.on_death then
+
+			perk:on_death(ddata.entity_id, ddata)
 		end
 	end
 end

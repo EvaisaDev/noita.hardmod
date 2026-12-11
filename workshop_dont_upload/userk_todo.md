@@ -37,8 +37,6 @@
 
 
 ## Enemy Perk Ideas
-- Mass Chaotic Polymorph on death
-  - Chaotically polymorphs all creatures in a large area on death
 - Armed
   - Enemy spawns with a random wand that shatters on death
   - Wands are from a premade list
@@ -60,6 +58,7 @@
 - status ailment projectile summon
 - "untethered" eperk for houre
 - sum fuckin larpa bullshit
+- improve icons for low/high grab biome mods
 
 ## bugs
 - Snail module crashes?
@@ -80,6 +79,7 @@
 - AFA on a wand skips Slow But Steady RT
 - sky/hell shop items do not appear within the first loop
 - price text offset for holy mountain item shop is inaccurate
+- demote spell forgets to remove 1 capacity from the spell
 
 ## Compatibility
 - Apply Glimmer changes to modded glimmers

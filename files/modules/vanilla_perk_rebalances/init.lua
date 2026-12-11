@@ -119,30 +119,65 @@ for xml in nxml.edit_file("data/entities/player_base.xml") do
 end
 --#endregion
 
-local update_amp_item_scr = dir.."scripts/perks/update_amplified_item.lua"
-local amplified_items_lua_comp = nxml.new_element("LuaComponent", {
-	_tags = "enabled_in_hand",
-	--script_source_file = update_amp_item_scr,
-	--execute_every_n_frame = "300",
-	execute_every_n_frame = "-1",
-	script_enabled_changed = update_amp_item_scr,
-	--script_item_picked_up = update_amp_item_scr,
-})
 
---local amplified_item_targets = {
---	"data/entities/items/pickup/brimstone.xml",
---	"data/entities/items/pickup/waterstone.xml",
---	"data/entities/items/pickup/thunderstone.xml",
---	"mods/noita.hardmod/files/modules/vanilla_perk_rebalances/entities/items/cheese.xml",
---	"data/entities/items/pickup/sun/sunseed.xml",
---	"data/entities/items/pickup/sun/sunstone.xml",
---	"data/entities/items/pickup/evil_eye.xml",
---} deal with this when amplified items rewrite
-for path,_ in pairs(dofile_once("mods/noita.hardmod/files/modules/vanilla_perk_rebalances/scripts/perks/item_effects_data.lua")) do
-	for xml in nxml.edit_file(path) do
-		xml:add_child(amplified_items_lua_comp)
+local function amplify_game_effect(game_effect)
+	return function(xml) ---@param xml element
+		for gec in xml:each_of("GameEffectComponent") do
+			local tags = gec.attr._tags or ""
+			if #tags ~= 0 then gec.attr._tags = tags..",hardmod_amplified_item" end
+		end
 	end
 end
+
+local amplified_items = {
+	["data/entities/items/pickup/brimstone.xml"] = amplify_game_effect("PROTECTION_FIRE"),
+	["data/entities/items/pickup/waterstone.xml"] = amplify_game_effect("BREATH_UNDERWATER"),
+	["data/entities/items/pickup/thunderstone.xml"] = amplify_game_effect("PROTECTION_ELECTRICITY"),
+	--["data/entities/items/pickup/stonestone.xml"] = amplify_game_effect("toxic_immunity_item"),
+	["data/entities/items/pickup/wandstone.xml"] = amplify_game_effect("EDIT_WANDS_EVERYWHERE"),
+	["mods/noita.hardmod/files/modules/vanilla_perk_rebalances/entities/items/cheese.xml"] = amplify_game_effect("PROTECTION_MELEE"),
+	["data/entities/items/pickup/sun/sunseed.xml"] = amplify_game_effect("REMOVE_FOG_OF_WAR"),
+	["data/entities/items/pickup/sun/sunstone.xml"] = amplify_game_effect("REMOVE_FOG_OF_WAR"),
+	["data/entities/items/pickup/evil_eye.xml"] = function(xml) ---@param xml element
+		for elem in  xml:each_child() do
+			local tags = elem.attr._tags or ""
+			if table.concat({',',tags,','}):find(",magic_eye_check,") then
+				elem.attr._tags = tags..",hardmod_amplified_item"
+			end
+		end
+	end,
+}
+
+local amplified_item_update = nxml.new_element("LuaComponent", {
+	execute_every_n_frame = "-1",
+	script_item_picked_up = dir.."scripts/perks/amplify_item.lua"
+})
+for path,func in pairs(amplified_items) do
+	for xml in nxml.edit_file(path) do
+		xml:add_child(amplified_item_update)
+		func(xml)
+	end
+end
+
+for xml in nxml.edit_file("data/entities/items/pickup/stonestone.xml") do
+	xml:add_children({
+		amplified_item_update,
+		nxml.new_element("GameEffectComponent", {
+			_tags = "enabled_in_hand,hardmod_amplified_item",
+			effect = "PROTECTION_RADIOACTIVITY",
+		}),
+		nxml.new_element("LuaComponent", {
+			_tags = "enabled_in_hand,hardmod_amplified_item",
+			script_source_file=dir.."scripts/toxic_immunity_item_update.lua",
+			execute_every_n_frame = "60",
+			script_enabled_changed = dir.."scripts/toxic_immunity_item.lua",
+			script_item_picked_up = dir.."scripts/toxic_immunity_item_pickup.lua",
+		}),
+	})
+end
+
+
+
 
 -- Extra Items in HM
 local shops = {
@@ -242,64 +277,5 @@ utils.patchifile("data/scripts/perks/adventurer.lua", {
 		]]
 	}
 })
-
-for xml in nxml.edit_file("data/entities/items/pickup/stonestone.xml") do
-	xml:add_child(nxml.new_element("Entity", {name="hardmod.toxic_immunity_item"}, {
-		nxml.new_element("GameEffectComponent", {
-			_tags = "enabled_in_hand",
-			effect = "PROTECTION_RADIOACTIVITY",
-		}),
-		nxml.new_element("LuaComponent", {
-			_tags = "enabled_in_hand",
-			script_source_file=dir.."scripts/toxic_immunity_item_update.lua",
-			execute_every_n_frame = "60",
-			script_enabled_changed = dir.."scripts/toxic_immunity_item.lua"
-		}),
-	}))
-end
-
-
---[[
---if you see this after 9/12/26, delete this entire function.
-function hooks.player_spawned(p, is_run_start)
-	if not GameHasFlagRun("PERK_PICKED_HARDMOD_ITEM_IMMUNITIES") then return end
-	for _,inv in ipairs(EntityGetAllChildren(p) or {}) do
-		if EntityGetName(inv) == "inventory_quick" then
-			for _,item in ipairs(EntityGetAllChildren(inv, "item_physics") or {}) do
-				for _,gec in ipairs(EntityGetComponentIncludingDisabled(item, "GameEffectComponent") or {}) do
-					print(ComponentGetValue2(gec, "effect"))
-					if ComponentGetValue2(gec, "effect") == "EDIT_WANDS_EVERYWHERE" then
-						for _,luacomp in ipairs(EntityGetComponentIncludingDisabled(item, "LuaComponent") or {}) do
-							if ComponentGetValue2(luacomp, "script_enabled_changed") == update_amp_item_scr then return end
-						end
-
-						print("HEY, THIS GAL DOESNT HAVE A WORKING WANDSTONE!!")
-						local item_comp = EntityGetFirstComponentIncludingDisabled(item, "ItemComponent")
-						if item_comp then
-							ComponentSetValue2(item_comp, "item_name", "Stinkerstone")
-							ComponentSetValue2(item_comp, "ui_description", "This artefact makes you think about how great and quick UserK is at hotpatching bugs in the mod\nAll praise UserK.")
-							ComponentSetValue2(item_comp, "custom_pickup_string", "$modder.userk")
-						end
-						local ability_comp = EntityGetFirstComponentIncludingDisabled(item, "AbilityComponent")
-						if ability_comp then
-							ComponentSetValue2(ability_comp, "ui_name", "Stinkerstone")
-						end
-
-						ComponentAddTag(gec, "enabled_in_inventory")
-						--EntityAddComponent2(item, "LuaComponent", {
-						--	_tags = "enabled_in_hand",
-						--	execute_every_n_frame = -1,
-						--	script_enabled_changed = update_amp_item_scr,
-						--})
-						break
-					end
-				end
-			end
-			break
-		end
-	end
-end]]
-
-
 
 return hooks

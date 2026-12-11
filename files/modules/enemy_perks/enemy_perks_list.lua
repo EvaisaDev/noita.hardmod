@@ -107,6 +107,46 @@ enemy_perks = {
 		end
 	},--]]
 	{
+		id = "HASTE",
+		name = "$hardmod_eperk_haste_name",
+		description = "$hardmod_eperk_haste_desc",
+		weight = 9,
+		stack_multiplier = 1.05,
+		priority = 11,
+		condition = function(self, data)
+			return data.animal_ai_comp or data.how_many_of_each_perk.HARDMOD_HANDY
+		end,
+		func = function(self, entity_id, data)
+			local allowed_luacomps = {
+				["data/scripts/animals/monk_hand_shoot.lua"] = true,
+			}
+			local comps = {
+				AnimalAIComponent = {
+					attributes = {
+						"attack_dash_frames_between",
+						"attack_melee_frames_between",
+						"attack_ranged_frames_between",
+					}
+				},
+				LuaComponent = {
+					condition = function(component)
+						return allowed_luacomps[ComponentGetValue2(component, "script_source_file")]
+					end,
+					attributes = {
+						"execute_every_n_frame"
+					}
+				}
+			}
+			for comp_name,comp_data in pairs(comps) do
+				for _,comp in ipairs(EntityGetComponentIncludingDisabled(entity_id, comp_name) or {}) do
+					for _,attr in ipairs(comp_data.attributes) do
+						ComponentSetValue2(comp, attr, math.ceil(ComponentGetValue2(comp, attr) * .6))
+					end
+				end
+			end
+		end
+	},
+	{
 		id = "EXTRA_HP",
 		name = "$hardmod_eperk_extra_hp_name",
 		description = "$hardmod_eperk_extra_hp_desc",
@@ -199,59 +239,40 @@ enemy_perks = {
 		end
 	},
 	{
-		id = "HASTE",
-		name = "$hardmod_eperk_haste_name",
-		description = "$hardmod_eperk_haste_desc",
-		weight = 9,
-		stack_multiplier = 1.05,
-		priority = 11,
-		condition = function(self, data)
-			return data.animal_ai_comp or data.how_many_of_each_perk.HARDMOD_HANDY
-		end,
+		id = "RIVAL",
+		name = "$hardmod_eperk_rival_name",
+		description = "$hardmod_eperk_rival_desc",
+		weight = 1,
+		priority = 19,
+		max = 1,
+		min_level = 8,
+		requires_dmc = true,
 		func = function(self, entity_id, data)
-			local allowed_luacomps = {
-				["data/scripts/animals/monk_hand_shoot.lua"] = true,
-			}
-			local comps = {
-				AnimalAIComponent = {
-					attributes = {
-						"attack_dash_frames_between",
-						"attack_melee_frames_between",
-						"attack_ranged_frames_between",
-					}
-				},
-				LuaComponent = {
-					condition = function(component)
-						return allowed_luacomps[ComponentGetValue2(component, "script_source_file")]
-					end,
-					attributes = {
-						"execute_every_n_frame"
-					}
-				}
-			}
-			for comp_name,comp_data in pairs(comps) do
-				for _,comp in ipairs(EntityGetComponentIncludingDisabled(entity_id, comp_name) or {}) do
-					for _,attr in ipairs(comp_data.attributes) do
-						ComponentSetValue2(comp, attr, math.ceil(ComponentGetValue2(comp, attr) * .6))
-					end
-				end
-			end
+			EntityAddComponent2(entity_id, "LuaComponent", {
+				execute_every_n_frame = -1,
+				script_damage_about_to_be_received = dir.."scripts/negate_nonplayer_damage.lua"
+			})
 		end
 	},
 	{
-		id = "DRY_SPELL",
-		name = "$hardmod_eperk_dry_spell_name",
-		description = "$hardmod_eperk_dry_spell_desc",
-		weight = 5,
+		id = "SOUL_LINKED",
+		name = "$hardmod_eperk_soul_linked_name",
+		description = "$hardmod_eperk_soul_linked_desc",
+		weight = 0,
+		priority = 23,
 		max = 1,
-		unique_slot = "small_aura",
+		requires_dmc = true,
+		not_boss = true,
 		biome_conditions = {
-			sandcave = 10,
-			hell = 10,
+			wizards_den = 2,
+			sky = 2,
+			hell = 2,
+			meat_realm = 2,
 		},
 		func = function(self, entity_id, data)
-			local x, y = EntityGetTransform(entity_id)
-			EntityAddChild(entity_id, EntityLoad(dir.."entities/dry_spell.xml", x, y))
+			local x, y = EntityGetTransform(data.target_enemy)
+			EntityAddChild(data.target_enemy,
+				EntityLoad("mods/noita.hardmod/files/modules/enemy_perks/entities/soul_linked_ally_seeker.xml", x, y))
 		end
 	},
 	--{ disabled for now
@@ -278,108 +299,6 @@ enemy_perks = {
 	--		ComponentSetValue2(data.dmc, "ragdoll_fx_forced", "DISINTEGRATED")
 	--	end
 	--},
-	{
-		id = "QUANTUM_CLONES",
-		name = "$hardmod_eperk_quantum_clones_name",
-		description = "$hardmod_eperk_quantum_clones_desc",
-		weight = 1,
-		stack_multiplier = 1.5,
-		max = 5,
-		min_level = 4,
-		not_boss = true,
-		not_shop_guardian = true,
-		entity_blacklist = {
-			["data/entities/animals/ghost.xml"] = true,
-		},
-		biome_conditions = {
-			magical_temple = 3,
-			wizards_den = 3,
-		},
-		condition = function(self, data)
-			return not data.is_polymorphed
-		end,
-		clone_colours = {
-			{255,0,0, "spark_red"}, --Red
-			{0,0,255, "spark_blue"}, --Blue
-			{255,255,0, "spark_yellow"}, --Yellow
-			{255,0,255, "spark_purple"}, --Magenta
-			{0,255,255, "spark_teal"}, --Cyan
-			{0,255,0, "spark_green"}, --Green
-		},
-		post_func = function(self, entity_id, data)
-			if data.has_cloned then return end
-			data.has_cloned = true
-
-			local gang = {entity_id}
-			local clones_to_make = data.how_many_of_each_perk[self.id]
-			for i = 1, clones_to_make do
-				local clone = EntityLoad(data.filename, data.x, data.y)
-				EntityAddTag(clone, "hardmod_blessed")
-				for _,cbc in ipairs(EntityGetComponentIncludingDisabled(clone, "CameraBoundComponent") or {}) do
-					EntityRemoveComponent(clone, cbc)
-				end
-				---@diagnostic disable-next-line: param-type-mismatch
-				eperk_utils.give_enemy_perks(clone, utils.deepcopy(data.selected_perks), data)
-				gang[#gang+1] = clone
-			end
-
-			for i,member in ipairs(gang) do
-				local child = EntityCreateNew("hardmod.eperk_enemy_clone_data")
-				EntityAddChild(member, child)
-				local colour_table = self.clone_colours[i]
-				if not colour_table then colour_table = {
-					(1-Random()^2)*255,
-					(1-Random()^2)*255,
-					(1-Random()^2)*255,
-				} end --if outside of colour table, pick random colours
-
-				EntityAddComponent2(child, "InheritTransformComponent")
-
-				EntityAddComponent2(child, "LightComponent", {
-					r = colour_table[1],
-					g = colour_table[2],
-					b = colour_table[3],
-					radius = 24,
-				})
-				EntityAddComponent2(child, "SpriteComponent", {
-					image_file = dir.."gfx/quantum_fx.xml",
-					z_index = 0.9
-				})
-				EntityAddComponent2(child, "PotionComponent", {
-					custom_color_material = CellFactory_GetType(colour_table[4])
-				})
-
-				EntityAddComponent2(child, "LuaComponent", {
-					script_source_file = dir.."scripts/check_quantum_clones_dead.lua",
-					script_death = dir.."scripts/check_quantum_clones_dead.lua",
-					execute_every_n_frame = 120,
-					limit_how_many_times_per_frame = entity_id,
-					limit_to_every_n_frame = #gang
-				})
-
-				EntityAddComponent2(child, "VariableStorageComponent", {
-					name = "hardmod_quantum_clones_data",
-					value_int = entity_id
-				})
-			end
-		end,
-	},
-	{
-		id = "HANDY",
-		name = "$hardmod_eperk_handy_name",
-		description = "$hardmod_eperk_handy_desc",
-		weight = 3,
-		max = 3,
-		biome_conditions = {
-			snowy_depths = 5,
-		},
-		condition = function(self, data) return data.ranged_ability ~= "support" and data.ranged_ability ~= "summon" end,
-		func = function(self, entity_id, data)
-			data.ranged_ability = "attack"
-			local arms = EntityLoad("data/entities/misc/monk_arms_standalone.xml", data.x, data.y)
-			EntityAddChild(entity_id, arms)
-		end
-	},
 	{
 		id = "PYRELORD",
 		name = "$hardmod_eperk_pyrelord_name",
@@ -545,6 +464,63 @@ enemy_perks = {
 		end
 	},
 	{
+		id = "ALL_SEEING",
+		name = "$hardmod_eperk_all_seeing_name",
+		description = "$hardmod_eperk_all_seeing_desc",
+		weight = 0,
+		priority = 24,
+		max = 2,
+		biome_conditions = {
+			magical_temple = 4,
+			temple_of_the_art = 4,
+			wizards_den = 4,
+			tower = 4,
+			sky = 4,
+			hell = 4,
+		},
+		condition = function(self, data)
+			-- this perk can only appear on mages, ghosts (excl. wand ghosts) and some select enemies
+			local factions = "mage,mage_swapper,ghost,"
+			local creatures = { "/monk.xml", }
+
+			local strparts = split_string(data.filename, "/")
+			local filename = strparts[#strparts]
+			local filename_match = false
+			for _,creature_name in ipairs(creatures) do
+				if string.find(filename, creature_name) then
+					filename_match = true
+				end
+			end
+			local ranged_ability = data.ranged_ability
+			return (ranged_ability and ranged_ability ~= "summon")
+				and (string.find(factions, HerdIdToString(utils.GetHerdID(data.target_enemy)))
+				or filename_match) and not EntityHasTag(data.target_enemy, "wand_ghost")
+		end,
+		func = function(self, entity_id, data)
+			local animal_comp = EntityGetFirstComponent(entity_id, "AnimalAIComponent")
+			if animal_comp then
+				ComponentSetValue2(animal_comp, "sense_creatures", true)
+				ComponentSetValue2(animal_comp, "sense_creatures_through_walls", true)
+			end
+			EntityAddComponent2(entity_id, "LuaComponent", {
+				script_source_file = dir.."scripts/all_seeing_scan.lua",
+				execute_every_n_frame = 15,
+			})
+			EntityAddComponent2(entity_id, "LuaComponent", {
+				script_shot = dir.."scripts/all_seeing_on_shot.lua",
+				execute_every_n_frame = -1,
+			})
+
+			local stacks = (data.how_many_of_each_perk[self.id] or 0) + 1
+			if stacks == 2 then
+				EntityAddComponent2(entity_id, "VariableStorageComponent", {
+					name = "hardmod_all_seeing_radius",
+					value_int = 150,
+				})
+			end
+		end
+	},
+	{
 		id = "DAMAGE_BUFFER",
 		name = "$hardmod_eperk_damage_buffer_name",
 		description = "$hardmod_eperk_damage_buffer_desc",
@@ -558,6 +534,22 @@ enemy_perks = {
 		unique_slot = "large_aura",
 		func = function(self, entity_id, data)
 			EntityAddChild(entity_id, EntityLoad(dir.."entities/damage_buffer.xml", data.x, data.y))
+		end
+	},
+	{
+		id = "DRY_SPELL",
+		name = "$hardmod_eperk_dry_spell_name",
+		description = "$hardmod_eperk_dry_spell_desc",
+		weight = 5,
+		max = 1,
+		unique_slot = "small_aura",
+		biome_conditions = {
+			sandcave = 10,
+			hell = 10,
+		},
+		func = function(self, entity_id, data)
+			local x, y = EntityGetTransform(entity_id)
+			EntityAddChild(entity_id, EntityLoad(dir.."entities/dry_spell.xml", x, y))
 		end
 	},
 	{
@@ -576,6 +568,29 @@ enemy_perks = {
 		end
 	},
 	{
+		id = "SHIELD_SAPPER",
+		name = "$hardmod_eperk_shield_sapper_name",
+		description = "$hardmod_eperk_shield_sapper_desc",
+		weight = 1,
+		level_add_weight = .2,
+		max = 1,
+		min_level = 4,
+		unique_slot = "large_aura",
+		biome_conditions = {
+			sandcave = 2,
+			magical_temple = 4,
+			temple_of_the_art = 6,
+			wizards_den = 6,
+			sky = 6,
+			hell = 6,
+		},
+		condition = no_nearby_giant_auras,
+		func = function(self, entity_id, data)
+			local x, y = EntityGetTransform(entity_id)
+			EntityAddChild(entity_id, EntityLoad(dir.."entities/shield_sapper_aura.xml", x, y))
+		end
+	},
+	{
 		id = "STINKY_AURA",
 		name = "$hardmod_eperk_stinky_aura_name",
 		description = "$hardmod_eperk_stinky_aura_desc",
@@ -589,6 +604,51 @@ enemy_perks = {
 		func = function(self, entity_id, data)
 			GetGameEffectLoadTo(entity_id, "PROTECTION_RADIOACTIVITY", false)
 			EntityAddChild(entity_id, EntityLoad(dir.."entities/stinky_aura.xml", data.x, data.y))
+		end
+	},
+	{
+		id = "ANTI_TELE_AURA",
+		name = "$hardmod_eperk_anti_tele_aura_name",
+		description = "$hardmod_eperk_anti_tele_aura_desc",
+		weight = 2,
+		priority = 23,
+		max = 1,
+		min_level = 6,
+		unique_slot = "large_aura",
+		condition = no_nearby_giant_auras,
+		func = function(self, entity_id, data)
+			local x, y = EntityGetTransform(entity_id)
+			EntityAddChild(entity_id, EntityLoad(dir.."entities/anti_tele_aura.xml", x, y))
+		end
+	},
+	{
+		id = "TETHER",
+		name = "$hardmod_eperk_tether_name",
+		description = "$hardmod_eperk_tether_desc",
+		weight = 1,
+		priority = 25,
+		max = 1,
+		min_level = 6,
+		unique_slot = "large_aura",
+		biome_conditions = {
+			temple_of_the_art = 2,
+			wizards_den = 2,
+			sky = 4,
+			hell = 4,
+			tower = 4,
+		},
+		requires_dmc = true,
+		condition = function(self, data)
+			return ComponentGetValue2(data.dmc, "max_hp") >= 4 and no_nearby_giant_auras(self, data)
+		end,
+		func = function(self, entity_id, data)
+			local x, y = EntityGetTransform(entity_id)
+			EntityAddChild(entity_id, EntityLoad(dir.."entities/tether_aura_dormant.xml", x, y))
+
+			-- local stacks = (data.how_many_of_each_perk[self.id] or 0) + 1
+			-- if stacks == 2 then
+			-- 	utils.SetInternalInt(entity_id, "hardmod_tether_stacks", stacks)
+			-- end
 		end
 	},
 	{
@@ -686,7 +746,6 @@ enemy_perks = {
 		name = "$hardmod_eperk_polymorph_immunity_name",
 		description = "$hardmod_eperk_polymorph_immunity_desc",
 		weight = 2,
-		level_add_weight = .5,
 		priority = 3,
 		max = 1,
 		biome_conditions = {
@@ -699,6 +758,19 @@ enemy_perks = {
 		func = function(self, entity_id, data)
 			GetGameEffectLoadTo(entity_id, "PROTECTION_POLYMORPH", false)
 		end,
+	},
+	{
+		id = "UNDETECTABLE",
+		name = "$hardmod_eperk_undetectable_name",
+		description = "$hardmod_eperk_undetectable_desc",
+		weight = 5,
+		priority = 10,
+		max = 1,
+		min_level = 3,
+		requires_dmc = true,
+		func = function(self, entity_id, data)
+			EntityRemoveTag(entity_id, "homing_target")
+		end
 	},
 	{
 		id = "MORE_BLOOD",
@@ -852,22 +924,6 @@ enemy_perks = {
 			ComponentSetValue2(data.dmc, "blood_multiplier", ComponentGetValue2(data.dmc, "blood_multiplier") * 1.5)
 			EntitySetDamageFromMaterial(entity_id, blood_material, 0)
 		end,
-	},
-	{
-		id = "HOLY_REFLECTION",
-		name = "$hardmod_eperk_holy_reflection_name",
-		description = "$hardmod_eperk_holy_reflection_desc",
-		weight = 3,
-		max = 1,
-		min_level = 8,
-		requires_dmc = true,
-		func = function(self, entity_id, data)
-			EntityAddComponent2(entity_id, "LuaComponent", {
-				execute_every_n_frame = -1,
-				script_damage_received = "data/scripts/animals/wraith_glowing_damage.lua",
-				limit_to_every_n_frame = 10,
-			})
-		end
 	},
 	{
 		id = "VIGOUR",
@@ -1084,36 +1140,18 @@ enemy_perks = {
 			EntityLoad("data/entities/projectiles/deck/white_hole_giga.xml", ddata.x, ddata.y)
 		end
 	},
-	--{ finish implementing another time
-	--	id = "BIZARRE_REQUIEM",
-	--	name = "$hardmod_eperk_bizarre_requiem_name",
-	--	description = "$hardmod_eperk_bizarre_requiem_desc",
-	--	weight = .5,
-	--	priority = 15,
-	--	max = 1,
-	--	min_level = 2,
-	--	on_death = function(self, ddata)
-	--		EntityLoad(dir.."entities/bizarre_requiem.xml", ddata.x, ddata.y)
-	--	end
-	--},
 	{
-		id = "WORM_FLIGHT",
-		name = "$hardmod_eperk_worm_flight_name",
-		description = "$hardmod_eperk_worm_flight_desc",
-		weight = 13,
-		priority = 10,
+		id = "BIZARRE_REQUIEM",
+		name = "$hardmod_eperk_bizarre_requiem_name",
+		description = "$hardmod_eperk_bizarre_requiem_desc",
+		weight = 1.5,
+		priority = 15,
 		max = 1,
-		condition = function(self, data)
-			return EntityGetFirstComponent(data.target_enemy, "WormComponent")
-		end,
-		func = function(self, entity_id, data)
-			local worming_it_flight_style = EntityGetFirstComponent(entity_id, "WormComponent")
-			if not worming_it_flight_style then return --[[ :( ]] end
-
-			ComponentSetValue2(worming_it_flight_style, "gravity", 0)
-			ComponentSetValue2(worming_it_flight_style, "ground_check_offset", 80)
-			ComponentSetValue2(worming_it_flight_style, "tail_gravity", 0)
-			ComponentSetValue2(worming_it_flight_style, "is_water_worm", false)
+		min_level = 2,
+		unique_slot = "on_death",
+		on_death = function(self, entity_id, ddata)
+			EntityLoad(dir.."entities/bizarre_requiem.xml", ddata.x, ddata.y)
+			GamePlaySound("data/audio/Desktop/projectiles.snd", "player_projectiles/crumbling_earth/create", ddata.x, ddata.y)
 		end
 	},
 	{
@@ -1173,6 +1211,216 @@ enemy_perks = {
 		end
 	},
 	{
+		id = "QUANTUM_CLONES",
+		name = "$hardmod_eperk_quantum_clones_name",
+		description = "$hardmod_eperk_quantum_clones_desc",
+		weight = 1,
+		stack_multiplier = 1.5,
+		max = 5,
+		min_level = 4,
+		not_boss = true,
+		not_shop_guardian = true,
+		entity_blacklist = {
+			["data/entities/animals/ghost.xml"] = true,
+		},
+		biome_conditions = {
+			magical_temple = 3,
+			wizards_den = 3,
+		},
+		condition = function(self, data)
+			return not data.is_polymorphed
+		end,
+		clone_colours = {
+			{255,0,0, "spark_red"}, --Red
+			{0,0,255, "spark_blue"}, --Blue
+			{255,255,0, "spark_yellow"}, --Yellow
+			{255,0,255, "spark_purple"}, --Magenta
+			{0,255,255, "spark_teal"}, --Cyan
+			{0,255,0, "spark_green"}, --Green
+		},
+		post_func = function(self, entity_id, data)
+			if data.has_cloned then return end
+			data.has_cloned = true
+
+			local gang = {entity_id}
+			local clones_to_make = data.how_many_of_each_perk[self.id]
+			for i = 1, clones_to_make do
+				local clone = EntityLoad(data.filename, data.x, data.y)
+				EntityAddTag(clone, "hardmod_blessed")
+				for _,cbc in ipairs(EntityGetComponentIncludingDisabled(clone, "CameraBoundComponent") or {}) do
+					EntityRemoveComponent(clone, cbc)
+				end
+				---@diagnostic disable-next-line: param-type-mismatch
+				eperk_utils.give_enemy_perks(clone, utils.deepcopy(data.selected_perks), data)
+				gang[#gang+1] = clone
+			end
+
+			for i,member in ipairs(gang) do
+				local child = EntityCreateNew("hardmod.eperk_enemy_clone_data")
+				EntityAddChild(member, child)
+				local colour_table = self.clone_colours[i]
+				if not colour_table then colour_table = {
+					(1-Random()^2)*255,
+					(1-Random()^2)*255,
+					(1-Random()^2)*255,
+				} end --if outside of colour table, pick random colours
+
+				EntityAddComponent2(child, "InheritTransformComponent")
+
+				EntityAddComponent2(child, "LightComponent", {
+					r = colour_table[1],
+					g = colour_table[2],
+					b = colour_table[3],
+					radius = 24,
+				})
+				EntityAddComponent2(child, "SpriteComponent", {
+					image_file = dir.."gfx/quantum_fx.xml",
+					z_index = 0.9
+				})
+				EntityAddComponent2(child, "PotionComponent", {
+					custom_color_material = CellFactory_GetType(colour_table[4])
+				})
+
+				EntityAddComponent2(child, "LuaComponent", {
+					script_source_file = dir.."scripts/check_quantum_clones_dead.lua",
+					script_death = dir.."scripts/check_quantum_clones_dead.lua",
+					execute_every_n_frame = 120,
+					limit_how_many_times_per_frame = entity_id,
+					limit_to_every_n_frame = #gang
+				})
+
+				EntityAddComponent2(child, "VariableStorageComponent", {
+					name = "hardmod_quantum_clones_data",
+					value_int = entity_id
+				})
+			end
+		end,
+	},
+	{
+		id = "HANDY",
+		name = "$hardmod_eperk_handy_name",
+		description = "$hardmod_eperk_handy_desc",
+		weight = 3,
+		max = 3,
+		biome_conditions = {
+			snowy_depths = 5,
+		},
+		condition = function(self, data) return data.ranged_ability ~= "support" and data.ranged_ability ~= "summon" end,
+		func = function(self, entity_id, data)
+			data.ranged_ability = "attack"
+			local arms = EntityLoad("data/entities/misc/monk_arms_standalone.xml", data.x, data.y)
+			EntityAddChild(entity_id, arms)
+		end
+	},
+	{
+		id = "HOLY_REFLECTION",
+		name = "$hardmod_eperk_holy_reflection_name",
+		description = "$hardmod_eperk_holy_reflection_desc",
+		weight = 3,
+		max = 1,
+		min_level = 8,
+		requires_dmc = true,
+		func = function(self, entity_id, data)
+			EntityAddComponent2(entity_id, "LuaComponent", {
+				execute_every_n_frame = -1,
+				script_damage_received = "data/scripts/animals/wraith_glowing_damage.lua",
+				limit_to_every_n_frame = 10,
+			})
+		end
+	},
+	{
+		id = "BURDENED",
+		name = "$hardmod_eperk_burdened_name",
+		description = "$hardmod_eperk_burdened_desc",
+		weight = 1,
+		priority = 12,
+		max = 1,
+		min_level = 7,
+		func = function(self, entity_id, data)
+			local entity_ghost = EntityLoad("data/entities/animals/ghost.xml", data.x, data.y)
+
+			local ghost_comp = EntityGetFirstComponent(entity_ghost, "GhostComponent")
+			if not ghost_comp then return end
+			ComponentSetValue2(ghost_comp, "mEntityHome", entity_id)
+			ComponentSetValue2(ghost_comp, "hunt_box_radius", 200)
+			ComponentSetValue2(ghost_comp, "max_distance_from_home", 120)
+
+			EntityAddComponent2(entity_id, "LuaComponent", {
+				script_source_file = dir.."scripts/remove_ghost.lua",
+				execute_every_n_frame = -1,
+				execute_on_removed = true
+			})
+			EntityAddComponent2(entity_id, "VariableStorageComponent", {
+				name = "ghost_id",
+				value_int = entity_ghost
+			})
+			local pec = EntityAddComponent2(entity_id, "ParticleEmitterComponent", {
+    			emitted_material_name = "spark_purple",
+    			count_min = 0,
+    			count_max = 1,
+    			x_pos_offset_min = -8,
+    			x_pos_offset_max = 8,
+    			y_pos_offset_min = -8,
+    			y_pos_offset_max = 8,
+    			x_vel_min = -10,
+    			x_vel_max = 10,
+    			y_vel_min = -10,
+    			y_vel_max = 10,
+    			lifetime_min = 1.1,
+    			lifetime_max = 2,
+    			create_real_particles = false,
+    			emit_cosmetic_particles = true,
+    			emission_interval_min_frames = 0,
+    			emission_interval_max_frames = 10,
+    			delay_frames = 2,
+    			is_emitting = true,
+			})
+			ComponentSetValue2(pec, "gravity", 0, 0)
+		end,
+	},
+	{
+		id = "UNSTABLE_TELEPORTITIS",
+		name = "$hardmod_eperk_unstable_teleportitis_name",
+		description = "$hardmod_eperk_unstable_teleportitis_desc",
+		weight = 2,
+		level_add_weight = -.1,
+		max = 1,
+		min_level = 2,
+		not_boss = true,
+		not_shop_guardian = true,
+		func = function(self, entity_id, data)
+			local eid = EntityCreateNew("random_teleports")
+			EntityAddComponent2(eid, "GameEffectComponent", {
+				effect = "TELEPORTATION",
+				frames = -1,
+				teleportation_probability = 50,
+				teleportation_delay_min_frames = 120,
+				teleportation_radius_max = 100,
+			})
+			EntityAddChild(entity_id, eid)
+		end
+	},
+	{
+		id = "WORM_FLIGHT",
+		name = "$hardmod_eperk_worm_flight_name",
+		description = "$hardmod_eperk_worm_flight_desc",
+		weight = 13,
+		priority = 10,
+		max = 1,
+		condition = function(self, data)
+			return EntityGetFirstComponent(data.target_enemy, "WormComponent")
+		end,
+		func = function(self, entity_id, data)
+			local worming_it_flight_style = EntityGetFirstComponent(entity_id, "WormComponent")
+			if not worming_it_flight_style then return --[[ :( ]] end
+
+			ComponentSetValue2(worming_it_flight_style, "gravity", 0)
+			ComponentSetValue2(worming_it_flight_style, "ground_check_offset", 80)
+			ComponentSetValue2(worming_it_flight_style, "tail_gravity", 0)
+			ComponentSetValue2(worming_it_flight_style, "is_water_worm", false)
+		end
+	},
+	{
 		id = "OBFUSCATION",
 		name = "$hardmod_eperk_obfuscation_name",
 		description = "$hardmod_eperk_obfuscation_desc",
@@ -1206,22 +1454,6 @@ enemy_perks = {
 		end
 	},
 	{
-		id = "RIVAL",
-		name = "$hardmod_eperk_rival_name",
-		description = "$hardmod_eperk_rival_desc",
-		weight = 1,
-		priority = 19,
-		max = 1,
-		min_level = 8,
-		requires_dmc = true,
-		func = function(self, entity_id, data)
-			EntityAddComponent2(entity_id, "LuaComponent", {
-				execute_every_n_frame = -1,
-				script_damage_about_to_be_received = dir.."scripts/negate_nonplayer_damage.lua"
-			})
-		end
-	},
-	{
 		id = "BOUNTY",
 		name = "$hardmod_eperk_bounty_name",
 		description = "$hardmod_eperk_bounty_desc",
@@ -1240,51 +1472,6 @@ enemy_perks = {
 			else
 				EntityLoad("data/entities/items/pickup/chest_random.xml", ddata.x, ddata.y)
 			end
-		end
-	},
-	{
-		id = "SHIELD_SAPPER",
-		name = "$hardmod_eperk_shield_sapper_name",
-		description = "$hardmod_eperk_shield_sapper_desc",
-		weight = 1,
-		level_add_weight = .2,
-		max = 1,
-		min_level = 4,
-		unique_slot = "large_aura",
-		biome_conditions = {
-			sandcave = 2,
-			magical_temple = 4,
-			temple_of_the_art = 6,
-			wizards_den = 6,
-			sky = 6,
-			hell = 6,
-		},
-		condition = no_nearby_giant_auras,
-		func = function(self, entity_id, data)
-			local x, y = EntityGetTransform(entity_id)
-			EntityAddChild(entity_id, EntityLoad(dir.."entities/shield_sapper_aura.xml", x, y))
-		end
-	},
-	{
-		id = "UNSTABLE_TELEPORTITIS",
-		name = "$hardmod_eperk_unstable_teleportitis_name",
-		description = "$hardmod_eperk_unstable_teleportitis_desc",
-		weight = 2,
-		level_add_weight = -.1,
-		max = 1,
-		min_level = 2,
-		not_boss = true,
-		not_shop_guardian = true,
-		func = function(self, entity_id, data)
-			local eid = EntityCreateNew("random_teleports")
-			EntityAddComponent2(eid, "GameEffectComponent", {
-				effect = "TELEPORTATION",
-				frames = -1,
-				teleportation_probability = 50,
-				teleportation_delay_min_frames = 120,
-				teleportation_radius_max = 100,
-			})
-			EntityAddChild(entity_id, eid)
 		end
 	},
 	ideal_form_perk,
@@ -1360,192 +1547,6 @@ enemy_perks = {
 	-- 		})
 	-- 	end
 	-- },
-	{
-		id = "UNDETECTABLE",
-		name = "$hardmod_eperk_undetectable_name",
-		description = "$hardmod_eperk_undetectable_desc",
-		weight = 5,
-		priority = 10,
-		max = 1,
-		min_level = 3,
-		requires_dmc = true,
-		func = function(self, entity_id, data)
-			EntityRemoveTag(entity_id, "homing_target")
-		end
-	},
-	{
-		id = "ALL_SEEING",
-		name = "$hardmod_eperk_all_seeing_name",
-		description = "$hardmod_eperk_all_seeing_desc",
-		weight = 0,
-		priority = 24,
-		max = 2,
-		biome_conditions = {
-			magical_temple = 4,
-			temple_of_the_art = 4,
-			wizards_den = 4,
-			tower = 4,
-			sky = 4,
-			hell = 4,
-		},
-		condition = function(self, data)
-			-- this perk can only appear on mages, ghosts (excl. wand ghosts) and some select enemies
-			local factions = "mage,mage_swapper,ghost,"
-			local creatures = { "/monk.xml", }
-
-			local strparts = split_string(data.filename, "/")
-			local filename = strparts[#strparts]
-			local filename_match = false
-			for _,creature_name in ipairs(creatures) do
-				if string.find(filename, creature_name) then
-					filename_match = true
-				end
-			end
-			local ranged_ability = data.ranged_ability
-			return (ranged_ability and ranged_ability ~= "summon")
-				and (string.find(factions, HerdIdToString(utils.GetHerdID(data.target_enemy)))
-				or filename_match) and not EntityHasTag(data.target_enemy, "wand_ghost")
-		end,
-		func = function(self, entity_id, data)
-			local animal_comp = EntityGetFirstComponent(entity_id, "AnimalAIComponent")
-			if animal_comp then
-				ComponentSetValue2(animal_comp, "sense_creatures", true)
-				ComponentSetValue2(animal_comp, "sense_creatures_through_walls", true)
-			end
-			EntityAddComponent2(entity_id, "LuaComponent", {
-				script_source_file = dir.."scripts/all_seeing_scan.lua",
-				execute_every_n_frame = 15,
-			})
-			EntityAddComponent2(entity_id, "LuaComponent", {
-				script_shot = dir.."scripts/all_seeing_on_shot.lua",
-				execute_every_n_frame = -1,
-			})
-
-			local stacks = (data.how_many_of_each_perk[self.id] or 0) + 1
-			if stacks == 2 then
-				EntityAddComponent2(entity_id, "VariableStorageComponent", {
-					name = "hardmod_all_seeing_radius",
-					value_int = 150,
-				})
-			end
-		end
-	},
-	{
-		id = "SOUL_LINKED",
-		name = "$hardmod_eperk_soul_linked_name",
-		description = "$hardmod_eperk_soul_linked_desc",
-		weight = 0,
-		priority = 23,
-		max = 1,
-		requires_dmc = true,
-		not_boss = true,
-		biome_conditions = {
-			wizards_den = 2,
-			sky = 2,
-			hell = 2,
-			meat_realm = 2,
-		},
-		func = function(self, entity_id, data)
-			local x, y = EntityGetTransform(data.target_enemy)
-			EntityAddChild(data.target_enemy,
-				EntityLoad("mods/noita.hardmod/files/modules/enemy_perks/entities/soul_linked_ally_seeker.xml", x, y))
-		end
-	},
-	{
-		id = "TETHER",
-		name = "$hardmod_eperk_tether_name",
-		description = "$hardmod_eperk_tether_desc",
-		weight = 1,
-		priority = 25,
-		max = 1,
-		min_level = 6,
-		unique_slot = "large_aura",
-		biome_conditions = {
-			temple_of_the_art = 2,
-			wizards_den = 2,
-			sky = 4,
-			hell = 4,
-			tower = 4,
-		},
-		requires_dmc = true,
-		condition = function(self, data)
-			return ComponentGetValue2(data.dmc, "max_hp") >= 4 and no_nearby_giant_auras(self, data)
-		end,
-		func = function(self, entity_id, data)
-			local x, y = EntityGetTransform(entity_id)
-			EntityAddChild(entity_id, EntityLoad(dir.."entities/tether_aura_dormant.xml", x, y))
-
-			-- local stacks = (data.how_many_of_each_perk[self.id] or 0) + 1
-			-- if stacks == 2 then
-			-- 	utils.SetInternalInt(entity_id, "hardmod_tether_stacks", stacks)
-			-- end
-		end
-	},
-	{
-		id = "ANTI_TELE_AURA",
-		name = "$hardmod_eperk_anti_tele_aura_name",
-		description = "$hardmod_eperk_anti_tele_aura_desc",
-		weight = 2,
-		priority = 23,
-		max = 1,
-		min_level = 6,
-		unique_slot = "large_aura",
-		condition = no_nearby_giant_auras,
-		func = function(self, entity_id, data)
-			local x, y = EntityGetTransform(entity_id)
-			EntityAddChild(entity_id, EntityLoad(dir.."entities/anti_tele_aura.xml", x, y))
-		end
-	},
-	{
-		id = "BURDENED",
-		name = "$hardmod_eperk_burdened_name",
-		description = "$hardmod_eperk_burdened_desc",
-		weight = 1,
-		priority = 12,
-		max = 1,
-		min_level = 7,
-		func = function(self, entity_id, data)
-			local entity_ghost = EntityLoad("data/entities/animals/ghost.xml", data.x, data.y)
-
-			local ghost_comp = EntityGetFirstComponent(entity_ghost, "GhostComponent")
-			if not ghost_comp then return end
-			ComponentSetValue2(ghost_comp, "mEntityHome", entity_id)
-			ComponentSetValue2(ghost_comp, "hunt_box_radius", 200)
-			ComponentSetValue2(ghost_comp, "max_distance_from_home", 120)
-
-			EntityAddComponent2(entity_id, "LuaComponent", {
-				script_source_file = dir.."scripts/remove_ghost.lua",
-				execute_every_n_frame = -1,
-				execute_on_removed = true
-			})
-			EntityAddComponent2(entity_id, "VariableStorageComponent", {
-				name = "ghost_id",
-				value_int = entity_ghost
-			})
-			local pec = EntityAddComponent2(entity_id, "ParticleEmitterComponent", {
-    			emitted_material_name = "spark_purple",
-    			count_min = 0,
-    			count_max = 1,
-    			x_pos_offset_min = -8,
-    			x_pos_offset_max = 8,
-    			y_pos_offset_min = -8,
-    			y_pos_offset_max = 8,
-    			x_vel_min = -10,
-    			x_vel_max = 10,
-    			y_vel_min = -10,
-    			y_vel_max = 10,
-    			lifetime_min = 1.1,
-    			lifetime_max = 2,
-    			create_real_particles = false,
-    			emit_cosmetic_particles = true,
-    			emission_interval_min_frames = 0,
-    			emission_interval_max_frames = 10,
-    			delay_frames = 2,
-    			is_emitting = true,
-			})
-			ComponentSetValue2(pec, "gravity", 0, 0)
-		end,
-	},
 }
 
 for i,perk in ipairs(enemy_perks) do
