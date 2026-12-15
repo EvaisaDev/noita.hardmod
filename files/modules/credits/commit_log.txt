@@ -1075,3 +1075,4 @@ finished rewriting amplified items, added Bizarre Requiem, and more
 final touches
 clamp utils.Remap output
 add warning to Heart Arrow description
+change Controlled Reach desc
