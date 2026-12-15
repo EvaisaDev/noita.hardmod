@@ -37,7 +37,7 @@ else
 		local max_hp = ComponentGetValue2( dcomp, "max_hp" )
 
 		-- creatures with 10 max hp have 5% base chance to resist; creatures with 500+ max hp have 20% base chance to resist
-		local base_chance = math.min( utils.Remap(max_hp, 0.04, 20, 5, 20), 25 )
+		local base_chance = utils.Remap(max_hp, 0.04, 20, 5, 20)
 
 		-- multiply base chance by 1.0 when at 100% hp, or by 0.1 when at 0% hp
 		local percent_chance_to_backfire = utils.Remap( ( 1.0 / max_hp ) * hp, 1, 0, base_chance, 0 )

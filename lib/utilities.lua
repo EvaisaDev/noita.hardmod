@@ -443,6 +443,8 @@ function utils.Remap(value, inMin, inMax, outMin, outMax)
 
 	-- normalise the input value to a 0‑1 scale
 	local t = (value - inMin) / (inMax - inMin)
+	-- clamp
+	t = math.max(0, math.min(1, t))
 
 	return outMin + t * (outMax - outMin)
 end
