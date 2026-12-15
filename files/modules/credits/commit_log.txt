@@ -1073,3 +1073,5 @@ rewrote amplified items, fixed bug with demote AC upgrade
 slightly improved translation CSVs
 finished rewriting amplified items, added Bizarre Requiem, and more
 final touches
+clamp utils.Remap output
+add warning to Heart Arrow description
