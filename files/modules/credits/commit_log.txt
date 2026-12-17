@@ -1076,3 +1076,4 @@ final touches
 clamp utils.Remap output
 add warning to Heart Arrow description
 change Controlled Reach desc
+increase spread reduction on some spells
