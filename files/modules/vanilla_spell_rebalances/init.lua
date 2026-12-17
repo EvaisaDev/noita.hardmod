@@ -94,8 +94,8 @@ for _,thrower in pairs(personal_throwers) do
 	for file in nxml.edit_file("data/entities/misc/"..thrower..".xml") do
 		local comp = file:first_of("LifetimeComponent")
 		if comp then
-			-- 20s
-			comp:set("lifetime", 1200)
+			-- 5000 (83.33...) -> 2400 (40s)
+			comp:set("lifetime", 2400)
 		end
 	end
 end

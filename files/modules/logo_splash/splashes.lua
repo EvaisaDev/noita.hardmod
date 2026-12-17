@@ -139,6 +139,7 @@ local splashes = {
 	"The sacrifice of oneself to the pursuit of knowledge\nis the highest tribute to the gods.",
 	"KNOWLEDGE   THROUGH   PAIN\nWISDOM THROUGH SACRIFICE",
 	"I won't hurt you,\nUnless you cheat!",
+	"can we please stop assuming every\nenemy is male :)", --passive aggressive cuz this is just bothering me more and more with each passing day, feel free to remove
 }
 
 local function add_splashes(tbl, fmt)

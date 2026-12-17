@@ -16,7 +16,7 @@ AddEnemies(g_big_enemies, {
 	},
 	-- evil and fucked up spirit coming your way to ruin your explosion immunity
   	{
-		prob = 0.2,
+		prob = 0.14,
 		entity = "data/entities/animals/weakspirit.xml",
 	},
 })
