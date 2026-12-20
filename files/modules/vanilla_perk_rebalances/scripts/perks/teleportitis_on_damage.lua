@@ -14,7 +14,7 @@ function damage_received(damage, desc, entity_who_caused, is_fatal)
 		GamePlaySound("data/audio/Desktop/projectiles.bank", "player_projectiles/teleport/destroy", tx, ty)
 		EntityKill(marker_id)
 
-	    local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua")
+	    local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua") ---@type utils
 		utils.SetInternalInt(player, "hardmod_teleportitis_last_tele_frame", GameGetFrameNum())
 	end
 end

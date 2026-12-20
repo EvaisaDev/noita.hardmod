@@ -1,4 +1,4 @@
-local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua")
+local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua") ---@type utils
 
 function MultiplyProjDmg(proj_id, mtp, mtp_source_name)
     local existing_mtp_sources = utils.GetInternalString(proj_id, "hardmod_proj_dmg_mtp_sources") or ""

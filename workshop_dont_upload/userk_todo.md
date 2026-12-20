@@ -34,7 +34,6 @@
   - idea 3: Just give Kammi a temporary tinker zone and sell kammi
 - make Boomerang Spells perk negate all self-harm
 - spawn rates/aura size of vulnerability Aave feels excessive
-- make HM heal and refresh stealable
 
 
 ## Enemy Perk Ideas

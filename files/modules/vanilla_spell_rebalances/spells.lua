@@ -354,7 +354,7 @@ hooks.spell_patches = {
 		end,
 		-- 	if reflecting then return end
 
-		-- 	local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua")
+		-- 	local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua") ---@type utils
 		-- 	local prev_cast_frame = utils.GetInternalInt(GetUpdatedEntityID(), "hardmod_bomb_detonator_prev_cast_frame") or 0
 		-- 	local current_frame = GameGetFrameNum()
 		-- 	local x, y = EntityGetTransform(GetUpdatedEntityID())

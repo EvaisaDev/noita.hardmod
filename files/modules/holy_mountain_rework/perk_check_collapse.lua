@@ -8,8 +8,10 @@ local function collapse()
 	-- this reset the biome stats - see workshop_trigger_check_stats.lua
 	StatsBiomeReset()
 
-	EntityLoad("data/entities/misc/workshop_collapse.xml", x - 210, y - 40)
-	EntityLoad("data/entities/misc/workshop_areadamage.xml", x-124, y-10)
+	if not ModIsEnabled("entangled-worlds") then
+		EntityLoad("data/entities/misc/workshop_collapse.xml", x - 210, y - 40)
+		EntityLoad("data/entities/misc/workshop_areadamage.xml", x-124, y-10)
+	end
 
 	-- Destroy workshop entities
 

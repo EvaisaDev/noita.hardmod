@@ -1,5 +1,9 @@
 <Entity tags="drillable,hittable,teleportable_NOT,item_pickup">
-	<ItemCostComponent cost="150" />
+
+	<ItemCostComponent
+		cost="150"
+		stealable="1"
+	/>
 
   <LuaComponent
     script_source_file="mods/noita.hardmod/files/modules/holy_mountain_items/assign_gold_based_price.lua"
