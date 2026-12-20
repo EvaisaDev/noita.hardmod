@@ -9,7 +9,7 @@ local nearest_player = EntityGetClosestWithTag(x, y, "player_unit") -- iffy but 
 
 local last_frame_used = utils.GetInternalInt(nearest_player, "hardmod_big_shot_last_frame_used") or 0
 local frames_since_last_use = GameGetFrameNum() - last_frame_used
-local mtp = math.min(utils.Remap(frames_since_last_use, 0, MAX_FRAMES, 1.0, 4.0), 4.0)
+local mtp = utils.Remap(frames_since_last_use, 0, MAX_FRAMES, 1.0, 4.0)
 
 MultiplyProjDmg(proj_id, mtp, "big_shot")
 utils.SetInternalInt(nearest_player, "hardmod_big_shot_last_frame_used", GameGetFrameNum())

@@ -51,7 +51,7 @@ hooks.spell_patches = {
 	["SPREAD_REDUCE"] = {
 		mana = 6,
 		action = function ()
-			c.spread_degrees = c.spread_degrees - 15.0
+			c.spread_degrees = c.spread_degrees - 20
 			draw_actions(1, true)
 		end
 	},
