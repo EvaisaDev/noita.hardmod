@@ -21,11 +21,11 @@ local polymorph_immunity = nxml.new_element("Entity", {name = "polymorph_immunit
 })
 for _,path in ipairs(reduce_physics_damage) do
 	for xml in nxml.edit_file(path) do
-		--local dmc = xml:first_of("DamageModelComponent")
-		--if dmc then
-		--	local mults = dmc:first_of("damage_multipliers")
-		--	if mults then mults.attr.physics_hit = "0.05" end
-		--end
+		local dmc = xml:first_of("DamageModelComponent")
+		if dmc then
+			local mults = dmc:first_of("damage_multipliers")
+			if mults then mults.attr.physics_hit = "0.05" end
+		end
 
 		xml:add_child(polymorph_immunity)
 	end
@@ -40,19 +40,6 @@ function hooks.edit_material(elem)
 		end
 end
 
--- Tablets & statues are no more
-function hooks.new_eid(eid)
-	if not EntityHasTag(eid, "enemy") then return end
-
-	local dmc = EntityGetComponent(eid, "DamageModelComponent")
-	if not dmc then return end
-
-	for _,comp in pairs(dmc) do
-		-- :)
-		ComponentObjectSetValue2(comp, "damage_multipliers", "physics_hit", 0.02)
-	end
-end
-
 -- Fix cursed rock not damaging the player between chunks
 for file in nxml.edit_file("data/entities/misc/rock_curse.xml") do
 	local comp = file:first_of("AreaDamageComponent")
@@ -62,19 +49,6 @@ for file in nxml.edit_file("data/entities/misc/rock_curse.xml") do
 		comp:set("aabb_max.x", 256)
 		comp:set("aabb_max.y", 256)
 	end
-end
-
--- Nerf Tablets to not lose mWhoShot when dragged out of the inventory
-for xml in nxml.edit_file("data/entities/items/books/base_book.xml") do
-	xml:add_child(
-		nxml.new_element("LuaComponent", {
-			_tags = "enabled_in_world",
-			script_enabled_changed=dir.."scripts/check_player_cheese_throw.lua",
-			execute_every_n_frame="-1",
-		})
-	)
-	local proj_comp = xml:first_of("ProjectileComponent")
-	if proj_comp then proj_comp.attr.damage = "0" end
 end
 
 for xml in nxml.edit_file("data/entities/player_base.xml") do
