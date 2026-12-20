@@ -73,13 +73,10 @@
 
     Also, met the infected hamis, it has "fair mod" written all over it. 
 - Make on-hit effects explosion stuff support not trigger on entities not hit by the explosion (account for FF accordingly)
-- Amplified Items not working on Thunderstone?
-  - May be from other mods, may also just be AT not applying its effects immediately on pickup, this should be fixed
-  - I am planning an internal rework for how this perk functions, so I'll handle this then
 - AFA on a wand skips Slow But Steady RT
 - sky/hell shop items do not appear within the first loop
 - price text offset for holy mountain item shop is inaccurate
-- demote spell forgets to remove 1 capacity from the spell
+- swapper doesn't drop gold
 
 ## Compatibility
 - Apply Glimmer changes to modded glimmers
@@ -87,7 +84,6 @@
 
 ## Spell Issues
 ### These are not things I intend to change on my own, but with the consultation of Yui and the other devs in #noita-coommunity-collab
-- Plasma does miserable damage
 - linear arc is less damage for more mana than add damage
 - ASE spell has 5 charges
 - freeze charge is rough atm, perhaps should just be higher price + make more enemies freeze/melee immune?

@@ -881,4 +881,14 @@ function utils.IsPlayer(entity_id)
 	return EntityHasTag(entity_id, "player_unit") or EntityHasTag(entity_id, "polymorphed_player")
 end
 
+function utils.DiscoverSpell(spell_id)
+	local flag_id = "action_" .. spell_id:lower()
+	if not HasFlagPersistent(flag_id) then
+		GameAddFlagRun("new_"..flag_id)
+		AddFlagPersistent(flag_id)
+		return true
+	end
+	return false
+end
+
 return utils

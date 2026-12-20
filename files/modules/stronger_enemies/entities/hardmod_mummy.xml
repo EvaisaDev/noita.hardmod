@@ -29,7 +29,7 @@
 		></AnimalAIComponent>
 
 		<DamageModelComponent 
-            hp="4.44"
+            hp="3.6"
             materials_create_messages="1"
             ragdoll_material="sand"
 			blood_material="sand"
@@ -37,7 +37,8 @@
             ragdoll_filenames_file="data/ragdolls/bigzombie/filenames_empty.txt"
 		>
 			<damage_multipliers
-				explosion="0"
+				explosion=".1"
+				slice="1.8"
 			></damage_multipliers>
 		</DamageModelComponent>
 

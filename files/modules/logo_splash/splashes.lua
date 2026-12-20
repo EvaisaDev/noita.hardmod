@@ -123,12 +123,12 @@ local splashes = {
 	'"tablet is kil."\nno...',
 	"no yui, don't go to the fairside!",
 	"claude, make me a good noita difficulty mod, make no mistakes",
-	"This splash is awaiting analysis by our automated content check system.",
+	"This splash is awaiting analysis by\nour automated content check system.",
 	"filler splash to bloat the pool",
 	"Working hard at hardly working!",
 	"It's MISTER Squidward to you",
 	"It's MISS Master of Masters to you",
-	"It's a lovely morning in the mines, and you are a horrible witch",
+	"It's a lovely morning in the mines,\nand you are a horrible witch",
 	"Grand Theft Sampo",
 	"Ira's Ultra Radical Coolio Slick Groovenator 9000",
 	"all non-shufflers? damn that's lucky",
@@ -139,6 +139,10 @@ local splashes = {
 	"The sacrifice of oneself to the pursuit of knowledge\nis the highest tribute to the gods.",
 	"KNOWLEDGE   THROUGH   PAIN\nWISDOM THROUGH SACRIFICE",
 	"I won't hurt you,\nUnless you cheat!",
+	"You don't know that enemy is male!!", --this has just been bothering me since i started watching streamers play lmao
+	"APPLY COSMIC FORCES NOW",
+	"At least it's better than Nightmare!",
+	"Who up harding they mod?",
 }
 
 local function add_splashes(tbl, fmt)
@@ -231,6 +235,7 @@ local custom_splashes = {
 		{"!",color={r=1,g=0.2,b=0.2}},
 	},
 	{"", { image = "mods/noita.hardmod/files/modules/logo_splash/gfx/hardmod_logo.png", scale = 0.5 }},
+	{"", { image = "mods/noita.hardmod/files/modules/logo_splash/gfx/hardmod_eyes.png", scale = 1 }},
 	--{"", { image = "mods/noita.hardmod/files/modules/logo_splash/gfx/fairmod_logo.png"}}, --maybe not lmao
 	{"Their blood flows in me\nI cut them off.",color={r=1,g=.85,b=0}}
 }

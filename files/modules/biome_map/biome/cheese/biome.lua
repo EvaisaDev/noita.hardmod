@@ -1,4 +1,5 @@
--- is this too much effort for a joke
+-- is this too much effort for a joke -qt
+-- no such thing -K
 
 CHEST_LEVEL = 0
 RegisterSpawnFunction(0xffffeedd, "init")

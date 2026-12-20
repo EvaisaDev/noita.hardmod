@@ -1,4 +1,4 @@
-local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua")
+local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua") ---@type utils
 dofile_once("mods/noita.hardmod/files/modules/vanilla_perk_rebalances/scripts/perks/toolbox_utils.lua")
 
 local card_entity_id = GetUpdatedEntityID()
@@ -18,6 +18,7 @@ local was_recharge_time_upgraded = UpgradeWandRechargeTime(wand, 0.1, 2, 0)
 if was_cast_delay_upgraded or was_recharge_time_upgraded then
 	local x, y = EntityGetTransform(card_entity_id)
 	GamePlaySound("data/audio/Desktop/misc.bank", "game_effect/regeneration/tick", x, y)
+	utils.DiscoverSpell("HARDMOD_UPGRADE_FIRE_RATE")
 	EntityKill(card_entity_id)
 elseif utils.GetInternalInt(card_entity_id, "last_wand_tried") ~= parent_id then
 	local x, y = EntityGetTransform(card_entity_id)

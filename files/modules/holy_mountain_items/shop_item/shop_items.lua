@@ -46,7 +46,7 @@ shop_items.pouch_materials = {
 	{
 		material = "orb_powder",
 		price = 250,
-		weight = 5,
+		weight = 2,
 	},
 }
 

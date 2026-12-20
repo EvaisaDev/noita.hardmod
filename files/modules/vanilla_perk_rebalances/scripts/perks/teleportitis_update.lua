@@ -16,7 +16,7 @@ if markers ~= nil and frames_in_air == 0 then
         EntityKill(marker_id)
     end
 elseif is_fly_pressed and frames_in_air == 1 then
-    local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua")
+    local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua") ---@type utils
     local last_hit_frame = utils.GetInternalInt(owner, "hardmod_teleportitis_last_tele_frame") or 0
     if GameGetFrameNum() - last_hit_frame > 300 then
         -- player jumped

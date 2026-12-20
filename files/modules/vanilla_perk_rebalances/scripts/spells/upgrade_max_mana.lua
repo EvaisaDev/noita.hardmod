@@ -1,4 +1,4 @@
-local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua")
+local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua") ---@type utils
 dofile_once("mods/noita.hardmod/files/modules/vanilla_perk_rebalances/scripts/perks/toolbox_utils.lua")
 
 local card_entity_id = GetUpdatedEntityID()
@@ -15,6 +15,7 @@ local wand = EZWand(parent_id)
 if UpgradeWandMaxMana(wand, 0.1, 50, 5000) then
 	local x, y = EntityGetTransform(card_entity_id)
 	GamePlaySound("data/audio/Desktop/misc.bank", "game_effect/regeneration/tick", x, y)
+	utils.DiscoverSpell("HARDMOD_UPGRADE_MAX_MANA")
 	EntityKill(card_entity_id)
 elseif utils.GetInternalInt(card_entity_id, "last_wand_tried") ~= parent_id then
 	local x, y = EntityGetTransform(card_entity_id)
