@@ -95,6 +95,9 @@ local modules = {
 		materials = {
 			integral = true,
 		},
+		physics_rework = {
+			integral = true,
+		},
 	},
 	-- `true` to force enable, `false` to force disable
 	force_disable_modules = {
