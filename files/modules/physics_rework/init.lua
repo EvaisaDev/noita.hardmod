@@ -2,7 +2,7 @@ local hooks = {} ---@type hooks
 local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua") ---@type utils
 local nxml = dofile_once("mods/noita.hardmod/lib/nxml/nxml.lua") ---@type nxml
 
-local dir = utils.module_dir.."physics_rebalance/"
+local dir = utils.module_dir.."physics_rework/"
 
 
 -- Tablets & statues are no more

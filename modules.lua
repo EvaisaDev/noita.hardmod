@@ -95,7 +95,7 @@ local modules = {
 		materials = {
 			integral = true,
 		},
-		physics_rebalance = {
+		physics_rework = {
 			integral = true,
 		},
 	},
