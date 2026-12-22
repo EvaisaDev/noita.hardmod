@@ -33,9 +33,11 @@ function hardmod_spawn_purchasable_item(x, y)
 	local item = utils.ConditionalRandomFromTable(shop_items.items, data)
 	if not item then return end
 
+	local pwx,pwy = GetParallelWorldPosition(x, y)
+	local pw_level = pwx+pwy
 	local cost = math.min(utils.max_gold, item.base_cost*1.6^(hm_level+math.abs(GetParallelWorldPosition(x, y) * 7)-1))
 
-	if hm_level == 7 then
+	if hm_level == 7 and pw_level == 0 then
 		if not item.hm_escape then item = shop_items.indexed.ring_of_elevation end
 		cost = 0
 	end --guarantee a way to the previous holy mountain
@@ -75,7 +77,7 @@ function hardmod_spawn_purchasable_item(x, y)
 				_tags = "shop_cost,enabled_in_world",
 				image_file = "data/fonts/font_pixel_white.xml",
 				text = tostring(cost),
-				offset_x = 5+utils.GetIntegerCostOffsetX(cost)*.5,
+				offset_x = utils.GetIntegerCostOffsetX(cost)*.5, --im too washed to do this rn, fix this for me please if you see this
 				offset_y = 15,
 				is_text_sprite = true,
 				update_transform = true,
