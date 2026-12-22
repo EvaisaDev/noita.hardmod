@@ -45,6 +45,7 @@ local module_ids = {
 	"nerfed_combat_healing",
 	"no_more_max_hp_cheesing",
 	"nerf_vanilla_cheeses",
+	"physics_rework",
 	"worse_digging",
 	"less_explosive",
 	"trappier_traps",
