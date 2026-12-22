@@ -1078,3 +1078,7 @@ add warning to Heart Arrow description
 change Controlled Reach desc
 increase spread reduction on some spells
 fixed the Infinite Cursed Liquid of Doom And Depair bug
+physics rework prototype one
+added icon
+added rare chance for Ambrosia in Holy Mountain
+idk how to fix hm shop item offset, im too ill rn lmao
