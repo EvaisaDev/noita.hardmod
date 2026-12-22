@@ -20,6 +20,11 @@ shop_items.potion_materials = {
 		price = 110,
 		weight = 10,
 	},
+	{
+		material = "magic_liquid_protection_all",
+		price = 110,
+		weight = 1,
+	},
 }
 
 shop_items.pouch_materials = {

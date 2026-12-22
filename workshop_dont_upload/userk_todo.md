@@ -3,9 +3,6 @@
 ## General
 - add individual perk window to eperk inspector
 - switch Spells Materialised to directly read mouse inputs rather than rely on throw script_shot nonsense
-- rework physics damage again
-  - should be viable, but not easy one-shotting everything in second floor consistently?
-  - specifics can be hammered out later, would just like it to be viable damage without being too powerful
 - Add Parallel Parity module
 - Improve mobility options besides just small tp?
 	- Added a guaranteed Hastium basin in stage 2, but its not a consistent solution- its a strong but limited solution
@@ -19,7 +16,6 @@
   - Move up relevant components to core item level?
 - immunities feel too unreliable?
   - Make immunities grant resistance in addition to immunity, resistance acts as a fallback for when Aave disables immunities
-    - Need to rework Amplified Items a bit to make it work with this, integrate a new amplified items tags
   - Rework Exploding Corpses explosions to not harm the player regardless of Explosion Immunity using `ragdoll_effect="CUSTOM_RAGDOLL_ENTITY"` and `ragdoll_effect_custom_entity_file`
   - Disable Electricity's charge stuff when immunity is gone?
 - remove berserkium from iron stomach block

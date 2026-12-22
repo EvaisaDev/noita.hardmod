@@ -881,6 +881,10 @@ function utils.IsPlayer(entity_id)
 	return EntityHasTag(entity_id, "player_unit") or EntityHasTag(entity_id, "polymorphed_player")
 end
 
+
+--- Discover spell for progress.
+---@param spell_id string id of the spell to be discovered
+---@return boolean is_new was the spell not previously unlocked?
 function utils.DiscoverSpell(spell_id)
 	local flag_id = "action_" .. spell_id:lower()
 	if not HasFlagPersistent(flag_id) then
