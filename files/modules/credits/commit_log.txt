@@ -1083,3 +1083,4 @@ added icon
 added rare chance for Ambrosia in Holy Mountain
 idk how to fix hm shop item offset, im too ill rn lmao
 i forgot settings bs
+swapped eperk Explosion and Freeze Immunities for Resistances
