@@ -7,6 +7,9 @@ local dir = "mods/noita.hardmod/files/modules/enemy_perks/"
 local sprites_path = "mods/noita.hardmod/files/modules/enemy_perks/perk_sprites/"
 local icons_path = "mods/noita.hardmod/files/modules/enemy_perks/perk_icons/"
 
+
+local DAMAGE_RESISTANCE_MULT = .5
+
 -- dont give a blood perk if already has blood perk, is a boss, or is swapper mage
 local blood_perk_check = function(self, data)
 	if data.dmc then
@@ -697,36 +700,40 @@ enemy_perks = {
 		condition = function(self, data) return not data.is_projectile_immune end,
 		func = function(self, entity_id, data)
 			ComponentObjectSetValue2(data.dmc, "damage_multipliers", "projectile",
-				ComponentObjectGetValue2(data.dmc, "damage_multipliers", "projectile") * .4
+				ComponentObjectGetValue2(data.dmc, "damage_multipliers", "projectile") * DAMAGE_RESISTANCE_MULT
 			)
 		end
 	},
 	{
-		id = "EXPLOSION_IMMUNITY",
-		name = "$perk_protection_explosion",
-		description = "$hardmod_eperk_explosion_immunity_desc",
-		weight = 2,
+		id = "EXPLOSION_RESISTANCE",
+		name = "$hardmod_eperk_explosion_resistance_name",
+		description = "$hardmod_eperk_explosion_resistance_desc",
+		weight = 5.5,
 		level_add_weight = .5,
-		priority = 3,
-		max = 1,
+		level_add_weight_max = 12,
+		priority = 12,
 		requires_dmc = true,
 		biome_conditions = {
 			sandcave = 4,
 		},
 		condition = function(self, data)
-			return GameGetGameEffectCount(data.target_enemy, "PROTECTION_EXPLOSION") == 0 and not data.is_projectile_immune end,
+			return ComponentObjectGetValue2(data.dmc, "damage_multipliers", "ice") == 0
+				and GameGetGameEffectCount(data.target_enemy, "PROTECTION_EXPLOSION") == 0
+		end,
 		func = function(self, entity_id, data)
-			GetGameEffectLoadTo(entity_id, "PROTECTION_EXPLOSION", false)
+			ComponentObjectSetValue2(data.dmc, "damage_multipliers", "explosion",
+				ComponentObjectGetValue2(data.dmc, "damage_multipliers", "explosion") * DAMAGE_RESISTANCE_MULT
+			)
 		end
 	},
 	{
-		id = "FREEZE_IMMUNITY",
-		name = "$hardmod_eperk_freeze_immunity_name",
-		description = "$hardmod_eperk_freeze_immunity_desc",
-		weight = 2,
+		id = "FREEZE_RESISTANCE",
+		name = "$hardmod_eperk_freeze_resistance_name",
+		description = "$hardmod_eperk_freeze_resistance_desc",
+		weight = 5.5,
 		level_add_weight = .5,
-		priority = 3,
-		max = 1,
+		level_add_weight_max = 12,
+		priority = 12,
 		min_level = 3,
 		requires_dmc = true,
 		biome_conditions = {
@@ -735,10 +742,15 @@ enemy_perks = {
 			hell = 6,
 		},
 		condition = function(self, data)
-			return GameGetGameEffectCount(data.target_enemy, "PROTECTION_FREEZE") == 0 and not data.is_projectile_immune
+			return ComponentObjectGetValue2(data.dmc, "damage_multipliers", "ice") == 0
+				and GameGetGameEffectCount(data.target_enemy, "STUN_PROTECTION_FREEZE")
+				+ GameGetGameEffectCount(data.target_enemy, "PROTECTION_FREEZE") == 0
 		end,
 		func = function(self, entity_id, data)
-			GetGameEffectLoadTo(entity_id, "PROTECTION_FREEZE", false)
+			GetGameEffectLoadTo(entity_id, "STUN_PROTECTION_FREEZE", false)
+			ComponentObjectSetValue2(data.dmc, "damage_multipliers", "ice",
+				ComponentObjectGetValue2(data.dmc, "damage_multipliers", "ice") * DAMAGE_RESISTANCE_MULT
+			)
 		end
 	},
 	{
@@ -768,6 +780,7 @@ enemy_perks = {
 		max = 1,
 		min_level = 3,
 		requires_dmc = true,
+		condition = function(self, data) return EntityHasTag(data.target_enemy, "homing_target") end,
 		func = function(self, entity_id, data)
 			EntityRemoveTag(entity_id, "homing_target")
 		end
@@ -899,7 +912,7 @@ enemy_perks = {
 		description = "$hardmod_eperk_polymorph_blood_desc",
 		weight = .1,
 		level_add_weight = 0.05,
-		priority = 15,
+		priority = 40,
 		max = 1,
 		min_level = 6,
 		unique_slot = "blood",
