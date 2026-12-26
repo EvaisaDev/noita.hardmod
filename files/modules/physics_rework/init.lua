@@ -24,9 +24,11 @@ function hooks.new_eid(eid)
 	})
 end
 
+
 local target_physics_items = {
 	"data/entities/items/books/base_book.xml",
 	"data/entities/base_item_projectile.xml",
+	"data/entities/items/pickup/runestones/runestone_base.xml",
 }
 
 for _,path in ipairs(target_physics_items) do
@@ -42,6 +44,18 @@ for _,path in ipairs(target_physics_items) do
 		if proj_comp then proj_comp.attr.damage = "0" end
 	end
 end
--- Nerf Tablets to not lose mWhoShot when dragged out of the inventory
+-- Properly track previous owner when objects are dragged out of the inventory
+
+-- ProjectileComponent is required to trace physics ownership, used to prevent trick kills and nerf thrown items
+for xml in nxml.edit_file("data/entities/items/pickup/runestones/runestone_base.xml") do
+	if not xml:first_of("ProjectileComponent") then
+		xml:add_child(nxml.new_element("ProjectileComponent", {
+			_tags = "enabled_in_world",
+			penetrate_entities = "1",
+			never_hit_player = "1",
+			damage = "0",
+		}))
+	end
+end
 
 return hooks

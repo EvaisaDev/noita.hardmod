@@ -84,3 +84,4 @@
 - ASE spell has 5 charges
 - freeze charge is rough atm, perhaps should just be higher price + make more enemies freeze/melee immune?
 - arrow is too strong? (reporter is playing with other mods, should approach critically)
+- crit on burning
