@@ -1,0 +1,15 @@
+<Entity>
+	<InheritTransformComponent/>
+
+	<UIIconComponent
+		icon_sprite_file="mods/noita.hardmod/files/modules/qol/fungal_cooldown/icon.png"
+		name="$hardmod_statusname_fungal_cooldown"
+		description="$hardmod_statusdesc_fungal_cooldown"
+		is_perk="0"
+	/>
+
+	<LuaComponent
+		script_source_file="mods/noita.hardmod/files/modules/qol/fungal_cooldown/init.lua"
+		remove_after_executed="1"
+	/>
+</Entity>

@@ -564,6 +564,8 @@ hardmod_statusname_gravity_field,Gravity Field,Гравитационное по
 hardmod_statusdesc_gravity_field,Your being is drawing in nearby projectiles.,"Ваше тело притягивает ближайшие снаряды.",,,,,,,,,,,,
 hardmod_statusname_meat_curse,Meat Curse,Мясное проклятье,,,,,,,,,,,,
 hardmod_statusdesc_meat_curse,Your wounds refuse to heal.,"Ваши раны отказываются заживать.",,,,,,,,,,,,
+hardmod_statusname_fungal_cooldown,Cosmic Settling,,,,,,,,,,,,,
+hardmod_statusdesc_fungal_cooldown,Reality is still adjusting...,,,,,,,,,,,,,
 hardmod_mat_unstable_poly_gas,Unstable Polymorphine Gas,Газ нестабильного полиморфина,,,,,,,,,,,,
 hardmod_mat_chaotic_poly_gas,Chaotic Polymorphine Gas,Газ хаотичного полиморфина,,,,,,,,,,,,
 hardmod_spell_overclock_name,Overclock,Разгон,,,,,,,,,,,,
