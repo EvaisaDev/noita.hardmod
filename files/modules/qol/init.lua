@@ -240,4 +240,7 @@ for xml in nxml.edit_file("data/entities/misc/effect_no_heal_in_meat_biome.xml")
 end
 
 
+utils.modifile("data/scripts/magic/fungal_shift.lua", [[if converted_any then]], table.concat({[[if converted_any then EntityAddChild(entity, EntityLoad("]],dir,"fungal_cooldown/entity.xml",[[", x, y));]]}))
+
+
 return hooks

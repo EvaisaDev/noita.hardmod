@@ -1,0 +1,1 @@
+EntityAddComponent2(GetUpdatedEntityID(), "LifetimeComponent", {lifetime = 18000})

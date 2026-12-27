@@ -97,14 +97,17 @@ AddBiomeGroup({ "rainforest_dark" })
 AddBiomeGroup({ "fungiforest" })
 AddBiomeGroup({ "meat" })
 
-AddBiomeGroup({ alts.fungal_mines }, "coalmine")
-AddBiomeGroup({ alts.sand_pits })
-
 ForcedBiomeModifiers.wandcave = nil
 ForcedBiomeModifiers.wizardcave = nil
 ForcedBiomeModifiers.alchemist_secret = nil
 
-ForcedBiomeModifiers[alts.sand_pits] = "HOT"
 
 -- Was FREEZING, but hell no, that's just lag and inconvenience
+-- ?? is this fully cosmetic? if yes then this just shouldn't be here surely?
 ForcedBiomeModifiers.snowcave = "FREEZING_COSMETIC"
+
+if not ModSettingGet("noita.hardmod.alternate_biomes.disabled") then
+	AddBiomeGroup({ alts.fungal_mines }, "coalmine")
+	AddBiomeGroup({ alts.sand_pits })
+	ForcedBiomeModifiers[alts.sand_pits] = "HOT"
+end

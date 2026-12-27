@@ -4,6 +4,7 @@ local utils = dofile_once("mods/noita.hardmod/lib/utilities.lua") ---@type utils
 local nxml = dofile_once("mods/noita.hardmod/lib/nxml/nxml.lua") ---@type nxml
 
 local _g = HARDMOD_GLOBAL_DATA
+local dir = utils.module_dir.."vanilla_bugfixes/"
 
 local fixnoita = ModIsEnabled("fixnoita")
 
@@ -526,6 +527,10 @@ function hooks.world_init()
 end
 --This approach might theoretically be undesirable for a mod that intentionally has things discovered "this run" while not permanently marking them as discovered.
 -- If such a case were to occur, I may end up taking out this fix and relegating it to my Extended Fixes mod, we shall see.
+
+
+ModLuaFileAppend("data/scripts/biomes/desert.lua", dir.."sungems/append_desert.lua")
+
 
 function hooks.player_changed(...)
 	fix_NB5(...)
