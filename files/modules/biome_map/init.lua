@@ -134,6 +134,16 @@ function hooks.player_spawned(pid, is_run_start)
 	end
 end
 
+--[[ display filename of biome at cursor
+local gui = GuiCreate()
+function hooks.pre_update()
+	local x,y = DEBUG_GetMouseWorld() --EntityGetTransform(gd.player)
+	GuiStartFrame(gui)
+	GuiText(gui, 0, 0, DebugBiomeMapGetFilename(x,y))
+end--]]
+
+
+
 ModMagicNumbersFileAdd(root.."magic_numbers.xml")
 ModMaterialsFileAdd(root.."materials.xml")
 
